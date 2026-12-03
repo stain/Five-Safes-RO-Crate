@@ -5,7 +5,7 @@
       "dpv": "https://w3id.org/dpv#",
       "ai": "https://w3id.org/dpv/ai#",
       "fair4ml": "https://w3id.org/fair4ml#",
-      "arp": "https://w3id.org/eosc-aissistant/arp-profile/0.1#"
+      "arp": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
     }
   ],
   "@graph": [
@@ -36,65 +36,29 @@
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1"
       },
       "mainEntity": {
-        "@id": "urn:eosc-aissistant:ra:exploratory-research"
+        "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research/0.1.0-baseline"
       },
       "hasPart": [
         {
-          "@id": "1_methodology/prisma_2020_checklist.json"
+          "@id": "1_methodology/"
         },
         {
-          "@id": "1_methodology/dataset_fair_criteria.yaml"
+          "@id": "2_workflows_and_skills/"
         },
         {
-          "@id": "1_methodology/domain_criteria.yaml"
+          "@id": "3_data_and_infrastructure/"
         },
         {
-          "@id": "2_workflows_and_skills/workflow_graph.agentspec.yaml"
-        },
-        {
-          "@id": "2_workflows_and_skills/agent_card.a2a.json"
-        },
-        {
-          "@id": "2_workflows_and_skills/prompts/query_formulation.prompt.md"
-        },
-        {
-          "@id": "2_workflows_and_skills/prompts/literature_screen.prompt.md"
-        },
-        {
-          "@id": "2_workflows_and_skills/prompts/dataset_discovery.prompt.md"
-        },
-        {
-          "@id": "2_workflows_and_skills/prompts/synthesis.prompt.md"
-        },
-        {
-          "@id": "3_data_and_infrastructure/core_api_mcp.json"
-        },
-        {
-          "@id": "3_data_and_infrastructure/openalex_mcp.json"
-        },
-        {
-          "@id": "3_data_and_infrastructure/eosc_search_mcp.json"
-        },
-        {
-          "@id": "4_training_and_dev/screening_few_shots.jsonl"
-        },
-        {
-          "@id": "4_training_and_dev/croissant_dev_metadata.json"
+          "@id": "4_training_and_dev/"
         },
         {
           "@id": "5_evaluation_benchmarks/"
         },
         {
-          "@id": "6_models_and_software/model_config.yaml"
+          "@id": "6_models_and_software/"
         },
         {
-          "@id": "6_models_and_software/ai4-metadata.yml"
-        },
-        {
-          "@id": "7_provenance_and_reproducibility/state_schema.json"
-        },
-        {
-          "@id": "7_provenance_and_reproducibility/logging_policy.yaml"
+          "@id": "7_provenance_and_reproducibility/"
         }
       ],
       "identifier": "https://w3id.org/eosc-aissistant/arp/exploratory-research/0.1.0-baseline"
@@ -106,10 +70,13 @@
         "Profile"
       ],
       "name": "EOSC AIssistant Agent Resource Package profile",
-      "version": "0.1"
+      "version": "0.1",
+      "dct:isVersionOf": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile"
+      }
     },
     {
-      "@id": "urn:eosc-aissistant:ra:exploratory-research",
+      "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research/0.1.0-baseline",
       "@type": [
         "SoftwareApplication",
         "ai:AISystem"
@@ -140,7 +107,22 @@
           "@id": "6_models_and_software/ai4-metadata.yml"
         }
       ],
-      "url": "https://agents.cloud.ai4eosc.eu/eosc-aissistant/exploratory-research"
+      "url": "https://agents.cloud.ai4eosc.eu/eosc-aissistant/exploratory-research",
+      "maintainer": {
+        "@id": "https://core.ac.uk/"
+      },
+      "dct:isVersionOf": {
+        "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research",
+      "@type": [
+        "CreativeWork",
+        "ai:AISystem"
+      ],
+      "name": "Exploratory Research Agent (all versions)",
+      "url": "https://w3id.org/eosc-aissistant/agents/exploratory-research"
     },
     {
       "@id": "https://core.ac.uk/",
@@ -156,11 +138,145 @@
       "description": "A permissive licence that allows reuse with attribution and includes a patent grant."
     },
     {
+      "@id": "1_methodology/",
+      "@type": "Dataset",
+      "name": "Methodology and protocol",
+      "description": "Methodology and protocol of the Exploratory Research Agent.",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Methodology"
+      },
+      "hasPart": [
+        {
+          "@id": "1_methodology/prisma_2020_checklist.json"
+        },
+        {
+          "@id": "1_methodology/dataset_fair_criteria.yaml"
+        },
+        {
+          "@id": "1_methodology/domain_criteria.yaml"
+        }
+      ]
+    },
+    {
+      "@id": "2_workflows_and_skills/",
+      "@type": "Dataset",
+      "name": "Workflow and skills",
+      "description": "Workflow and skills of the Exploratory Research Agent.",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills"
+      },
+      "hasPart": [
+        {
+          "@id": "2_workflows_and_skills/workflow_graph.agentspec.yaml"
+        },
+        {
+          "@id": "2_workflows_and_skills/agent_card.a2a.json"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/"
+        }
+      ]
+    },
+    {
+      "@id": "2_workflows_and_skills/prompts/",
+      "@type": "Dataset",
+      "name": "Prompts",
+      "description": "Longer prompts used by the workflow's steps, kept out of the workflow definition.",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills"
+      },
+      "hasPart": [
+        {
+          "@id": "2_workflows_and_skills/prompts/query_formulation.prompt.md"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/literature_screen.prompt.md"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/dataset_discovery.prompt.md"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/synthesis.prompt.md"
+        }
+      ]
+    },
+    {
+      "@id": "3_data_and_infrastructure/",
+      "@type": "Dataset",
+      "name": "Tools and interfaces",
+      "description": "Tools and interfaces of the Exploratory Research Agent.",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces"
+      },
+      "hasPart": [
+        {
+          "@id": "3_data_and_infrastructure/core_api_mcp.json"
+        },
+        {
+          "@id": "3_data_and_infrastructure/openalex_mcp.json"
+        },
+        {
+          "@id": "3_data_and_infrastructure/eosc_search_mcp.json"
+        }
+      ]
+    },
+    {
+      "@id": "4_training_and_dev/",
+      "@type": "Dataset",
+      "name": "Development data",
+      "description": "Development data of the Exploratory Research Agent.",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/TrainingAndDev"
+      },
+      "hasPart": [
+        {
+          "@id": "4_training_and_dev/screening_few_shots.jsonl"
+        },
+        {
+          "@id": "4_training_and_dev/croissant_dev_metadata.json"
+        }
+      ]
+    },
+    {
+      "@id": "6_models_and_software/",
+      "@type": "Dataset",
+      "name": "Models and software",
+      "description": "Models and software of the Exploratory Research Agent.",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware"
+      },
+      "hasPart": [
+        {
+          "@id": "6_models_and_software/model_config.yaml"
+        },
+        {
+          "@id": "6_models_and_software/ai4-metadata.yml"
+        }
+      ]
+    },
+    {
+      "@id": "7_provenance_and_reproducibility/",
+      "@type": "Dataset",
+      "name": "State and audit",
+      "description": "State and audit of the Exploratory Research Agent.",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance"
+      },
+      "hasPart": [
+        {
+          "@id": "7_provenance_and_reproducibility/state_schema.json"
+        },
+        {
+          "@id": "7_provenance_and_reproducibility/logging_policy.yaml"
+        }
+      ]
+    },
+    {
       "@id": "1_methodology/prisma_2020_checklist.json",
       "@type": "File",
       "name": "PRISMA 2020 checklist (JSON)",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Methodology"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Protocol"
       },
       "encodingFormat": "application/json",
       "encodesCreativeWork": {
@@ -184,7 +300,7 @@
       "@type": "File",
       "name": "FAIR criteria for candidate datasets",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Criteria"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Criteria"
       },
       "version": "0.1.0",
       "encodingFormat": "application/yaml",
@@ -196,7 +312,7 @@
       "@type": "File",
       "name": "Domain eligibility criteria template",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Template"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Template"
       },
       "version": "0.1.0",
       "encodingFormat": "application/yaml",
@@ -213,7 +329,7 @@
       "name": "Exploratory research workflow",
       "description": "Constrained harness coordinating literature survey, dataset discovery, and synthesis.",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#AgentDefinition"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition"
       },
       "encodingFormat": "application/yaml",
       "programmingLanguage": {
@@ -248,7 +364,7 @@
       "@type": "File",
       "name": "Query formulation prompt",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Prompt"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
       },
       "encodingFormat": "text/markdown",
       "contentSize": "124",
@@ -259,7 +375,7 @@
       "@type": "File",
       "name": "Literature screening prompt",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Prompt"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
       },
       "encodingFormat": "text/markdown",
       "contentSize": "124",
@@ -270,7 +386,7 @@
       "@type": "File",
       "name": "Dataset discovery prompt",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Prompt"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
       },
       "encodingFormat": "text/markdown",
       "contentSize": "124",
@@ -281,7 +397,7 @@
       "@type": "File",
       "name": "Evidence synthesis prompt",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Prompt"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
       },
       "encodingFormat": "text/markdown",
       "contentSize": "116",
@@ -292,11 +408,11 @@
       "@type": "File",
       "name": "A2A Agent Card",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#AgentCard"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard"
       },
       "encodingFormat": "application/json",
       "about": {
-        "@id": "urn:eosc-aissistant:ra:exploratory-research"
+        "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research/0.1.0-baseline"
       },
       "conformsTo": {
         "@id": "https://a2a-protocol.org/v0.2.6/specification/"
@@ -309,7 +425,7 @@
       "@type": "File",
       "name": "CORE API MCP connector description",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#ToolInterface"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface"
       },
       "encodingFormat": "application/json",
       "conformsTo": {
@@ -319,7 +435,8 @@
         "@id": "https://github.com/oacore/core-mcp"
       },
       "description": "MCP server description of the CORE search connector.",
-      "contentSize": "388"
+      "contentSize": "388",
+      "version": "0.1.0"
     },
     {
       "@id": "https://github.com/oacore/core-mcp",
@@ -333,35 +450,40 @@
       "conformsTo": {
         "@id": "https://modelcontextprotocol.io/specification/2025-11-25"
       },
-      "url": "https://github.com/oacore/core-mcp"
+      "url": "https://github.com/oacore/core-mcp",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces"
+      }
     },
     {
       "@id": "3_data_and_infrastructure/openalex_mcp.json",
       "@type": "File",
       "name": "OpenAlex MCP connector description",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#ToolInterface"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface"
       },
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
       },
       "description": "MCP server description of the OpenAlex search connector.",
-      "contentSize": "324"
+      "contentSize": "324",
+      "version": "0.1.0"
     },
     {
       "@id": "3_data_and_infrastructure/eosc_search_mcp.json",
       "@type": "File",
       "name": "EOSC Search MCP connector description",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#ToolInterface"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface"
       },
       "encodingFormat": "application/json",
       "conformsTo": {
         "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
       },
       "description": "MCP server description of the EOSC dataset search connector.",
-      "contentSize": "317"
+      "contentSize": "317",
+      "version": "0.1.0"
     },
     {
       "@id": "4_training_and_dev/screening_few_shots.jsonl",
@@ -369,7 +491,7 @@
       "name": "Screening few-shot examples (dev split)",
       "additionalType": [
         {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#DevelopmentData"
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DevelopmentData"
         },
         {
           "@id": "https://w3id.org/dpv/ai#ValidationData"
@@ -404,18 +526,26 @@
       "@type": "CreativeWork",
       "name": "Croissant metadata format",
       "version": "1.0",
-      "url": "https://docs.mlcommons.org/croissant/docs/croissant-spec.html"
+      "url": "https://docs.mlcommons.org/croissant/docs/croissant-spec.html",
+      "dct:isVersionOf": {
+        "@id": "http://mlcommons.org/croissant/"
+      }
     },
     {
       "@id": "5_evaluation_benchmarks/",
       "@type": "Dataset",
       "name": "Screening benchmark",
       "description": "Gold-standard queries with expected answers, their Croissant description, and the script that scores the agent against them.",
-      "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Benchmark"
-      },
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Benchmark"
+        }
+      ],
       "about": {
-        "@id": "urn:eosc-aissistant:ra:exploratory-research"
+        "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research/0.1.0-baseline"
       },
       "hasPart": [
         {
@@ -433,9 +563,14 @@
       "@id": "5_evaluation_benchmarks/gold_standard_queries.jsonl",
       "@type": "File",
       "name": "Gold-standard queries (test split)",
-      "additionalType": {
-        "@id": "https://w3id.org/dpv/ai#TestingData"
-      },
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/BenchmarkData"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#TestingData"
+        }
+      ],
       "encodingFormat": "application/jsonl",
       "subjectOf": {
         "@id": "5_evaluation_benchmarks/croissant_eval_metadata.json"
@@ -472,7 +607,10 @@
         "@id": "https://www.python.org/"
       },
       "description": "Runs the agent on the gold-standard queries and scores its screening decisions.",
-      "contentSize": "276"
+      "contentSize": "276",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript"
+      }
     },
     {
       "@id": "https://www.python.org/",
@@ -486,7 +624,7 @@
       "@type": "File",
       "name": "Model configuration",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#ModelConfiguration"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelConfiguration"
       },
       "encodingFormat": "application/yaml",
       "about": {
@@ -508,6 +646,9 @@
       "description": "Called through an OpenAI-compatible API as the model alias gpt-4o, which is not pinned to a dated snapshot.",
       "publisher": {
         "@id": "https://openai.com/"
+      },
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware"
       }
     },
     {
@@ -521,11 +662,11 @@
       "@type": "File",
       "name": "AI4EOSC deployment metadata",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#DeploymentDescriptor"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DeploymentDescriptor"
       },
       "encodingFormat": "application/yaml",
       "about": {
-        "@id": "urn:eosc-aissistant:ra:exploratory-research"
+        "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research/0.1.0-baseline"
       },
       "conformsTo": {
         "@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json"
@@ -538,7 +679,7 @@
       "@type": "File",
       "name": "Exploratory Research Agent state and output schema",
       "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#StateSchema"
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema"
       },
       "encodingFormat": "application/schema+json",
       "conformsTo": {
@@ -552,7 +693,10 @@
       "@type": "CreativeWork",
       "name": "JSON Schema draft 2020-12 meta-schema",
       "version": "2020-12",
-      "encodingFormat": "application/schema+json"
+      "encodingFormat": "application/schema+json",
+      "dct:isVersionOf": {
+        "@id": "https://json-schema.org/specification"
+      }
     },
     {
       "@id": "7_provenance_and_reproducibility/logging_policy.yaml",
@@ -560,7 +704,7 @@
       "name": "PRISMA flow audit logging policy",
       "additionalType": [
         {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#AuditPolicy"
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AuditPolicy"
         },
         {
           "@id": "https://w3id.org/dpv#Policy"
@@ -582,6 +726,9 @@
       "url": "https://oracle.github.io/agent-spec/26.1.0/",
       "publisher": {
         "@id": "https://www.oracle.com/"
+      },
+      "dct:isVersionOf": {
+        "@id": "https://oracle.github.io/agent-spec/"
       }
     },
     {
@@ -595,7 +742,10 @@
       "@type": "CreativeWork",
       "name": "Agent2Agent (A2A) Protocol Specification",
       "version": "0.2.6",
-      "url": "https://a2a-protocol.org/v0.2.6/specification/"
+      "url": "https://a2a-protocol.org/v0.2.6/specification/",
+      "dct:isVersionOf": {
+        "@id": "https://a2a-protocol.org/"
+      }
     },
     {
       "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
@@ -606,6 +756,9 @@
       "encodingFormat": "application/schema+json",
       "isPartOf": {
         "@id": "https://modelcontextprotocol.io/specification/2025-11-25"
+      },
+      "dct:isVersionOf": {
+        "@id": "https://github.com/modelcontextprotocol/registry"
       }
     },
     {
@@ -613,7 +766,10 @@
       "@type": "CreativeWork",
       "name": "Model Context Protocol specification",
       "version": "2025-11-25",
-      "url": "https://modelcontextprotocol.io/specification/2025-11-25"
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25",
+      "dct:isVersionOf": {
+        "@id": "https://modelcontextprotocol.io/specification"
+      }
     },
     {
       "@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json",
@@ -621,13 +777,17 @@
       "name": "AI4OS application metadata schema",
       "version": "2.3.0",
       "encodingFormat": "application/schema+json",
-      "url": "https://github.com/ai4os/ai4-metadata"
+      "url": "https://github.com/ai4os/ai4-metadata",
+      "dct:isVersionOf": {
+        "@id": "https://github.com/ai4os/ai4-metadata"
+      }
     },
     {
       "@id": "https://jsonlines.org/",
       "@type": "CreativeWork",
       "name": "JSON Lines",
-      "url": "https://jsonlines.org/"
+      "url": "https://jsonlines.org/",
+      "description": "Has no versions, so files conform to this version-less identifier directly."
     },
     {
       "@id": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE",
@@ -636,7 +796,357 @@
         "Profile"
       ],
       "name": "Bioschemas ComputationalWorkflow profile",
-      "version": "1.0-RELEASE"
+      "version": "1.0-RELEASE",
+      "dct:isVersionOf": {
+        "@id": "https://bioschemas.org/profiles/ComputationalWorkflow"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Protocol",
+      "@type": "DefinedTerm",
+      "name": "Protocol",
+      "description": "A methodological protocol or reporting guideline the agent follows.",
+      "termCode": "Protocol",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Criteria",
+      "@type": "DefinedTerm",
+      "name": "Criteria",
+      "description": "Rules the agent applies to accept or reject candidates.",
+      "termCode": "Criteria",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Template",
+      "@type": "DefinedTerm",
+      "name": "Template",
+      "description": "A template filled in for each use of the agent.",
+      "termCode": "Template",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition",
+      "@type": "DefinedTerm",
+      "name": "Agent definition",
+      "description": "The declarative definition of the agent's workflow, models and tools.",
+      "termCode": "AgentDefinition",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard",
+      "@type": "DefinedTerm",
+      "name": "Agent card",
+      "description": "How other agents discover and call this agent.",
+      "termCode": "AgentCard",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt",
+      "@type": "DefinedTerm",
+      "name": "Prompt",
+      "description": "Instructions given to a model at one step of the workflow.",
+      "termCode": "Prompt",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface",
+      "@type": "DefinedTerm",
+      "name": "Tool interface",
+      "description": "A description of a tool or service the agent can call.",
+      "termCode": "ToolInterface",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DevelopmentData",
+      "@type": "DefinedTerm",
+      "name": "Development data",
+      "description": "Examples used while developing the agent, such as few-shot examples.",
+      "termCode": "DevelopmentData",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Benchmark",
+      "@type": "DefinedTerm",
+      "name": "Benchmark",
+      "description": "A task with evaluation data, reference answers and a scoring method.",
+      "termCode": "Benchmark",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/BenchmarkData",
+      "@type": "DefinedTerm",
+      "name": "Benchmark data",
+      "description": "Held-out evaluation records with reference answers.",
+      "termCode": "BenchmarkData",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript",
+      "@type": "DefinedTerm",
+      "name": "Evaluation script",
+      "description": "Code that runs the agent on a benchmark and scores it.",
+      "termCode": "EvaluationScript",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelConfiguration",
+      "@type": "DefinedTerm",
+      "name": "Model configuration",
+      "description": "Settings for calling a model, such as its endpoint and parameters.",
+      "termCode": "ModelConfiguration",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DeploymentDescriptor",
+      "@type": "DefinedTerm",
+      "name": "Deployment descriptor",
+      "description": "Metadata needed to deploy the agent on a platform.",
+      "termCode": "DeploymentDescriptor",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema",
+      "@type": "DefinedTerm",
+      "name": "State schema",
+      "description": "A schema for the agent's reusable state and outputs.",
+      "termCode": "StateSchema",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AuditPolicy",
+      "@type": "DefinedTerm",
+      "name": "Audit policy",
+      "description": "Which events of a run are logged for audit.",
+      "termCode": "AuditPolicy",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Methodology",
+      "@type": "DefinedTerm",
+      "name": "Methodology",
+      "description": "Scientific rules, protocols and quality constraints the agent follows.",
+      "termCode": "Methodology",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills",
+      "@type": "DefinedTerm",
+      "name": "Workflows and skills",
+      "description": "How the agent's stages are coordinated, and its reusable capabilities, such as prompts and templates.",
+      "termCode": "WorkflowsAndSkills",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces",
+      "@type": "DefinedTerm",
+      "name": "Tools and interfaces",
+      "description": "Systems and functions available to the agent, such as APIs and MCP servers.",
+      "termCode": "ToolsAndInterfaces",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/TrainingAndDev",
+      "@type": "DefinedTerm",
+      "name": "Training and development data",
+      "description": "Data used to train, fine-tune or develop the agent, such as few-shot examples.",
+      "termCode": "TrainingAndDev",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks",
+      "@type": "DefinedTerm",
+      "name": "Evaluation benchmarks",
+      "description": "Benchmarks and evaluation resources: evaluation data, reference answers, metrics and scoring code.",
+      "termCode": "EvaluationBenchmarks",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware",
+      "@type": "DefinedTerm",
+      "name": "Models and software",
+      "description": "Models the agent calls and their configuration, and the agent's software and deployment configuration.",
+      "termCode": "ModelsAndSoftware",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance",
+      "@type": "DefinedTerm",
+      "name": "Provenance and reproducibility",
+      "description": "Schemas for the agent's state and outputs, and policies for audit and reproducibility.",
+      "termCode": "Provenance",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
+      "@type": "DefinedTermSet",
+      "name": "Agent Resource Package terms",
+      "description": "Version-less terms for the components of an Agent Resource Package and the kinds of resource in them.",
+      "hasDefinedTerm": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Protocol"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Criteria"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Template"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DevelopmentData"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Benchmark"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/BenchmarkData"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelConfiguration"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DeploymentDescriptor"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AuditPolicy"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Methodology"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/TrainingAndDev"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile",
+      "@type": "CreativeWork",
+      "name": "EOSC AIssistant Agent Resource Package profile (all versions)"
+    },
+    {
+      "@id": "https://oracle.github.io/agent-spec/",
+      "@type": "CreativeWork",
+      "name": "Open Agent Specification (Agent Spec)",
+      "url": "https://oracle.github.io/agent-spec/"
+    },
+    {
+      "@id": "https://a2a-protocol.org/",
+      "@type": "CreativeWork",
+      "name": "Agent2Agent (A2A) Protocol",
+      "url": "https://a2a-protocol.org/"
+    },
+    {
+      "@id": "https://modelcontextprotocol.io/specification",
+      "@type": "CreativeWork",
+      "name": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/specification"
+    },
+    {
+      "@id": "https://github.com/modelcontextprotocol/registry",
+      "@type": "CreativeWork",
+      "name": "MCP server.json format (MCP Registry)",
+      "url": "https://github.com/modelcontextprotocol/registry"
+    },
+    {
+      "@id": "http://mlcommons.org/croissant/",
+      "@type": "CreativeWork",
+      "name": "Croissant",
+      "url": "http://mlcommons.org/croissant/"
+    },
+    {
+      "@id": "https://json-schema.org/specification",
+      "@type": "CreativeWork",
+      "name": "JSON Schema",
+      "url": "https://json-schema.org/specification"
+    },
+    {
+      "@id": "https://github.com/ai4os/ai4-metadata",
+      "@type": "CreativeWork",
+      "name": "AI4OS application metadata",
+      "url": "https://github.com/ai4os/ai4-metadata"
+    },
+    {
+      "@id": "https://bioschemas.org/profiles/ComputationalWorkflow",
+      "@type": "CreativeWork",
+      "name": "Bioschemas ComputationalWorkflow profile",
+      "url": "https://bioschemas.org/profiles/ComputationalWorkflow"
     }
   ]
 }
