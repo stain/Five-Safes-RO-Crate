@@ -1,0 +1,17 @@
+{
+  "_comment": "Placeholder for the minimal ARP example; not a real resource.",
+  "name": "Conduct experiment",
+  "description": "Placeholder for the minimal ARP example; not a real resource.",
+  "url": "https://agents.example.org/conduct-experiment",
+  "version": "0.1.0",
+  "capabilities": {
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": []
+}

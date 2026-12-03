@@ -1,0 +1,6 @@
+# Placeholder for the minimal ARP example; not a real resource.
+component_type: Flow
+agentspec_version: "26.1.0"
+id: minimal_workflow
+name: minimal_workflow
+description: Placeholder workflow of the minimal ARP example.

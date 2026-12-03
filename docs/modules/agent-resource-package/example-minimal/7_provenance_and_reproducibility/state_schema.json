@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MinimalAgentState",
+  "description": "Placeholder for the minimal ARP example; not a real resource.",
+  "type": "object",
+  "properties": {
+    "report": {
+      "type": "string"
+    }
+  }
+}

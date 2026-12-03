@@ -1,11 +1,14 @@
 {
   "@context": [
     "https://w3id.org/ro/crate/1.3/context",
+    "https://w3id.org/ro/terms/workflow-run/context",
     {
       "dpv": "https://w3id.org/dpv#",
       "ai": "https://w3id.org/dpv/ai#",
       "fair4ml": "https://w3id.org/fair4ml#",
-      "arp": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      "arp": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
+      "agentType": "arp:agentType",
+      "toolType": "arp:toolType"
     }
   ],
   "@graph": [
@@ -130,7 +133,18 @@
       ],
       "dpv:hasHumanInvolvement": {
         "@id": "https://w3id.org/dpv#HumanInvolvementForVerification"
-      }
+      },
+      "softwareRequirements": {
+        "@id": "https://gitlab.com/TIBHannover/aissistant/platform/-/tags/v2.5.4"
+      },
+      "agentType": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/A2A"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow"
+        }
+      ]
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research",
@@ -153,6 +167,13 @@
       "name": "Apache License 2.0",
       "identifier": "Apache-2.0",
       "description": "A permissive licence that allows reuse with attribution and includes a patent grant."
+    },
+    {
+      "@id": "https://spdx.org/licenses/MIT",
+      "@type": "CreativeWork",
+      "name": "MIT License",
+      "identifier": "MIT",
+      "description": "A permissive licence that allows reuse with attribution."
     },
     {
       "@id": "1_methodology/",
@@ -374,7 +395,10 @@
           "@id": "2_workflows_and_skills/prompts/synthesis.prompt.md"
         }
       ],
-      "contentSize": "13396"
+      "contentSize": "13396",
+      "runtimePlatform": {
+        "@id": "https://gitlab.com/TIBHannover/aissistant/platform/-/tags/v2.5.4"
+      }
     },
     {
       "@id": "2_workflows_and_skills/prompts/query_formulation.prompt.md",
@@ -453,7 +477,15 @@
       },
       "description": "MCP server description of the CORE search connector.",
       "contentSize": "388",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "toolType": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External"
+        }
+      ]
     },
     {
       "@id": "https://github.com/oacore/core-mcp",
@@ -485,7 +517,15 @@
       },
       "description": "MCP server description of the OpenAlex search connector.",
       "contentSize": "324",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "toolType": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External"
+        }
+      ]
     },
     {
       "@id": "3_data_and_infrastructure/eosc_search_mcp.json",
@@ -500,7 +540,15 @@
       },
       "description": "MCP server description of the EOSC dataset search connector.",
       "contentSize": "317",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "toolType": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External"
+        }
+      ]
     },
     {
       "@id": "4_training_and_dev/screening_few_shots.jsonl",
@@ -655,6 +703,40 @@
       },
       "description": "Agent Spec LLM configuration: the endpoint and model the agent calls.",
       "contentSize": "165"
+    },
+    {
+      "@id": "https://gitlab.com/TIBHannover/aissistant/platform/-/tags/v2.5.4",
+      "@type": "SoftwareApplication",
+      "name": "TIB AIssistant platform",
+      "version": "2.5.4",
+      "description": "Stands in for the EOSC AIssistant reference harness in this example: the runtime that loads the agent definition and runs it.",
+      "url": "https://gitlab.com/TIBHannover/aissistant/platform",
+      "codeRepository": "https://gitlab.com/TIBHannover/aissistant/platform",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT"
+      },
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Harness"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware"
+        }
+      ],
+      "containerImage": {
+        "@id": "#reference-harness-image"
+      }
+    },
+    {
+      "@id": "#reference-harness-image",
+      "@type": "ContainerImage",
+      "additionalType": {
+        "@id": "https://w3id.org/ro/terms/workflow-run#DockerImage"
+      },
+      "registry": "registry.example.org",
+      "name": "eosc-aissistant/reference-harness",
+      "tag": "2.5.4",
+      "description": "Placeholder: this container image does not exist. A real package SHOULD also give the image's sha256 digest."
     },
     {
       "@id": "https://platform.openai.com/docs/models/gpt-4o",
@@ -1061,6 +1143,64 @@
       }
     },
     {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Harness",
+      "@type": "DefinedTerm",
+      "name": "Harness",
+      "description": "Software that runs the agent: it loads the agent definition, calls the models and tools, and manages the agent's steps.",
+      "termCode": "Harness",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/ro/terms/workflow-run#DockerImage",
+      "@type": "DefinedTerm",
+      "name": "Docker image",
+      "description": "A Docker container image",
+      "termCode": "wfrun:DockerImage",
+      "url": "https://w3id.org/ro/terms/workflow-run#DockerImage"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/A2A",
+      "@type": "DefinedTerm",
+      "name": "A2A",
+      "description": "A value of agentType or toolType: called through the Agent2Agent protocol.",
+      "termCode": "A2A",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow",
+      "@type": "DefinedTerm",
+      "name": "Agent Spec workflow",
+      "description": "A value of agentType: defined as a workflow in the Open Agent Specification.",
+      "termCode": "AgentSpecWorkflow",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP",
+      "@type": "DefinedTerm",
+      "name": "MCP",
+      "description": "A value of toolType: called through the Model Context Protocol.",
+      "termCode": "MCP",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External",
+      "@type": "DefinedTerm",
+      "name": "External",
+      "description": "A value of agentType or toolType: runs elsewhere, as a service reached through its endpoint.",
+      "termCode": "External",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
       "@type": "DefinedTermSet",
       "name": "Agent Resource Package terms",
@@ -1131,6 +1271,21 @@
         },
         {
           "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Harness"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/A2A"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External"
         }
       ]
     },

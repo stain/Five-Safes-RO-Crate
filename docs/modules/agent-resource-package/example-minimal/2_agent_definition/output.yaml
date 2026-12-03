@@ -1,0 +1,6 @@
+# Placeholder for the minimal ARP example; not a real resource.
+# What the agent produces, and how to use it, for handoff to another agent.
+outputs:
+  - name: report
+    media_type: text/markdown
+    description: A short report for the next agent.

@@ -7,7 +7,7 @@ theme:
 # Payload files of example RO-Crates are published as they are, not rendered as pages
 # (the build workflow copies them into the site)
 exclude_docs: |
-  modules/*/example/**/*.md
+  modules/*/example*/**/*.md
 extra_css:
   - stylesheets/extra.css
 nav:

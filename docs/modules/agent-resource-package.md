@@ -13,7 +13,7 @@ Authors:
 * Published: 2027-XX-XX
 * Profile Crate: [ro-crate-metadata.json](agent-resource-package/ro-crate-metadata.json) (<a href="ro-crate-preview.html">preview</a>), with <a href="rules/">machine-actionable rules</a> and [SHACL shapes](agent-resource-package/shacl/arp/0.1/must/0_masp_rules.ttl) generated from them
 * JSON-LD context: [context.jsonld](agent-resource-package/context.jsonld)
-* Example: [Exploratory Research Agent](agent-resource-package/example/ro-crate-metadata.json) (<a href="example/ro-crate-preview.html">preview</a>)
+* Examples: a [minimal ARP](agent-resource-package/example-minimal/ro-crate-metadata.json) (<a href="example-minimal/ro-crate-preview.html">preview</a>), and a full one for the [Exploratory Research Agent](agent-resource-package/example/ro-crate-metadata.json) (<a href="example/ro-crate-preview.html">preview</a>)
 * Comments and suggestions: <https://github.com/eScienceLab/Five-Safes-RO-Crate/issues>
 
 _The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [[RFC2119](https://doi.org/10.17487/RFC2119)] [[RFC8174](https://doi.org/10.17487/RFC8174)] when, and only when, they appear in all capitals, as shown here._
@@ -33,17 +33,28 @@ Each agent includes only the resources relevant to its purpose, and the package 
 
 An ARP MUST conform to RO-Crate 1.3, and declares this profile in its Root Data Entity's `conformsTo` (see: [The Package](#the-package)). The draft ARP requirements distinguish three stages; this version of the profile defines the first:
 
+Requirements use the key words of BCP 14: MUST, SHOULD and MAY. What the draft ARP requirements call "could" is MAY here.
+
 | Resource or capability | Valid ARP (this profile) | Deployable instance (proposed) | Scientific quality (proposed) |
 |---|---|---|---|
-| RO-Crate metadata | MUST | MUST | MUST |
-| [Agent](#the-agent) and [agent definition](#the-agent-definition) | MUST | MUST | MUST |
-| Agent definition in Open Agent Specification | SHOULD | MUST, if a declarative runtime is used | To be agreed |
-| Runtime dependencies and bindings | As applicable | MUST | Versioned |
-| [A2A Agent Card](#agent-cards) | SHOULD, as a template, where applicable | MUST, for A2A | MUST, for networked agents |
-| Methodology and tools | As applicable | As applicable | As applicable |
+| RO-Crate metadata: [the package](#the-package) | MUST | MUST | MUST |
+| [The agent](#the-agent), and its [agent definition](#the-agent-definition) | MUST | MUST | MUST |
+| [State schema](#state-schema) | MUST | MUST | MUST |
+| [Agent type](#agent-and-tool-types) | SHOULD | MUST | MUST |
+| Agent definition in a published format, such as the Open Agent Specification | SHOULD | MUST, if a declarative runtime is used | To be agreed |
+| [A2A Agent Card](#agent-cards) | SHOULD, as a template, where the agent is called through A2A | MUST, for A2A | MUST, for networked agents |
+| [Output description](#output-description) | SHOULD | SHOULD | SHOULD |
+| [Tools](#tools-and-interfaces), where the agent uses any | SHOULD | MUST | MUST |
+| [Tool type](#agent-and-tool-types) | MAY | SHOULD | SHOULD |
+| [Subagents](#subagents), where the agent uses any | SHOULD | MUST | MUST |
+| Runtime dependencies and bindings, such as a [harness and container image](#harnesses-and-containers) | MAY | MUST | Versioned |
+| [Models](#models) | MAY | SHOULD | MUST |
+| [Methodology](#methodology-and-policies) | MAY | MAY | SHOULD |
+| [Development and training data](#data-and-benchmarks) | MAY | MAY | SHOULD |
 | [Evaluation benchmark](#data-and-benchmarks) | MAY | Not needed to run | MUST (proposed) |
-| [State schema](#state-schema) | SHOULD | Use-case dependent | Use-case dependent |
 | Provenance and security needs | Declared where they apply | Enforced | Provenance expected |
+
+The draft ARP requirements from the AIssistant perspective mark the agent definition and the state schema as mandatory, and these are the MUSTs of a valid ARP. The earlier architecture briefing proposed the state schema as recommended; this draft follows the later document.
 
 The later stages could become profiles of their own, such as `https://w3id.org/eosc-aissistant/arp-profile/0.1/deployable`, each `isProfileOf` this one, so that a package declares in `conformsTo` every stage it meets.
 
@@ -86,6 +97,8 @@ The agent is the Root Data Entity's `mainEntity`: one exact version of the softw
 | `ai:hasModel` | SHOULD | Each [model](#models) the agent calls. |
 | `ai:hasCapability` | MAY | What the agent can do, as DPV AI capabilities such as `ai:InformationRetrieval`, `ai:TextClassification` and `ai:AutomaticSummarisation`. |
 | `dpv:hasHumanInvolvement` | MAY | How people take part in the agent's work, such as `dpv:HumanInvolvementForVerification` where a person confirms uncertain decisions. |
+| `softwareRequirements` | SHOULD | The [harness](#harnesses-and-containers) the agent runs in, and other dependencies, such as a requirements file. |
+| `agentType` | SHOULD | The [kind of agent](#agent-and-tool-types), so that a platform can tell whether it can run it. |
 
 ```json
 {
@@ -95,6 +108,10 @@ The agent is the Root Data Entity's `mainEntity`: one exact version of the softw
   "version": "0.1.0-baseline",
   "description": "Surveys scholarly literature, identifies relevant FAIR datasets, and synthesizes existing findings.",
   "url": "https://agents.cloud.ai4eosc.eu/eosc-aissistant/exploratory-research",
+  "agentType": [
+    {"@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/A2A"},
+    {"@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow"}
+  ],
   "dct:isVersionOf": {"@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research"},
   "license": {"@id": "https://spdx.org/licenses/Apache-2.0"},
   "publisher": {"@id": "https://core.ac.uk/"},
@@ -112,15 +129,51 @@ The agent is the Root Data Entity's `mainEntity`: one exact version of the softw
 
 ### The Agent Definition
 
-An ARP MUST contain at least one agent definition: the file that defines the agent's workflow, the models it calls and the tools it uses.
+An ARP MUST contain at least one agent definition: the file that defines the agent's workflow, the models it calls and the tools it uses. Where the definition is several files, such as LangGraph code with its container files, the main file is the agent definition, and the folder holding the files carries `arp:AgentDefinition` as well. RO-Crate 1.3 requires a `ComputationalWorkflow` to be a `File`, so the folder is a plain `Dataset`.
 
 | Property | Requirement | Description |
 |---|---|---|
 | `@type` | MUST include `File`, `SoftwareSourceCode` and `ComputationalWorkflow` | As [Workflow RO-Crate](https://w3id.org/workflowhub/workflow-ro-crate/) describes a workflow. |
-| `conformsTo` | MUST include the exact version of the format the definition is written in; SHOULD also include the [Bioschemas ComputationalWorkflow profile](https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE) | The format SHOULD be the [Open Agent Specification](https://oracle.github.io/agent-spec/), such as `https://oracle.github.io/agent-spec/26.1.0/`. |
-| `programmingLanguage` | SHOULD | The same format, as a `ComputerLanguage` with `name`, `url` and `version`. |
+| `conformsTo` | SHOULD include the exact version of the format the definition is written in, where it follows a published one, and the [Bioschemas ComputationalWorkflow profile](https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE) | The format SHOULD be the [Open Agent Specification](https://oracle.github.io/agent-spec/), such as `https://oracle.github.io/agent-spec/26.1.0/`. Code written for a framework, such as LangGraph, follows no published format: its `programmingLanguage` and the agent's `agentType` say what it is. |
+| `programmingLanguage` | SHOULD | The format or language, as a `ComputerLanguage` with `name`, `url` and `version`. |
 | `additionalType` | SHOULD include `arp:AgentDefinition` | |
+| `runtimePlatform` | SHOULD | Each [harness](#harnesses-and-containers) that can run the definition. |
 | `hasPart` | MAY | Prompts and other files the definition refers to. |
+
+### Agent and Tool Types
+
+A platform such as AIssistant needs to tell from the metadata whether it can run an agent, and how. The agent's `agentType` (`arp:agentType`) SHOULD say what kind of agent it is, and a tool's `toolType` (`arp:toolType`) MAY say what kind of tool it is. Each value is a term from the [ARP term set](#agent-resource-package-terms), and a type that combines several aspects is several values, not one string:
+
+| Aspect | Terms | Draft value it replaces |
+|---|---|---|
+| How it is called | `arp:A2A`, `arp:MCP` | `a2a`, `mcp` |
+| How it is built | `arp:AgentSpecWorkflow`, `arp:LangGraph`, `arp:HarnessWithSkills` | `workflow`, `langgraph`, `harness+skills+llm` |
+| Where it runs | `arp:Local`, `arp:External` | `local`, `external` |
+
+So `a2a+workflow` becomes `arp:A2A` and `arp:AgentSpecWorkflow`, and `mcp+external` becomes `arp:MCP` and `arp:External`. New terms can be added to the term set, and old ones deprecated, without changing the profile. The types are a quick way to choose an agent; they SHOULD agree with the `conformsTo` of its files, which gives the exact versions.
+
+```json
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    {
+      "arp": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
+      "agentType": "arp:agentType",
+      "toolType": "arp:toolType"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "https://w3id.org/eosc-aissistant/agents/example-minimal/0.1.0",
+      "@type": ["SoftwareApplication", "ai:AIAgent"],
+      "agentType": [
+        {"@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/A2A"},
+        {"@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow"}
+      ]
+    }
+  ]
+}
+```
 
 ### Agent Cards
 
@@ -128,7 +181,23 @@ An A2A Agent Card describes how other agents discover and call the agent. It is 
 
 ### Tools and Interfaces
 
-Each tool or service the agent can call is described by a `File` with `additionalType` `arp:ToolInterface`, such as an MCP `server.json` or an OpenAPI document, that is `about` the service. The service is a `SoftwareApplication` with `name`, `url`, `version` and, where known, `codeRepository`, and `conformsTo` the protocol version it implements. Endpoints and credentials of a particular deployment are not part of the package.
+Each tool or service the agent can call is described by a `File` with `additionalType` `arp:ToolInterface`, such as an MCP `server.json` or an OpenAPI document, that is `about` the service. The service is a `SoftwareApplication` with `name`, `url`, `version` and, where known, `codeRepository`, and `conformsTo` the protocol version it implements. Endpoints and credentials of a particular deployment are not part of the package. A tool MAY carry a [`toolType`](#agent-and-tool-types).
+
+A local tool, built from the package and run in a container, is a folder with its code and container files: its `Dockerfile` `conformsTo` the [Dockerfile reference](https://docs.docker.com/reference/dockerfile/), and its `docker-compose.yaml` the [Compose Specification](https://compose-spec.io/). Neither has a versioned identifier, so the files conform to these version-less ones.
+
+### Subagents
+
+An agent that hands work to other agents lists each of them in its `hasPart`. A subagent is described as an agent of its own, typed `SoftwareApplication` and `ai:AIAgent`, with `name`, `version`, `url` and an `agentType`:
+
+- an external subagent, reached as a service, is described by its Agent Card, which is `about` it, and its `url` is its endpoint;
+- a local subagent has its own agent definition and container files in the package;
+- a subagent shared by several packages MAY have an ARP of its own, referenced as an RO-Crate: a `Dataset` whose `@id` is that ARP's identifier and whose `conformsTo` includes `https://w3id.org/ro/crate`.
+
+The folder holding the subagents carries `arp:Subagents`.
+
+### Output Description
+
+An output description says what the agent produces and how to use it, for example for handoff to another agent. It is a file with `arp:OutputDescription` that is `about` the agent. Where it is written as a JSON Schema, it `conformsTo` JSON Schema, and can then be checked.
 
 ### Data and Benchmarks
 
@@ -155,9 +224,56 @@ A model the agent calls is an entity of its own, named by the agent's `ai:hasMod
 
 A model card is a `CreativeWork` that is `about` the model.
 
+### Harnesses and Containers
+
+A **harness** is the software that runs the agent: it loads the agent definition, calls the models and tools, and manages the agent's steps. A package can name the harnesses it was built and tested with, and the container image each runs in, so that someone else can run the agent the same way. Naming a harness does not tie the agent to it: an agent definition written in Agent Spec can list several.
+
+A harness is a `SoftwareApplication`:
+
+| Property | Requirement | Description |
+|---|---|---|
+| `@id` | MUST be an absolute IRI | One exact release, such as a tag of the harness's repository. |
+| `name`, `version`, `url` | MUST | As RO-Crate requires of software. |
+| `additionalType` | SHOULD include `arp:Harness` | Also the component term `arp:ModelsAndSoftware`, as a harness is usually held outside the package. |
+| `codeRepository`, `license` | SHOULD | |
+| `containerImage` | SHOULD | The container image the harness runs in, or the image's URL. |
+
+The agent names the harness with `softwareRequirements`, and the agent definition names each harness that can run it with `runtimePlatform`. Configuration that binds the definition to one harness, such as tool bindings or an adapter configuration, is a file with `arp:HarnessBinding` that is `about` the harness. Credentials and the endpoints of a particular deployment are not part of the package.
+
+A container image is described as in the [Process Run Crate profile](https://www.researchobject.org/workflow-run-crate/profiles/process_run_crate/#representing-container-images): a `ContainerImage` with `additionalType` `DockerImage` or `SIFImage`, `registry`, `name`, `tag` and, to identify the exact image, `sha256`. These terms come from the [Workflow Run Crate vocabulary](https://w3id.org/ro/terms/workflow-run), so the package adds its context, `https://w3id.org/ro/terms/workflow-run/context`, after the RO-Crate context. Workflow Run Crate defines `containerImage` on a `CreateAction`, the run that used the image; an ARP records no runs, so this profile uses it on the harness.
+
+The example names TIB's AIssistant platform as a stand-in for the EOSC AIssistant reference harness, with a placeholder image:
+
+```json
+[
+  {
+    "@id": "https://gitlab.com/TIBHannover/aissistant/platform/-/tags/v2.5.4",
+    "@type": "SoftwareApplication",
+    "name": "TIB AIssistant platform",
+    "version": "2.5.4",
+    "url": "https://gitlab.com/TIBHannover/aissistant/platform",
+    "codeRepository": "https://gitlab.com/TIBHannover/aissistant/platform",
+    "license": {"@id": "https://spdx.org/licenses/MIT"},
+    "additionalType": [
+      {"@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Harness"},
+      {"@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware"}
+    ],
+    "containerImage": {"@id": "#reference-harness-image"}
+  },
+  {
+    "@id": "#reference-harness-image",
+    "@type": "ContainerImage",
+    "additionalType": {"@id": "https://w3id.org/ro/terms/workflow-run#DockerImage"},
+    "registry": "registry.example.org",
+    "name": "eosc-aissistant/reference-harness",
+    "tag": "2.5.4"
+  }
+]
+```
+
 ### State Schema
 
-A state schema describes the agent's reusable state and outputs, such as the counts and records a review produces. It is a JSON Schema `File` with `additionalType` `arp:StateSchema` and `conformsTo` its meta-schema, such as `https://json-schema.org/draft/2020-12/schema`. A state exported by a run of the agent `conformsTo` the state schema's `$id`, so that another instance can read it.
+An ARP MUST include a state schema, which describes the agent's reusable state and outputs, such as the counts and records a review produces. It is a JSON Schema `File` with `additionalType` `arp:StateSchema` and `conformsTo` its meta-schema, such as `https://json-schema.org/draft/2020-12/schema`. A state exported by a run of the agent `conformsTo` the state schema's `$id`, so that another instance can read it.
 
 ### Methodology and Policies
 
@@ -165,12 +281,12 @@ Protocols, criteria and templates the agent follows are files with `arp:Protocol
 
 ## Components
 
-The draft ARP specification gives each kind of resource a numbered folder, such as `1_methodology/` and `5_evaluation_benchmarks/`, so that the folder's name says what its files are for. That has several drawbacks:
+The draft ARP specifications give each kind of resource a numbered folder, such as `1_methodology/` and `5_evaluation_benchmarks/`, so that the folder's name says what its files are for. In this profile, folder names and their numbers carry no meaning: a folder's component term says what it holds. Relying on names has several drawbacks:
 
-- the meaning is in a name, which no metadata records and which drafts already spell differently (`6_provenance_and_reproducibility` and `7_provenance_and_reproducibility`);
+- the meaning is in a name, which no metadata records and which drafts already number and spell differently (`3_data_and_infrastructure` and `3_tools`; `6_provenance_and_reproducibility` and `7_provenance_and_reproducibility`);
 - one folder can hold several kinds of resource, such as workflows and skills, or models and software, and a resource can serve more than one purpose;
 - a resource held outside the package, such as a model on Hugging Face or an MCP server in its own repository, has no folder;
-- a rule such as "the folder needs to exist but can be empty" checks a directory, not the resources in it.
+- a rule such as "the folder needs to exist but can be empty" checks a directory, not the resources in it. An ARP need not have empty folders: a component it does not have is simply absent.
 
 There are four ways to record the kind of a resource in the metadata instead:
 
@@ -186,23 +302,26 @@ The recommended approach is `additionalType`, with terms at two levels:
 - **component terms**, one for each kind of folder, on the `Dataset` of that folder, or on a single resource outside any folder;
 - **resource terms**, on each file or external resource, for what it is within its component, such as an Agent Card or a prompt.
 
-The component terms are the component names the draft ARP manifest already uses, such as `models_and_software` for the `6_*` folder, so a manifest written that way converts to the RO-Crate one to one. Each covers one or more of the components of the ARP's conceptual definition.
+The component terms follow the component names the draft ARP manifest uses, such as `models_and_software`, so a manifest written that way converts to the RO-Crate one to one. Each covers one or more of the components of the ARP's conceptual definition. A folder MAY carry several component terms, and a component MAY be spread over several folders.
 
-Folder names then carry no meaning: the numbered folders can stay as a convention for people, and a requirement such as "an ARP has an agent definition" becomes "the Root Data Entity reaches, through `hasPart`, an entity whose `additionalType` includes `arp:AgentDefinition`". The terms form a version-less `DefinedTermSet`, `https://w3id.org/eosc-aissistant/arp-profile/terms/`, so that a term keeps its IRI across versions of the ARP profile; the prefix `arp:` stands for that namespace. They are listed under [Terms and Context](#terms-and-context), and in the Profile Crate. An ARP MAY describe the terms it uses as `DefinedTerm` entities with `inDefinedTermSet`, so that its preview shows their names.
+The numbered folders can stay as a convention for people, and a requirement such as "an ARP has an agent definition" becomes "the Root Data Entity reaches, through `hasPart`, an entity whose `additionalType` includes `arp:AgentDefinition`". The terms form a version-less `DefinedTermSet`, `https://w3id.org/eosc-aissistant/arp-profile/terms/`, so that a term keeps its IRI across versions of the ARP profile; the prefix `arp:` stands for that namespace. They are listed under [Terms and Context](#terms-and-context), and in the Profile Crate. An ARP MAY describe the terms it uses as `DefinedTerm` entities with `inDefinedTermSet`, so that its preview shows their names.
 
-| Component term | Manifest key | Folder in the example | Conceptual components | Resource terms |
-|---|---|---|---|---|
-| `arp:Methodology` | `methodology` | `1_methodology/` | Methodology and protocol | `arp:Protocol`, `arp:Criteria`, `arp:Template` |
-| `arp:WorkflowsAndSkills` | `workflows_and_skills` | `2_workflows_and_skills/` | Workflow and orchestration; Skills | `arp:AgentDefinition`, `arp:AgentCard`, `arp:Prompt` |
-| `arp:ToolsAndInterfaces` | `tools_and_interfaces` | `3_data_and_infrastructure/` | Tools and interfaces | `arp:ToolInterface` |
-| `arp:TrainingAndDev` | `training_and_dev` | `4_training_and_dev/` | Primary and training data | `arp:DevelopmentData` |
-| `arp:EvaluationBenchmarks` | `evaluation_benchmarks` | `5_evaluation_benchmarks/` | Benchmarks and evaluation resources | `arp:Benchmark`, `arp:BenchmarkData`, `arp:EvaluationScript` |
-| `arp:ModelsAndSoftware` | `models_and_software` | `6_models_and_software/` | Models and controller; Software and configuration | `arp:ModelConfiguration`, `arp:DeploymentDescriptor` |
-| `arp:Provenance` | `provenance` | `7_provenance_and_reproducibility/` | State and audit | `arp:StateSchema`, `arp:AuditPolicy` |
+| Component term | Requirement | Manifest key | Folder in the full example | Folder in the minimal example | Resource terms |
+|---|---|---|---|---|---|
+| `arp:WorkflowsAndSkills` | MUST, as it holds the agent definition | `workflows_and_skills` | `2_workflows_and_skills/` | `2_agent_definition/` | `arp:AgentDefinition`, `arp:AgentCard`, `arp:Prompt`, `arp:OutputDescription` |
+| `arp:Provenance` | MUST, as it holds the state schema | `provenance` | `7_provenance_and_reproducibility/` | `7_provenance_and_reproducibility/` | `arp:StateSchema`, `arp:AuditPolicy` |
+| `arp:ToolsAndInterfaces` | SHOULD, where the agent uses tools | `tools_and_interfaces` | `3_data_and_infrastructure/` | `3_tools/` | `arp:ToolInterface` |
+| `arp:Subagents` | SHOULD, where the agent uses subagents | none | none | `4_subagents/` | `arp:AgentCard`, `arp:AgentDefinition` |
+| `arp:ModelsAndSoftware` | MAY | `models_and_software` | `6_models_and_software/` | none | `arp:ModelConfiguration`, `arp:DeploymentDescriptor`, `arp:Harness`, `arp:HarnessBinding` |
+| `arp:Methodology` | MAY | `methodology` | `1_methodology/` | none | `arp:Protocol`, `arp:Criteria`, `arp:Template` |
+| `arp:TrainingAndDev` | MAY | `training_and_dev` | `4_training_and_dev/` | none | `arp:DevelopmentData` |
+| `arp:EvaluationBenchmarks` | MAY | `evaluation_benchmarks` | `5_evaluation_benchmarks/` | `6_evaluation_benchmark/` | `arp:Benchmark`, `arp:BenchmarkData`, `arp:EvaluationScript` |
 
-The `3_data_and_infrastructure/` folder shows why the term is needed: its name suggests data, but it holds the tool descriptions.
+A requirement on a component is met by the resources it requires, wherever they are: an ARP whose agent definition is in a folder called `agent/`, tagged `arp:WorkflowsAndSkills`, meets it as well as one that uses `2_agent_definition/`. A resource held outside any folder, such as an external model or MCP server, carries the component term itself.
 
-In the example, each folder, including `2_workflows_and_skills/prompts/`, is reachable from the Root Data Entity through `hasPart`, and is a `Dataset` with its component terms, each file has a resource term, and the external model and MCP server carry the component term of the component they belong to, as they have no folder. The example describes each term it uses as a `DefinedTerm`. The development and test splits are also marked with the DPV terms `ai:ValidationData` and `ai:TestingData`.
+The two examples number their folders differently, and the full example's `3_data_and_infrastructure/` holds tool descriptions despite its name: in both, the terms say what each folder holds.
+
+In the full example, each folder, including `2_workflows_and_skills/prompts/`, is reachable from the Root Data Entity through `hasPart`, and is a `Dataset` with its component terms, each file has a resource term, and the external model and MCP server carry the component term of the component they belong to, as they have no folder. The example describes each term it uses as a `DefinedTerm`. The development and test splits are also marked with the DPV terms `ai:ValidationData` and `ai:TestingData`.
 
 A few resources need no resource term, because their `conformsTo` already says what they are: the Croissant descriptions, and the agent itself, which is the Root Data Entity's `mainEntity`.
 
@@ -266,6 +385,8 @@ An agent's resources are mostly JSON and YAML files, and the media type alone do
 | JSON Lines | Example, few-shot and benchmark records | `{"@id": "https://jsonlines.org/"}` | None: JSON Lines has no versions, so files conform to the version-less `@id` | `encodingFormat` is `application/jsonl`, which is not yet registered. |
 | JSON Schema | A schema, such as the agent's state schema | `{"@id": "https://json-schema.org/specification"}` | The meta-schema in the schema's `$schema`, such as `{"@id": "https://json-schema.org/draft/2020-12/schema"}` | A document written to follow a schema conforms to the schema's own `$id`: a state export produced by a run of the agent `conformsTo` the ARP's state schema, which is how a consumer knows how to read it. |
 | AI4OS metadata | Deployment metadata for the AI4EOSC platform | `{"@id": "https://github.com/ai4os/ai4-metadata"}` | `{"@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json"}` | The file is `about` the agent and records its `metadata_version`. |
+| Dockerfile | The build file of a container for a local tool, subagent or harness | `{"@id": "https://docs.docker.com/reference/dockerfile/"}` | None: the reference has no versions | `encodingFormat` is `text/plain`. |
+| Compose Specification | A `docker-compose.yaml` that runs local containers | `{"@id": "https://compose-spec.io/"}` | None: its JSON Schema has no absolute `$id` | `encodingFormat` is `application/yaml`. |
 | Agent Skills | A skill folder with a `SKILL.md` | `{"@id": "https://agentskills.io/specification"}` | None yet: the specification has no versions | The skill folder is a `Dataset` with its own `version`. |
 | Protocols and checklists, such as PRISMA 2020 | A methodological guideline the agent follows | Not applicable | None: a guideline is not a file format | The packaged file `encodesCreativeWork` the guideline, identified by its DOI, such as `https://doi.org/10.1136/bmj.n71`, and typed `["CreativeWork", "HowTo"]` with its `version`: the file and the guideline are separate entities, so the same guideline can be packaged in several formats. |
 
@@ -313,8 +434,26 @@ The terms form the version-less `DefinedTermSet` `https://w3id.org/eosc-aissista
 | `arp:EvaluationScript` | A resource | Code that runs the agent on a benchmark and scores it. |
 | `arp:ModelConfiguration` | A resource | Settings for calling a model, such as its endpoint and parameters. |
 | `arp:DeploymentDescriptor` | A resource | Metadata needed to deploy the agent on a platform. |
+| `arp:Subagents` | A component: on the `Dataset` of a folder | Other agents the agent calls or hands work to, each described as an agent. |
+| `arp:OutputDescription` | A resource | What the agent produces and how to use it, for example for handoff to another agent. |
+| `arp:Harness` | A resource | Software that runs the agent: it loads the agent definition, calls the models and tools, and manages the agent's steps. |
+| `arp:HarnessBinding` | A resource | Configuration that binds the agent definition to one harness, such as tool bindings or an adapter configuration. |
 | `arp:StateSchema` | A resource | A schema for the agent's reusable state and outputs. |
 | `arp:AuditPolicy` | A resource | Which events of a run are logged for audit. |
+
+The term set also defines two properties and the values they take (see: [Agent and Tool Types](#agent-and-tool-types)):
+
+| Term | Used on | Meaning |
+|---|---|---|
+| `arp:agentType` | A property of an agent | The kind of agent, as one or more of the terms below. |
+| `arp:toolType` | A property of a tool, or of a file or folder that describes or implements one | The kind of tool, as one or more of the terms below. |
+| `arp:A2A` | A value of `agentType` or `toolType` | Called through the Agent2Agent protocol. |
+| `arp:MCP` | A value of `toolType` | Called through the Model Context Protocol. |
+| `arp:AgentSpecWorkflow` | A value of `agentType` | Defined as a workflow in the Open Agent Specification. |
+| `arp:LangGraph` | A value of `agentType` | Implemented with LangGraph. |
+| `arp:HarnessWithSkills` | A value of `agentType` | A general harness that gives a language model skills and tools, without a fixed workflow. |
+| `arp:Local` | A value of `agentType` or `toolType` | Runs where the agent is deployed, typically from a container built from the package. |
+| `arp:External` | A value of `agentType` or `toolType` | Runs elsewhere, as a service reached through its endpoint. |
 
 ### Vocabularies
 
@@ -323,21 +462,25 @@ The terms form the version-less `DefinedTermSet` `https://w3id.org/eosc-aissista
 | [DPV AI extension](https://w3id.org/dpv/ai) 2.3 | `https://w3id.org/dpv/ai#` (`ai:`) | `AIAgent` for the agent; `hasModel`, `hasCapability` and `hasTechnique`; `TrainedModel`, `FineTunedModel`, `LLM` and `GPAIModel` for models; `TrainingData`, `ValidationData` and `TestingData` for the roles of data; `ModelTraining` and `ModelFineTuning` for a recorded training run; capabilities such as `InformationRetrieval`, `TextClassification`, `AutomaticSummarisation` and `QuestionAnswering`. |
 | [Data Privacy Vocabulary](https://w3id.org/dpv) 2.3 | `https://w3id.org/dpv#` (`dpv:`) | `hasHumanInvolvement`, with `HumanInvolvementForVerification`, `HumanInvolvementForDecision` or `HumanInvolvementForOversight`; `Policy`; `hasRisk`. |
 | [FAIR4ML](https://w3id.org/fair4ml) 0.1.0 | `https://w3id.org/fair4ml#` (`fair4ml:`) | `intendedUse` on the agent; `fineTunedFrom`, `trainedOn`, `validatedOn` and `testedOn` on models. `fair4ml:MLModel` is not required. |
+| [Workflow Run Crate terms](https://w3id.org/ro/terms/workflow-run) | `https://w3id.org/ro/terms/workflow-run#`, through the context `https://w3id.org/ro/terms/workflow-run/context` | `ContainerImage`, `DockerImage` and `SIFImage`; `containerImage`, `registry`, `tag` and `sha256`. |
 | [Dublin Core Terms](http://purl.org/dc/terms/) | `http://purl.org/dc/terms/` (`dct:`) | `isVersionOf` and `hasVersion`, already bound by the RO-Crate context. |
 
 DPV AI 2.3 also has `ai:hasTrainingData`, `ai:hasValidationData` and `ai:hasTestingData`, but their ranges are shifted by one: `ai:hasTrainingData` ranges over `ai:TestingData`, `ai:hasTestingData` over `ai:ValidationData`, and `ai:hasValidationData` over `ai:TrainingData`. This profile uses the FAIR4ML properties instead until DPV corrects them.
 
-The profile's context binds the prefixes. Its IRI is `https://w3id.org/eosc-aissistant/arp-profile/context`, and a package MAY reference it after the RO-Crate context, or embed its bindings:
+The profile's context binds the prefixes. Its IRI is `https://w3id.org/eosc-aissistant/arp-profile/context`, and a package MAY reference it after the RO-Crate context, or embed its bindings. A package that describes container images also adds the Workflow Run context:
 
 ```json
 {
   "@context": [
     "https://w3id.org/ro/crate/1.3/context",
+    "https://w3id.org/ro/terms/workflow-run/context",
     {
       "arp": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
       "ai": "https://w3id.org/dpv/ai#",
       "dpv": "https://w3id.org/dpv#",
-      "fair4ml": "https://w3id.org/fair4ml#"
+      "fair4ml": "https://w3id.org/fair4ml#",
+      "agentType": "arp:agentType",
+      "toolType": "arp:toolType"
     }
   ]
 }
@@ -348,16 +491,29 @@ The profile's context binds the prefixes. Its IRI is `https://w3id.org/eosc-aiss
 
 ## Machine-Actionable Rules
 
-The [Profile Crate](agent-resource-package/ro-crate-metadata.json) holds [MASP](https://github.com/Language-Research-Technology/ro-crate-masp) rules for a valid ARP, from which the <a href="rules/">rules page</a> and the [SHACL shapes](agent-resource-package/shacl/arp/0.1/must/0_masp_rules.ttl) are generated. Only unconditional MUST requirements are counts; SHOULD and MAY requirements are suggested properties. The rules require the package's properties, one agent typed `SoftwareApplication` and `ai:AIAgent`, and at least one agent definition. MASP selects entities by type, not by `additionalType`, so the folder and resource terms are suggested properties.
+The [Profile Crate](agent-resource-package/ro-crate-metadata.json) holds [MASP](https://github.com/Language-Research-Technology/ro-crate-masp) rules for a valid ARP, from which the <a href="rules/">rules page</a> and the [SHACL shapes](agent-resource-package/shacl/arp/0.1/must/0_masp_rules.ttl) are generated. Only unconditional MUST requirements are counts; SHOULD and MAY requirements are suggested properties. The rules require the package's properties, an agent typed `SoftwareApplication` and `ai:AIAgent`, and at least one agent definition typed `SoftwareSourceCode` and `ComputationalWorkflow`. MASP selects entities by type, not by `additionalType`, so the folder and resource terms, and with them the required state schema, are not checked by the rules yet.
 
 ```sh
 npx --yes --package @crate-works/ro-crate-masp-validator@0.1.0 masp-validate package/ro-crate-metadata.json ro-crate-metadata.json
 rocrate-validator validate --extra-profiles-path shacl -p arp-0.1 package/
 ```
 
-## Example
+## Examples
 
-The [example ARP](agent-resource-package/example/ro-crate-metadata.json) (<a href="example/ro-crate-preview.html">preview</a>) packages the EOSC AIssistant Exploratory Research Agent from the draft ARP specification, with placeholder files where the draft has none. Its draft manifest maps to the RO-Crate as follows:
+The [minimal example](agent-resource-package/example-minimal/ro-crate-metadata.json) (<a href="example-minimal/ro-crate-preview.html">preview</a>) is the ARP minimal requirements example from the AIssistant perspective, completed to conform to this profile. It holds only what is needed to load and run the agent, with an external and a local tool, an external A2A subagent and a local LangGraph subagent, and leaves out the empty folders of the draft. From its draft metadata:
+
+| Draft | In the RO-Crate |
+|---|---|
+| `agentType` on the `2_agent_definition/` folder, such as `a2a+workflow` | `agentType` on the agent, the Root Data Entity's `mainEntity`, as `arp:A2A` and `arp:AgentSpecWorkflow` |
+| `toolType`, such as `mcp+external` | `toolType` as `arp:MCP` and `arp:External` |
+| The `arp` namespace `https://some-definition-site.org/arp/terms#` | `https://w3id.org/eosc-aissistant/arp-profile/terms/` |
+| Empty `datePublished` and `license` | Values, as RO-Crate requires |
+| `4_subagents/` | A folder with `arp:Subagents`; each subagent an agent of its own |
+| `output.yaml` | A file with `arp:OutputDescription` |
+| `skills/` | A skill folder that `conformsTo` the Agent Skills specification |
+| `Dockerfile`, `docker-compose.yaml` | Files that `conformsTo` the Dockerfile reference and the Compose Specification |
+
+The [full example](agent-resource-package/example/ro-crate-metadata.json) (<a href="example/ro-crate-preview.html">preview</a>) packages the EOSC AIssistant Exploratory Research Agent from the draft ARP specification, with placeholder files where the draft has none. Its draft manifest maps to the RO-Crate as follows:
 
 | Manifest field | In the RO-Crate |
 |---|---|

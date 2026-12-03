@@ -1,0 +1,4 @@
+# Placeholder for the minimal ARP example; not a real resource.
+services:
+  my-custom-mcp:
+    build: .

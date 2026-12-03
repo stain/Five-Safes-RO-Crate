@@ -160,8 +160,8 @@
     sh:property [
         sh:path <http://schema.org/hasPart> ;
         sh:name """Agent: hasPart""" ;
-        sh:description """SHOULD: the agent definition and the configuration it runs with.""" ;
-        sh:or ( [ sh:class <http://schema.org/MediaObject> ] [ sh:class <http://schema.org/MediaObject> ] ) ;
+        sh:description """SHOULD: the agent definition, the configuration it runs with, and any subagents.""" ;
+        sh:or ( [ sh:class <http://schema.org/SoftwareSourceCode> ] [ sh:class <http://schema.org/MediaObject> ] [ sh:class <http://schema.org/Dataset> ] [ sh:class <http://schema.org/SoftwareApplication> ] ) ;
         sh:message """Agent: hasPart (MASP rule #prop_hasPart_Agent)""" ;
     ] ;
     sh:property [
@@ -198,16 +198,29 @@
         sh:description """SHOULD: what the agent is for, and where its scope ends.""" ;
         sh:nodeKind sh:Literal ;
         sh:message """Agent: fair4ml:intendedUse (MASP rule #prop_fair4ml_intendedUse_Agent)""" ;
+    ] ;
+    sh:property [
+        sh:path <http://schema.org/softwareRequirements> ;
+        sh:name """Agent: softwareRequirements""" ;
+        sh:description """SHOULD: the harness the agent runs in, and other dependencies, such as a requirements file.""" ;
+        sh:or ( [ sh:class <http://schema.org/SoftwareApplication> ] [ sh:class <http://schema.org/MediaObject> ] ) ;
+        sh:message """Agent: softwareRequirements (MASP rule #prop_softwareRequirements_Agent)""" ;
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/eosc-aissistant/arp-profile/terms/agentType> ;
+        sh:name """Agent: agentType""" ;
+        sh:description """SHOULD: the kind of agent, as arp: terms such as arp:A2A and arp:AgentSpecWorkflow, described as DefinedTerms.""" ;
+        sh:class <http://schema.org/DefinedTerm> ;
+        sh:message """Agent: agentType (MASP rule #prop_agentType_Agent)""" ;
     ] .
 
 <urn:masp-shacl:arp:class_AgentDefinition> a sh:NodeShape ;
     sh:name """Agent definition""" ;
-    sh:target [ a sh:SPARQLTarget ; sh:select """SELECT ?this WHERE { ?this a <http://schema.org/MediaObject> . ?this a <http://schema.org/SoftwareSourceCode> . ?this a <https://bioschemas.org/terms/ComputationalWorkflow> . }""" ] ;
+    sh:target [ a sh:SPARQLTarget ; sh:select """SELECT ?this WHERE { ?this a <http://schema.org/SoftwareSourceCode> . ?this a <https://bioschemas.org/terms/ComputationalWorkflow> . }""" ] ;
     sh:property [
         sh:path <http://purl.org/dc/terms/conformsTo> ;
         sh:name """Agent definition: conformsTo""" ;
-        sh:description """MUST: the exact version of the format the definition is written in, such as Agent Spec 26.1.0; SHOULD also the Bioschemas ComputationalWorkflow profile.""" ;
-        sh:minCount 1 ;
+        sh:description """SHOULD, where the definition follows a published format: the exact version, such as Agent Spec 26.1.0, and the Bioschemas ComputationalWorkflow profile.""" ;
         sh:class <http://www.w3.org/ns/dx/prof/Profile> ;
         sh:message """Agent definition: conformsTo (MASP rule #prop_conformsTo_AgentDefinition)""" ;
     ] ;
@@ -224,6 +237,13 @@
         sh:description """SHOULD include arp:AgentDefinition.""" ;
         sh:class <http://schema.org/DefinedTerm> ;
         sh:message """Agent definition: additionalType (MASP rule #prop_additionalType_AgentDefinition)""" ;
+    ] ;
+    sh:property [
+        sh:path <http://schema.org/runtimePlatform> ;
+        sh:name """Agent definition: runtimePlatform""" ;
+        sh:description """SHOULD: each harness that can run the definition, as a SoftwareApplication with an exact version.""" ;
+        sh:class <http://schema.org/SoftwareApplication> ;
+        sh:message """Agent definition: runtimePlatform (MASP rule #prop_runtimePlatform_AgentDefinition)""" ;
     ] .
 
 <urn:masp-shacl:arp:class_Folder> a sh:NodeShape ;
@@ -249,6 +269,13 @@
         sh:description """SHOULD.""" ;
         sh:nodeKind sh:Literal ;
         sh:message """Folder: name (MASP rule #prop_name_Folder)""" ;
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/eosc-aissistant/arp-profile/terms/toolType> ;
+        sh:name """Folder: toolType""" ;
+        sh:description """MAY, on a folder holding a tool's implementation: the kind of tool, as arp: terms such as arp:MCP and arp:Local.""" ;
+        sh:class <http://schema.org/DefinedTerm> ;
+        sh:message """Folder: toolType (MASP rule #prop_toolType_Folder)""" ;
     ] .
 
 <urn:masp-shacl:arp:class_File> a sh:NodeShape ;
@@ -288,6 +315,13 @@
         sh:description """What the file describes, such as the agent for an Agent Card, or a server for a tool description.""" ;
         sh:or ( [ sh:class <http://schema.org/SoftwareApplication> ] [ sh:class <http://schema.org/CreativeWork> ] [ sh:class <http://schema.org/MediaObject> ] [ sh:class <http://schema.org/Dataset> ] ) ;
         sh:message """File: about (MASP rule #prop_about_File)""" ;
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/eosc-aissistant/arp-profile/terms/toolType> ;
+        sh:name """File: toolType""" ;
+        sh:description """MAY, on a tool description: the kind of tool, as arp: terms such as arp:MCP and arp:External.""" ;
+        sh:class <http://schema.org/DefinedTerm> ;
+        sh:message """File: toolType (MASP rule #prop_toolType_File)""" ;
     ] .
 
 <urn:masp-shacl:arp:class_CreativeWork> a sh:NodeShape ;
@@ -403,6 +437,27 @@
         sh:minCount 1 ;
         sh:nodeKind sh:Literal ;
         sh:message """Software application: version (MASP rule #prop_version_SoftwareApplication)""" ;
+    ] ;
+    sh:property [
+        sh:path <http://schema.org/additionalType> ;
+        sh:name """Software application: additionalType""" ;
+        sh:description """SHOULD include arp:Harness on a harness.""" ;
+        sh:class <http://schema.org/DefinedTerm> ;
+        sh:message """Software application: additionalType (MASP rule #prop_additionalType_SoftwareApplication)""" ;
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/ro/terms/workflow-run#containerImage> ;
+        sh:name """Software application: containerImage""" ;
+        sh:description """SHOULD, on a harness: the container image it runs in, or the image's URL.""" ;
+        sh:or ( [ sh:class <https://w3id.org/ro/terms/workflow-run#ContainerImage> ] [ sh:nodeKind sh:IRIOrLiteral ] ) ;
+        sh:message """Software application: containerImage (MASP rule #prop_containerImage_SoftwareApplication)""" ;
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/eosc-aissistant/arp-profile/terms/toolType> ;
+        sh:name """Software application: toolType""" ;
+        sh:description """MAY, on a tool: the kind of tool.""" ;
+        sh:class <http://schema.org/DefinedTerm> ;
+        sh:message """Software application: toolType (MASP rule #prop_toolType_SoftwareApplication)""" ;
     ] .
 
 <urn:masp-shacl:arp:class_Organization> a sh:NodeShape ;
@@ -436,6 +491,45 @@
         sh:message """Person: name (MASP rule #prop_name_Person)""" ;
     ] .
 
+<urn:masp-shacl:arp:class_ContainerImage> a sh:NodeShape ;
+    sh:name """Container image""" ;
+    sh:targetClass <https://w3id.org/ro/terms/workflow-run#ContainerImage> ;
+    sh:property [
+        sh:path <http://schema.org/additionalType> ;
+        sh:name """Container image: additionalType""" ;
+        sh:description """SHOULD: the kind of image, wfrun:DockerImage or wfrun:SIFImage.""" ;
+        sh:class <http://schema.org/DefinedTerm> ;
+        sh:message """Container image: additionalType (MASP rule #prop_additionalType_ContainerImage)""" ;
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/ro/terms/workflow-run#registry> ;
+        sh:name """Container image: registry""" ;
+        sh:description """SHOULD: the service that hosts the image.""" ;
+        sh:nodeKind sh:Literal ;
+        sh:message """Container image: registry (MASP rule #prop_registry_ContainerImage)""" ;
+    ] ;
+    sh:property [
+        sh:path <http://schema.org/name> ;
+        sh:name """Container image: name""" ;
+        sh:description """SHOULD: the image's name within the registry.""" ;
+        sh:nodeKind sh:Literal ;
+        sh:message """Container image: name (MASP rule #prop_name_ContainerImage)""" ;
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/ro/terms/workflow-run#tag> ;
+        sh:name """Container image: tag""" ;
+        sh:description """MAY: the image's tag.""" ;
+        sh:nodeKind sh:Literal ;
+        sh:message """Container image: tag (MASP rule #prop_tag_ContainerImage)""" ;
+    ] ;
+    sh:property [
+        sh:path <https://w3id.org/ro/terms/workflow-run#sha256> ;
+        sh:name """Container image: sha256""" ;
+        sh:description """SHOULD: the image's sha256 digest, which identifies the exact image.""" ;
+        sh:nodeKind sh:Literal ;
+        sh:message """Container image: sha256 (MASP rule #prop_sha256_ContainerImage)""" ;
+    ] .
+
 <urn:masp-shacl:arp:class-counts> a sh:NodeShape ;
     sh:name """Number of entities of each type""" ;
     sh:targetClass <https://github.com/crs4/rocrate-validator/profiles/ro-crate-1.2/RootDataEntity> ;
@@ -443,4 +537,4 @@
     sh:sparql [ a sh:SPARQLConstraint ; sh:message """The crate must have 1 to any number of Agent entities""" ;
         sh:select """SELECT $this WHERE { $this a ?rootType . { SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { ?x a <http://schema.org/SoftwareApplication> . ?x a <https://w3id.org/dpv/ai#AIAgent> . } } FILTER(?n < 1) }""" ] ;
     sh:sparql [ a sh:SPARQLConstraint ; sh:message """The crate must have 1 to any number of Agent definition entities""" ;
-        sh:select """SELECT $this WHERE { $this a ?rootType . { SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { ?x a <http://schema.org/MediaObject> . ?x a <http://schema.org/SoftwareSourceCode> . ?x a <https://bioschemas.org/terms/ComputationalWorkflow> . } } FILTER(?n < 1) }""" ] .
+        sh:select """SELECT $this WHERE { $this a ?rootType . { SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE { ?x a <http://schema.org/SoftwareSourceCode> . ?x a <https://bioschemas.org/terms/ComputationalWorkflow> . } } FILTER(?n < 1) }""" ] .

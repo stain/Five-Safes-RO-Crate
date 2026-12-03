@@ -1,0 +1,4 @@
+# Placeholder for the minimal ARP example; not a real resource.
+services:
+  do-something-iteratively:
+    build: .
