@@ -1,0 +1,17 @@
+# Placeholder for the AI Agent Execution module example; not a real resource.
+metadata_version: 2.3.0
+title: Exploratory Research Agent
+summary: Surveys scholarly literature, identifies FAIR datasets and synthesises findings.
+description: >-
+  Placeholder AI4OS metadata for the EOSC AIssistant Exploratory Research Agent.
+links:
+  source_code: https://github.com/oacore/core-mcp
+libraries:
+  - Other
+tasks:
+  - Natural Language Processing
+categories:
+  - AI4 tools
+tags:
+  - literature-review
+  - agent

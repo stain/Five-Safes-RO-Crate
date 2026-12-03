@@ -4,6 +4,10 @@ repo_url: https://github.com/eScienceLab/Five-Safes-RO-Crate
 theme:
   name: readthedocs
   custom_dir: overrides
+# Payload files of example RO-Crates are published as they are, not rendered as pages
+# (the build workflow copies them into the site)
+exclude_docs: |
+  modules/*/example/**/*.md
 extra_css:
   - stylesheets/extra.css
 nav:
@@ -17,6 +21,7 @@ nav:
       - Execution:
           - Cohort Discovery: modules/cohort-discovery.md
           - Workflow Execution: modules/workflow-execution.md
+          - AI Agent Execution: modules/ai-agent-execution.md
       - Output Checking:
           - Statistical Outputs: modules/statistical-output-checking.md
           - Trained Models: modules/trained-model-output-checking.md

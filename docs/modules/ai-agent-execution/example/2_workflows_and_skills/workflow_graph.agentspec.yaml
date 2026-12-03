@@ -1,0 +1,430 @@
+# Example from the EOSC AIssistant draft "Minimal requirements for ARP"; not executed or validated.
+component_type: Flow
+agentspec_version: "26.1.0"
+id: exploratory_research_workflow
+name: exploratory_research_workflow
+description: Constrained harness coordinating literature survey, dataset discovery, and synthesis.
+metadata:
+  state_schema_ref: "../7_provenance_and_reproducibility/state_schema.json"
+  methodology_ref: "../1_methodology/prisma_2020_checklist.json"
+
+inputs:
+  - title: research_topic
+    type: string
+outputs:
+  - title: structured_synthesis_report
+    type: string
+  - title: prisma_flow_summary
+    type: object
+
+# Shared LLM configuration (referenced via YAML anchor)
+llm_config: &default_llm
+  component_type: OpenAiCompatibleConfig
+  id: default-llm
+  name: default_llm
+  url: https://api.openai.com/v1
+  model_id: gpt-4o
+
+start_node: start_node
+nodes:
+  - component_type: StartNode
+    id: start_node
+    name: start_node
+    inputs:
+      - title: research_topic
+        type: string
+    outputs:
+      - title: research_topic
+        type: string
+
+  # 1. formulate_queries
+  - component_type: LlmNode
+    id: formulate_queries
+    name: formulate_queries
+    llm_config: *default_llm
+    metadata:
+      prompt_ref: "./prompts/query_formulation.prompt.md"
+    prompt_template: |
+      <!-- Inlined from ./prompts/query_formulation.prompt.md -->
+      Formulate boolean literature search queries and dataset keywords for the research topic: {{research_topic}}.
+      Return JSON matching the output schema fields: search_queries, dataset_keywords.
+    inputs:
+      - title: research_topic
+        type: string
+    outputs:
+      - title: search_queries
+        type: array
+        items:
+          type: string
+      - title: dataset_keywords
+        type: array
+        items:
+          type: string
+
+  # 2. retrieve_literature
+  - component_type: AgentNode
+    id: retrieve_literature
+    name: retrieve_literature
+    metadata:
+      mcp_refs:
+        - "../3_data_and_infrastructure/core_api_mcp.json"
+        - "../3_data_and_infrastructure/openalex_mcp.json"
+    inputs:
+      - title: search_queries
+        type: array
+        items:
+          type: string
+    outputs:
+      - title: raw_records
+        type: array
+        items:
+          type: object
+      - title: prisma_identified_count
+        type: integer
+    agent:
+      component_type: Agent
+      id: retrieve_literature_agent
+      name: retrieve_literature_agent
+      llm_config: *default_llm
+      system_prompt: |
+        Execute the provided search_queries ({{search_queries}}) across the CORE API and OpenAlex MCP tools.
+        Deduplicate and return all retrieved records in raw_records and the total count in prisma_identified_count.
+      tools:
+        - component_type: MCPTool
+          id: core_api_mcp
+          name: core_api_search
+          description: Search the CORE scholarly aggregation repository.
+          client_transport:
+            component_type: SSETransport
+            id: core_api_transport
+            name: core_api_transport
+            url: https://your-core-mcp-server/sse
+          inputs:
+            - title: query
+              type: string
+          outputs:
+            - title: records
+              type: array
+              items:
+                type: object
+        - component_type: MCPTool
+          id: openalex_mcp
+          name: openalex_search
+          description: Search OpenAlex scholarly works and metadata.
+          client_transport:
+            component_type: SSETransport
+            id: openalex_transport
+            name: openalex_transport
+            url: https://your-openalex-mcp-server/sse
+          inputs:
+            - title: query
+              type: string
+          outputs:
+            - title: records
+              type: array
+              items:
+                type: object
+      inputs:
+        - title: search_queries
+          type: array
+          items:
+            type: string
+      outputs:
+        - title: raw_records
+          type: array
+          items:
+            type: object
+        - title: prisma_identified_count
+          type: integer
+
+  # 3. screen_literature
+  - component_type: AgentNode
+    id: screen_literature
+    name: screen_literature
+    metadata:
+      prompt_ref: "./prompts/literature_screen.prompt.md"
+      rules_ref: "../1_methodology/domain_criteria.yaml"
+    inputs:
+      - title: raw_records
+        type: array
+        items:
+          type: object
+    outputs:
+      - title: included_papers
+        type: array
+        items:
+          type: object
+      - title: excluded_papers_with_reasons
+        type: array
+        items:
+          type: object
+      - title: prisma_screened_count
+        type: integer
+    agent:
+      component_type: Agent
+      id: screen_literature_agent
+      name: screen_literature_agent
+      llm_config: *default_llm
+      system_prompt: |
+        <!-- Inlined from ./prompts/literature_screen.prompt.md & ../1_methodology/domain_criteria.yaml -->
+        Screen {{raw_records}} against the domain eligibility criteria.
+        If any record receives an ambiguous_eligibility_score, invoke the request_human_review tool before classifying it.
+        Return included_papers, excluded_papers_with_reasons, and prisma_screened_count.
+      tools:
+        - component_type: ClientTool
+          id: human_in_the_loop_checkpoint
+          name: request_human_review
+          description: Optional human-in-the-loop checkpoint triggered on ambiguous_eligibility_score.
+          inputs:
+            - title: trigger
+              type: string
+            - title: candidate_record
+              type: object
+          outputs:
+            - title: review_decision
+              type: string
+      inputs:
+        - title: raw_records
+          type: array
+          items:
+            type: object
+      outputs:
+        - title: included_papers
+          type: array
+          items:
+            type: object
+        - title: excluded_papers_with_reasons
+          type: array
+          items:
+            type: object
+        - title: prisma_screened_count
+          type: integer
+
+  # 4. discover_datasets
+  - component_type: AgentNode
+    id: discover_datasets
+    name: discover_datasets
+    metadata:
+      prompt_ref: "./prompts/dataset_discovery.prompt.md"
+      rules_ref: "../1_methodology/dataset_fair_criteria.yaml"
+      mcp_refs:
+        - "../3_data_and_infrastructure/eosc_search_mcp.json"
+    inputs:
+      - title: dataset_keywords
+        type: array
+        items:
+          type: string
+      - title: included_papers
+        type: array
+        items:
+          type: object
+    outputs:
+      - title: candidate_datasets
+        type: array
+        items:
+          type: object
+    agent:
+      component_type: Agent
+      id: discover_datasets_agent
+      name: discover_datasets_agent
+      llm_config: *default_llm
+      system_prompt: |
+        <!-- Inlined from ./prompts/dataset_discovery.prompt.md & ../1_methodology/dataset_fair_criteria.yaml -->
+        Use the EOSC search MCP tool with {{dataset_keywords}} and context from {{included_papers}} to discover datasets.
+        Filter results against the dataset FAIR criteria and return candidate_datasets.
+      tools:
+        - component_type: MCPTool
+          id: eosc_search_mcp
+          name: eosc_search
+          description: Search European Open Science Cloud (EOSC) datasets.
+          client_transport:
+            component_type: SSETransport
+            id: eosc_transport
+            name: eosc_transport
+            url: https://your-eosc-mcp-server/sse
+          inputs:
+            - title: keywords
+              type: array
+              items:
+                type: string
+          outputs:
+            - title: datasets
+              type: array
+              items:
+                type: object
+      inputs:
+        - title: dataset_keywords
+          type: array
+          items:
+            type: string
+        - title: included_papers
+          type: array
+          items:
+            type: object
+      outputs:
+        - title: candidate_datasets
+          type: array
+          items:
+            type: object
+
+  # 5. synthesize_evidence
+  - component_type: LlmNode
+    id: synthesize_evidence
+    name: synthesize_evidence
+    llm_config: *default_llm
+    metadata:
+      prompt_ref: "./prompts/synthesis.prompt.md"
+    prompt_template: |
+      <!-- Inlined from ./prompts/synthesis.prompt.md -->
+      Synthesize evidence from {{included_papers}} and {{candidate_datasets}}.
+
+      Strict Constraints:
+      - Every synthesized claim must cite at least one DOI/CORE ID from included_papers.
+      - Explicitly separate established findings from open research gaps for downstream LUH Research Questions agent.
+
+      Produce structured_synthesis_report and prisma_flow_summary (using counts {{prisma_identified_count}} and {{prisma_screened_count}}).
+    inputs:
+      - title: included_papers
+        type: array
+        items:
+          type: object
+      - title: candidate_datasets
+        type: array
+        items:
+          type: object
+      - title: prisma_identified_count
+        type: integer
+      - title: prisma_screened_count
+        type: integer
+    outputs:
+      - title: structured_synthesis_report
+        type: string
+      - title: prisma_flow_summary
+        type: object
+
+  - component_type: EndNode
+    id: end_node
+    name: end_node
+    inputs:
+      - title: structured_synthesis_report
+        type: string
+      - title: prisma_flow_summary
+        type: object
+    outputs:
+      - title: structured_synthesis_report
+        type: string
+      - title: prisma_flow_summary
+        type: object
+
+# Execution sequence
+control_flow_connections:
+  - component_type: ControlFlowEdge
+    id: cf_start_to_formulate
+    name: cf_start_to_formulate
+    from_node: start_node
+    to_node: formulate_queries
+  - component_type: ControlFlowEdge
+    id: cf_formulate_to_retrieve
+    name: cf_formulate_to_retrieve
+    from_node: formulate_queries
+    to_node: retrieve_literature
+  - component_type: ControlFlowEdge
+    id: cf_retrieve_to_screen
+    name: cf_retrieve_to_screen
+    from_node: retrieve_literature
+    to_node: screen_literature
+  - component_type: ControlFlowEdge
+    id: cf_screen_to_discover
+    name: cf_screen_to_discover
+    from_node: screen_literature
+    to_node: discover_datasets
+  - component_type: ControlFlowEdge
+    id: cf_discover_to_synthesize
+    name: cf_discover_to_synthesize
+    from_node: discover_datasets
+    to_node: synthesize_evidence
+  - component_type: ControlFlowEdge
+    id: cf_synthesize_to_end
+    name: cf_synthesize_to_end
+    from_node: synthesize_evidence
+    to_node: end_node
+
+# Variable propagation across nodes
+data_flow_connections:
+  - component_type: DataFlowEdge
+    id: df_topic
+    name: df_topic
+    source_node: start_node
+    source_output: research_topic
+    destination_node: formulate_queries
+    destination_input: research_topic
+  - component_type: DataFlowEdge
+    id: df_queries
+    name: df_queries
+    source_node: formulate_queries
+    source_output: search_queries
+    destination_node: retrieve_literature
+    destination_input: search_queries
+  - component_type: DataFlowEdge
+    id: df_keywords
+    name: df_keywords
+    source_node: formulate_queries
+    source_output: dataset_keywords
+    destination_node: discover_datasets
+    destination_input: dataset_keywords
+  - component_type: DataFlowEdge
+    id: df_raw_records
+    name: df_raw_records
+    source_node: retrieve_literature
+    source_output: raw_records
+    destination_node: screen_literature
+    destination_input: raw_records
+  - component_type: DataFlowEdge
+    id: df_identified_count
+    name: df_identified_count
+    source_node: retrieve_literature
+    source_output: prisma_identified_count
+    destination_node: synthesize_evidence
+    destination_input: prisma_identified_count
+  - component_type: DataFlowEdge
+    id: df_included_to_datasets
+    name: df_included_to_datasets
+    source_node: screen_literature
+    source_output: included_papers
+    destination_node: discover_datasets
+    destination_input: included_papers
+  - component_type: DataFlowEdge
+    id: df_included_to_synthesis
+    name: df_included_to_synthesis
+    source_node: screen_literature
+    source_output: included_papers
+    destination_node: synthesize_evidence
+    destination_input: included_papers
+  - component_type: DataFlowEdge
+    id: df_screened_count
+    name: df_screened_count
+    source_node: screen_literature
+    source_output: prisma_screened_count
+    destination_node: synthesize_evidence
+    destination_input: prisma_screened_count
+  - component_type: DataFlowEdge
+    id: df_datasets
+    name: df_datasets
+    source_node: discover_datasets
+    source_output: candidate_datasets
+    destination_node: synthesize_evidence
+    destination_input: candidate_datasets
+  - component_type: DataFlowEdge
+    id: df_final_report
+    name: df_final_report
+    source_node: synthesize_evidence
+    source_output: structured_synthesis_report
+    destination_node: end_node
+    destination_input: structured_synthesis_report
+  - component_type: DataFlowEdge
+    id: df_final_prisma
+    name: df_final_prisma
+    source_node: synthesize_evidence
+    source_output: prisma_flow_summary
+    destination_node: end_node
+    destination_input: prisma_flow_summary

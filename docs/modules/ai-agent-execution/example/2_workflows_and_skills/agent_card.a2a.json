@@ -1,0 +1,60 @@
+{
+  "name": "Exploratory Research Agent",
+  "description": "Surveys scholarly literature, identifies relevant datasets, and synthesizes existing findings with PRISMA-compliant provenance.",
+  "url": "https://agents.cloud.ai4eosc.eu/eosc-aissistant/exploratory-research",
+  "version": "0.1.0",
+  "provider": {
+    "organization": "CORE",
+    "url": "https://core.ac.uk"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "skills": [
+    {
+      "id": "survey-literature",
+      "name": "Systematic & Exploratory Literature Survey",
+      "description": "Formulates search queries, retrieves scholarly works via CORE and OpenAlex, screens candidates against inclusion criteria, and logs PRISMA counts.",
+      "tags": ["literature-review", "prisma", "core", "openalex"],
+      "inputSchema": {
+        "type": "object",
+        "required": ["research_topic"],
+        "properties": {
+          "research_topic": {"type": "string"},
+          "date_range": {"type": "string", "example": "2020-2026"},
+          "inclusion_criteria": {"type": "array", "items": {"type": "string"}},
+          "max_papers": {"type": "integer", "default": 50}
+        }
+      }
+    },
+    {
+      "id": "identify-datasets",
+      "name": "Relevant Dataset Identification",
+      "description": "Identifies datasets cited in screened literature and searches EOSC/DataCite catalogs for accessible, FAIR-compliant research datasets.",
+      "tags": ["datasets", "eosc-search", "fair", "datacite"],
+      "inputSchema": {
+        "type": "object",
+        "required": ["research_topic"],
+        "properties": {
+          "research_topic": {"type": "string"},
+          "data_modalities": {"type": "array", "items": {"type": "string"}},
+          "require_open_license": {"type": "boolean", "default": true}
+        }
+      }
+    },
+    {
+      "id": "synthesize-findings",
+      "name": "Cross-Study & Dataset Synthesis",
+      "description": "Synthesizes key methodologies, empirical findings, available datasets, and open research gaps into a structured report for downstream Research Questions (LUH) or Validation (NKUA) agents.",
+      "tags": ["synthesis", "research-gaps", "provenance"],
+      "inputSchema": {
+        "type": "object",
+        "required": ["research_topic", "screened_works", "candidate_datasets"]
+      }
+    }
+  ]
+}

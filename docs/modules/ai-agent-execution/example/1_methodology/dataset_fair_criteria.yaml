@@ -1,0 +1,7 @@
+# Placeholder for the AI Agent Execution module example; not a real resource.
+version: 0.1.0
+criteria:
+  - id: persistent-identifier
+    description: The dataset has a persistent identifier, such as a DOI.
+  - id: open-licence
+    description: The dataset has a licence that allows reuse.

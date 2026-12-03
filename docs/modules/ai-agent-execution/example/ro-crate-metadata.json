@@ -1,0 +1,642 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    {
+      "dpv": "https://w3id.org/dpv#",
+      "ai": "https://w3id.org/dpv/ai#",
+      "fair4ml": "https://w3id.org/fair4ml#",
+      "arp": "https://w3id.org/eosc-aissistant/arp-profile/0.1#"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Agent Resource Package: Exploratory Research Agent 0.1.0-baseline",
+      "description": "Agent Resource Package (ARP) for the EOSC AIssistant Exploratory Research Agent: its methodology, workflow definition, A2A Agent Card, tool connectors, development and benchmark data, model configuration and state schema.",
+      "datePublished": "2026-12-03",
+      "version": "0.1.0",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "publisher": {
+        "@id": "https://core.ac.uk/"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1"
+      },
+      "mainEntity": {
+        "@id": "urn:eosc-aissistant:ra:exploratory-research"
+      },
+      "hasPart": [
+        {
+          "@id": "1_methodology/prisma_2020_checklist.json"
+        },
+        {
+          "@id": "1_methodology/dataset_fair_criteria.yaml"
+        },
+        {
+          "@id": "1_methodology/domain_criteria.yaml"
+        },
+        {
+          "@id": "2_workflows_and_skills/workflow_graph.agentspec.yaml"
+        },
+        {
+          "@id": "2_workflows_and_skills/agent_card.a2a.json"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/query_formulation.prompt.md"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/literature_screen.prompt.md"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/dataset_discovery.prompt.md"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/synthesis.prompt.md"
+        },
+        {
+          "@id": "3_data_and_infrastructure/core_api_mcp.json"
+        },
+        {
+          "@id": "3_data_and_infrastructure/openalex_mcp.json"
+        },
+        {
+          "@id": "3_data_and_infrastructure/eosc_search_mcp.json"
+        },
+        {
+          "@id": "4_training_and_dev/screening_few_shots.jsonl"
+        },
+        {
+          "@id": "4_training_and_dev/croissant_dev_metadata.json"
+        },
+        {
+          "@id": "5_evaluation_benchmarks/"
+        },
+        {
+          "@id": "6_models_and_software/model_config.yaml"
+        },
+        {
+          "@id": "6_models_and_software/ai4-metadata.yml"
+        },
+        {
+          "@id": "7_provenance_and_reproducibility/state_schema.json"
+        },
+        {
+          "@id": "7_provenance_and_reproducibility/logging_policy.yaml"
+        }
+      ],
+      "identifier": "https://w3id.org/eosc-aissistant/arp/exploratory-research/0.1.0-baseline"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "EOSC AIssistant Agent Resource Package profile",
+      "version": "0.1"
+    },
+    {
+      "@id": "urn:eosc-aissistant:ra:exploratory-research",
+      "@type": [
+        "SoftwareApplication",
+        "ai:AISystem"
+      ],
+      "name": "Exploratory Research Agent",
+      "version": "0.1.0-baseline",
+      "description": "Surveys scholarly literature, identifies relevant FAIR datasets, and synthesizes existing findings to establish a structured evidence base for downstream research tasks.",
+      "fair4ml:intendedUse": "Covers broad literature discovery, PRISMA-aligned screening, dataset identification, and thematic synthesis. Deep claim verification and theoretical validation are handed off to the Knowledge Validation and Interpretation Agent (NKUA).",
+      "license": {
+        "@id": "https://spdx.org/licenses/Apache-2.0"
+      },
+      "publisher": {
+        "@id": "https://core.ac.uk/"
+      },
+      "hasPart": [
+        {
+          "@id": "2_workflows_and_skills/workflow_graph.agentspec.yaml"
+        },
+        {
+          "@id": "6_models_and_software/model_config.yaml"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@id": "2_workflows_and_skills/agent_card.a2a.json"
+        },
+        {
+          "@id": "6_models_and_software/ai4-metadata.yml"
+        }
+      ],
+      "url": "https://agents.cloud.ai4eosc.eu/eosc-aissistant/exploratory-research"
+    },
+    {
+      "@id": "https://core.ac.uk/",
+      "@type": "Organization",
+      "name": "CORE",
+      "url": "https://core.ac.uk/"
+    },
+    {
+      "@id": "https://spdx.org/licenses/Apache-2.0",
+      "@type": "CreativeWork",
+      "name": "Apache License 2.0",
+      "identifier": "Apache-2.0",
+      "description": "A permissive licence that allows reuse with attribution and includes a patent grant."
+    },
+    {
+      "@id": "1_methodology/prisma_2020_checklist.json",
+      "@type": "File",
+      "name": "PRISMA 2020 checklist (JSON)",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Methodology"
+      },
+      "encodingFormat": "application/json",
+      "encodesCreativeWork": {
+        "@id": "https://doi.org/10.1136/bmj.n71"
+      },
+      "description": "The PRISMA 2020 reporting checklist as JSON, guiding how the agent reports its review.",
+      "contentSize": "288"
+    },
+    {
+      "@id": "https://doi.org/10.1136/bmj.n71",
+      "@type": [
+        "CreativeWork",
+        "HowTo"
+      ],
+      "name": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+      "version": "2020",
+      "identifier": "https://doi.org/10.1136/bmj.n71"
+    },
+    {
+      "@id": "1_methodology/dataset_fair_criteria.yaml",
+      "@type": "File",
+      "name": "FAIR criteria for candidate datasets",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Criteria"
+      },
+      "version": "0.1.0",
+      "encodingFormat": "application/yaml",
+      "description": "Criteria the agent applies to decide whether a candidate dataset is FAIR enough to recommend.",
+      "contentSize": "289"
+    },
+    {
+      "@id": "1_methodology/domain_criteria.yaml",
+      "@type": "File",
+      "name": "Domain eligibility criteria template",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Template"
+      },
+      "version": "0.1.0",
+      "encodingFormat": "application/yaml",
+      "description": "Template for the inclusion and exclusion criteria of a review, filled in for each research topic.",
+      "contentSize": "167"
+    },
+    {
+      "@id": "2_workflows_and_skills/workflow_graph.agentspec.yaml",
+      "@type": [
+        "File",
+        "SoftwareSourceCode",
+        "ComputationalWorkflow"
+      ],
+      "name": "Exploratory research workflow",
+      "description": "Constrained harness coordinating literature survey, dataset discovery, and synthesis.",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#AgentDefinition"
+      },
+      "encodingFormat": "application/yaml",
+      "programmingLanguage": {
+        "@id": "https://oracle.github.io/agent-spec/26.1.0/"
+      },
+      "conformsTo": [
+        {
+          "@id": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE"
+        },
+        {
+          "@id": "https://oracle.github.io/agent-spec/26.1.0/"
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "2_workflows_and_skills/prompts/query_formulation.prompt.md"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/literature_screen.prompt.md"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/dataset_discovery.prompt.md"
+        },
+        {
+          "@id": "2_workflows_and_skills/prompts/synthesis.prompt.md"
+        }
+      ],
+      "contentSize": "13396"
+    },
+    {
+      "@id": "2_workflows_and_skills/prompts/query_formulation.prompt.md",
+      "@type": "File",
+      "name": "Query formulation prompt",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Prompt"
+      },
+      "encodingFormat": "text/markdown",
+      "contentSize": "124",
+      "description": "Query formulation prompt."
+    },
+    {
+      "@id": "2_workflows_and_skills/prompts/literature_screen.prompt.md",
+      "@type": "File",
+      "name": "Literature screening prompt",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Prompt"
+      },
+      "encodingFormat": "text/markdown",
+      "contentSize": "124",
+      "description": "Literature screening prompt."
+    },
+    {
+      "@id": "2_workflows_and_skills/prompts/dataset_discovery.prompt.md",
+      "@type": "File",
+      "name": "Dataset discovery prompt",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Prompt"
+      },
+      "encodingFormat": "text/markdown",
+      "contentSize": "124",
+      "description": "Dataset discovery prompt."
+    },
+    {
+      "@id": "2_workflows_and_skills/prompts/synthesis.prompt.md",
+      "@type": "File",
+      "name": "Evidence synthesis prompt",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Prompt"
+      },
+      "encodingFormat": "text/markdown",
+      "contentSize": "116",
+      "description": "Evidence synthesis prompt."
+    },
+    {
+      "@id": "2_workflows_and_skills/agent_card.a2a.json",
+      "@type": "File",
+      "name": "A2A Agent Card",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#AgentCard"
+      },
+      "encodingFormat": "application/json",
+      "about": {
+        "@id": "urn:eosc-aissistant:ra:exploratory-research"
+      },
+      "conformsTo": {
+        "@id": "https://a2a-protocol.org/v0.2.6/specification/"
+      },
+      "description": "How other agents can discover and call this agent over A2A: its endpoint, capabilities and skills.",
+      "contentSize": "2509"
+    },
+    {
+      "@id": "3_data_and_infrastructure/core_api_mcp.json",
+      "@type": "File",
+      "name": "CORE API MCP connector description",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#ToolInterface"
+      },
+      "encodingFormat": "application/json",
+      "conformsTo": {
+        "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
+      },
+      "about": {
+        "@id": "https://github.com/oacore/core-mcp"
+      },
+      "description": "MCP server description of the CORE search connector.",
+      "contentSize": "388"
+    },
+    {
+      "@id": "https://github.com/oacore/core-mcp",
+      "@type": "SoftwareApplication",
+      "name": "CORE MCP server",
+      "version": "0.1.0",
+      "codeRepository": "https://github.com/oacore/core-mcp",
+      "publisher": {
+        "@id": "https://core.ac.uk/"
+      },
+      "conformsTo": {
+        "@id": "https://modelcontextprotocol.io/specification/2025-11-25"
+      },
+      "url": "https://github.com/oacore/core-mcp"
+    },
+    {
+      "@id": "3_data_and_infrastructure/openalex_mcp.json",
+      "@type": "File",
+      "name": "OpenAlex MCP connector description",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#ToolInterface"
+      },
+      "encodingFormat": "application/json",
+      "conformsTo": {
+        "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
+      },
+      "description": "MCP server description of the OpenAlex search connector.",
+      "contentSize": "324"
+    },
+    {
+      "@id": "3_data_and_infrastructure/eosc_search_mcp.json",
+      "@type": "File",
+      "name": "EOSC Search MCP connector description",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#ToolInterface"
+      },
+      "encodingFormat": "application/json",
+      "conformsTo": {
+        "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
+      },
+      "description": "MCP server description of the EOSC dataset search connector.",
+      "contentSize": "317"
+    },
+    {
+      "@id": "4_training_and_dev/screening_few_shots.jsonl",
+      "@type": "File",
+      "name": "Screening few-shot examples (dev split)",
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#DevelopmentData"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#ValidationData"
+        }
+      ],
+      "encodingFormat": "application/jsonl",
+      "subjectOf": {
+        "@id": "4_training_and_dev/croissant_dev_metadata.json"
+      },
+      "conformsTo": {
+        "@id": "https://jsonlines.org/"
+      },
+      "description": "Labelled inclusion and exclusion examples given to the screening prompt as few-shot examples.",
+      "contentSize": "256"
+    },
+    {
+      "@id": "4_training_and_dev/croissant_dev_metadata.json",
+      "@type": "File",
+      "name": "Croissant description of the screening few-shot examples",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": {
+        "@id": "http://mlcommons.org/croissant/1.0"
+      },
+      "about": {
+        "@id": "4_training_and_dev/screening_few_shots.jsonl"
+      },
+      "description": "Croissant metadata describing the few-shot examples.",
+      "contentSize": "527"
+    },
+    {
+      "@id": "http://mlcommons.org/croissant/1.0",
+      "@type": "CreativeWork",
+      "name": "Croissant metadata format",
+      "version": "1.0",
+      "url": "https://docs.mlcommons.org/croissant/docs/croissant-spec.html"
+    },
+    {
+      "@id": "5_evaluation_benchmarks/",
+      "@type": "Dataset",
+      "name": "Screening benchmark",
+      "description": "Gold-standard queries with expected answers, their Croissant description, and the script that scores the agent against them.",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#Benchmark"
+      },
+      "about": {
+        "@id": "urn:eosc-aissistant:ra:exploratory-research"
+      },
+      "hasPart": [
+        {
+          "@id": "5_evaluation_benchmarks/gold_standard_queries.jsonl"
+        },
+        {
+          "@id": "5_evaluation_benchmarks/croissant_eval_metadata.json"
+        },
+        {
+          "@id": "5_evaluation_benchmarks/benchmark_eval_runner.py"
+        }
+      ]
+    },
+    {
+      "@id": "5_evaluation_benchmarks/gold_standard_queries.jsonl",
+      "@type": "File",
+      "name": "Gold-standard queries (test split)",
+      "additionalType": {
+        "@id": "https://w3id.org/dpv/ai#TestingData"
+      },
+      "encodingFormat": "application/jsonl",
+      "subjectOf": {
+        "@id": "5_evaluation_benchmarks/croissant_eval_metadata.json"
+      },
+      "conformsTo": {
+        "@id": "https://jsonlines.org/"
+      },
+      "description": "Research topics with the papers an expert would include, held out from development.",
+      "contentSize": "84"
+    },
+    {
+      "@id": "5_evaluation_benchmarks/croissant_eval_metadata.json",
+      "@type": "File",
+      "name": "Croissant description of the gold-standard queries",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": {
+        "@id": "http://mlcommons.org/croissant/1.0"
+      },
+      "about": {
+        "@id": "5_evaluation_benchmarks/gold_standard_queries.jsonl"
+      },
+      "description": "Croissant metadata describing the gold-standard queries.",
+      "contentSize": "536"
+    },
+    {
+      "@id": "5_evaluation_benchmarks/benchmark_eval_runner.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "Benchmark evaluation runner",
+      "encodingFormat": "text/x-python",
+      "programmingLanguage": {
+        "@id": "https://www.python.org/"
+      },
+      "description": "Runs the agent on the gold-standard queries and scores its screening decisions.",
+      "contentSize": "276"
+    },
+    {
+      "@id": "https://www.python.org/",
+      "@type": "ComputerLanguage",
+      "name": "Python",
+      "url": "https://www.python.org/",
+      "version": "3"
+    },
+    {
+      "@id": "6_models_and_software/model_config.yaml",
+      "@type": "File",
+      "name": "Model configuration",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#ModelConfiguration"
+      },
+      "encodingFormat": "application/yaml",
+      "about": {
+        "@id": "https://platform.openai.com/docs/models/gpt-4o"
+      },
+      "conformsTo": {
+        "@id": "https://oracle.github.io/agent-spec/26.1.0/"
+      },
+      "description": "Agent Spec LLM configuration: the endpoint and model the agent calls.",
+      "contentSize": "165"
+    },
+    {
+      "@id": "https://platform.openai.com/docs/models/gpt-4o",
+      "@type": [
+        "CreativeWork",
+        "ai:LLM"
+      ],
+      "name": "GPT-4o",
+      "description": "Called through an OpenAI-compatible API as the model alias gpt-4o, which is not pinned to a dated snapshot.",
+      "publisher": {
+        "@id": "https://openai.com/"
+      }
+    },
+    {
+      "@id": "https://openai.com/",
+      "@type": "Organization",
+      "name": "OpenAI",
+      "url": "https://openai.com/"
+    },
+    {
+      "@id": "6_models_and_software/ai4-metadata.yml",
+      "@type": "File",
+      "name": "AI4EOSC deployment metadata",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#DeploymentDescriptor"
+      },
+      "encodingFormat": "application/yaml",
+      "about": {
+        "@id": "urn:eosc-aissistant:ra:exploratory-research"
+      },
+      "conformsTo": {
+        "@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json"
+      },
+      "description": "AI4OS metadata for deploying the agent on the AI4EOSC platform.",
+      "contentSize": "504"
+    },
+    {
+      "@id": "7_provenance_and_reproducibility/state_schema.json",
+      "@type": "File",
+      "name": "Exploratory Research Agent state and output schema",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#StateSchema"
+      },
+      "encodingFormat": "application/schema+json",
+      "conformsTo": {
+        "@id": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "description": "JSON Schema for the agent's reusable state and outputs, such as PRISMA counts and included papers.",
+      "contentSize": "2229"
+    },
+    {
+      "@id": "https://json-schema.org/draft/2020-12/schema",
+      "@type": "CreativeWork",
+      "name": "JSON Schema draft 2020-12 meta-schema",
+      "version": "2020-12",
+      "encodingFormat": "application/schema+json"
+    },
+    {
+      "@id": "7_provenance_and_reproducibility/logging_policy.yaml",
+      "@type": "File",
+      "name": "PRISMA flow audit logging policy",
+      "additionalType": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1#AuditPolicy"
+        },
+        {
+          "@id": "https://w3id.org/dpv#Policy"
+        }
+      ],
+      "encodingFormat": "application/yaml",
+      "description": "Which events of the PRISMA flow the agent logs for audit.",
+      "contentSize": "144"
+    },
+    {
+      "@id": "https://oracle.github.io/agent-spec/26.1.0/",
+      "@type": [
+        "CreativeWork",
+        "ComputerLanguage"
+      ],
+      "name": "Open Agent Specification (Agent Spec)",
+      "alternateName": "Agent Spec",
+      "version": "26.1.0",
+      "url": "https://oracle.github.io/agent-spec/26.1.0/",
+      "publisher": {
+        "@id": "https://www.oracle.com/"
+      }
+    },
+    {
+      "@id": "https://www.oracle.com/",
+      "@type": "Organization",
+      "name": "Oracle",
+      "url": "https://www.oracle.com/"
+    },
+    {
+      "@id": "https://a2a-protocol.org/v0.2.6/specification/",
+      "@type": "CreativeWork",
+      "name": "Agent2Agent (A2A) Protocol Specification",
+      "version": "0.2.6",
+      "url": "https://a2a-protocol.org/v0.2.6/specification/"
+    },
+    {
+      "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "@type": "CreativeWork",
+      "name": "MCP server.json schema",
+      "description": "JSON Schema for the static description of an MCP server, as used by the MCP Registry.",
+      "version": "2025-12-11",
+      "encodingFormat": "application/schema+json",
+      "isPartOf": {
+        "@id": "https://modelcontextprotocol.io/specification/2025-11-25"
+      }
+    },
+    {
+      "@id": "https://modelcontextprotocol.io/specification/2025-11-25",
+      "@type": "CreativeWork",
+      "name": "Model Context Protocol specification",
+      "version": "2025-11-25",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25"
+    },
+    {
+      "@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json",
+      "@type": "CreativeWork",
+      "name": "AI4OS application metadata schema",
+      "version": "2.3.0",
+      "encodingFormat": "application/schema+json",
+      "url": "https://github.com/ai4os/ai4-metadata"
+    },
+    {
+      "@id": "https://jsonlines.org/",
+      "@type": "CreativeWork",
+      "name": "JSON Lines",
+      "url": "https://jsonlines.org/"
+    },
+    {
+      "@id": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Bioschemas ComputationalWorkflow profile",
+      "version": "1.0-RELEASE"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "@context": {"@vocab": "https://schema.org/", "cr": "http://mlcommons.org/croissant/"},
+  "@type": "Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "gold_standard_queries.jsonl (test split)",
+  "description": "Placeholder for the AI Agent Execution module example; not a real resource.",
+  "distribution": [
+    {"@type": "cr:FileObject", "@id": "gold_standard_queries.jsonl", "name": "gold_standard_queries.jsonl", "contentUrl": "gold_standard_queries.jsonl", "encodingFormat": "application/jsonl"}
+  ]
+}

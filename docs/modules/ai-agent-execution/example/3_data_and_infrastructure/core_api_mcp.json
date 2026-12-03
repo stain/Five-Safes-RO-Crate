@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.core.ac/core-mcp",
+  "description": "Search the CORE scholarly aggregation repository.",
+  "version": "0.1.0",
+  "remotes": [
+    {"type": "sse", "url": "https://your-core-mcp-server/sse"}
+  ],
+  "repository": {"url": "https://github.com/oacore/core-mcp", "source": "github"}
+}

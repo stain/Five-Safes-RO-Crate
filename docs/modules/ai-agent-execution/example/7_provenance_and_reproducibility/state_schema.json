@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExploratoryResearchAgentState",
+  "description": "Reusable state and output schema for the Exploratory Research Agent (excludes runtime execution logs).",
+  "type": "object",
+  "required": ["query_context", "prisma_counts", "included_papers", "candidate_datasets", "synthesis"],
+  "properties": {
+    "query_context": {
+      "type": "object",
+      "properties": {
+        "research_topic": {"type": "string"},
+        "generated_queries": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "prisma_counts": {
+      "type": "object",
+      "properties": {
+        "records_identified": {"type": "integer"},
+        "records_after_dedup": {"type": "integer"},
+        "records_screened": {"type": "integer"},
+        "records_included": {"type": "integer"}
+      }
+    },
+    "included_papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "year", "relevance_rationale"],
+        "properties": {
+          "id": {"type": "string", "description": "DOI, CORE ID, or OpenAlex ID"},
+          "title": {"type": "string"},
+          "year": {"type": "integer"},
+          "key_findings": {"type": "string"},
+          "mentioned_datasets": {"type": "array", "items": {"type": "string"}},
+          "relevance_rationale": {"type": "string"}
+        }
+      }
+    },
+    "candidate_datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dataset_id", "title", "repository", "access_url"],
+        "properties": {
+          "dataset_id": {"type": "string", "description": "DOI or EOSC identifier"},
+          "title": {"type": "string"},
+          "repository": {"type": "string"},
+          "license": {"type": "string"},
+          "access_url": {"type": "string"},
+          "relevance_rationale": {"type": "string"}
+        }
+      }
+    },
+    "synthesis": {
+      "type": "object",
+      "properties": {
+        "thematic_overview": {"type": "string"},
+        "dominant_methodologies": {"type": "array", "items": {"type": "string"}},
+        "identified_research_gaps": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_comment": "Placeholder for the AI Agent Execution module example; not a real resource.",
+  "title": "PRISMA 2020 checklist",
+  "source": "https://doi.org/10.1136/bmj.n71",
+  "items": [
+    {"section": "Title", "item": 1, "text": "Identify the report as a systematic review."}
+  ]
+}

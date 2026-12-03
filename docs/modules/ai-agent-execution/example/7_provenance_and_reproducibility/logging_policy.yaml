@@ -1,0 +1,6 @@
+# Placeholder for the AI Agent Execution module example; not a real resource.
+version: 0.1.0
+log:
+  - prisma_counts
+exclude:
+  - runtime_traces

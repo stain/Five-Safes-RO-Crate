@@ -1,0 +1,10 @@
+{
+  "@context": {"@vocab": "https://schema.org/", "cr": "http://mlcommons.org/croissant/"},
+  "@type": "Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "screening_few_shots.jsonl (dev split)",
+  "description": "Placeholder for the AI Agent Execution module example; not a real resource.",
+  "distribution": [
+    {"@type": "cr:FileObject", "@id": "screening_few_shots.jsonl", "name": "screening_few_shots.jsonl", "contentUrl": "screening_few_shots.jsonl", "encodingFormat": "application/jsonl"}
+  ]
+}
