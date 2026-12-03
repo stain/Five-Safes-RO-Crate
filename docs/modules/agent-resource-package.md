@@ -304,7 +304,7 @@ The recommended approach is `additionalType`, with terms at two levels:
 
 The component terms follow the component names the draft ARP manifest uses, such as `models_and_software`, so a manifest written that way converts to the RO-Crate one to one. Each covers one or more of the components of the ARP's conceptual definition. A folder MAY carry several component terms, and a component MAY be spread over several folders.
 
-The numbered folders can stay as a convention for people, and a requirement such as "an ARP has an agent definition" becomes "the Root Data Entity reaches, through `hasPart`, an entity whose `additionalType` includes `arp:AgentDefinition`". The terms form a version-less `DefinedTermSet`, `https://w3id.org/eosc-aissistant/arp-profile/terms/`, so that a term keeps its IRI across versions of the ARP profile; the prefix `arp:` stands for that namespace. They are listed under [Terms and Context](#terms-and-context), and in the Profile Crate. An ARP MAY describe the terms it uses as `DefinedTerm` entities with `inDefinedTermSet`, so that its preview shows their names.
+The numbered folders can stay as a convention for people, and a requirement such as "an ARP has an agent definition" becomes "the Root Data Entity reaches, through `hasPart`, an entity whose `additionalType` includes `arp:AgentDefinition`". The terms form a version-less `DefinedTermSet`, `https://w3id.org/eosc-aissistant/arp-profile/terms/`, so that a term keeps its IRI across versions of the ARP profile; the prefix `arp:` stands for that namespace. They are listed under [Terms and Context](#terms-and-context), and in the Profile Crate. An ARP MAY also describe the terms it uses as `DefinedTerm` entities with `inDefinedTermSet`, so that its preview shows their names; the Profile Crate describes them in any case.
 
 | Component term | Requirement | Manifest key | Folder in the full example | Folder in the minimal example | Resource terms |
 |---|---|---|---|---|---|
@@ -346,7 +346,8 @@ A few resources need no resource term, because their `conformsTo` already says w
 An agent's resources are mostly JSON and YAML files, and the media type alone does not say what a file holds: an Agent Card, an MCP server description and a state schema are all `application/json`. A file whose content follows a published format or schema SHOULD therefore name it with `conformsTo`:
 
 - `encodingFormat` gives the syntax, such as `application/json`; `conformsTo` gives the kind of document.
-- The target is an entity of its own, typed `["CreativeWork", "Profile"]` as RO-Crate 1.3 types the targets of `conformsTo`, with `name` and `version`, whose `@id` identifies the exact version: the schema's `$id` for a format defined by a JSON Schema, otherwise a versioned specification URL or a DOI. A URL that always points to the latest version, such as `https://a2a-protocol.org/latest/specification/`, MUST NOT be used, as its meaning changes with each release.
+- The target's `@id` identifies the exact version: the schema's `$id` for a format defined by a JSON Schema, otherwise a versioned specification URL or a DOI. A URL that always points to the latest version, such as `https://a2a-protocol.org/latest/specification/`, MUST NOT be used, as its meaning changes with each release.
+- The [Profile Crate](agent-resource-package/ro-crate-metadata.json) describes the standards this profile recognises, so a package need not describe them again. A package that uses another standard SHOULD describe it as an entity of its own, typed `["CreativeWork", "Profile"]` as RO-Crate 1.3 types the targets of `conformsTo`, with `name` and `version`.
 - The versioned entity SHOULD identify the standard as a whole with `dct:isVersionOf`: an entity with a version-less `@id`, typed `["CreativeWork", "Standard"]` (see: [Selecting by Standard](#selecting-by-standard)). A standard that has no versions, such as JSON Lines, is the target of `conformsTo` itself, and is typed `Profile`.
 - The version MUST match the version the file declares, where it declares one, such as `agentspec_version` in an Agent Spec file or `$schema` in a JSON file.
 - `Standard` (`dct:Standard`) is what RO-Crate 1.3 uses for the targets of `encodingFormat`, such as a PRONOM format; a `Profile` (`prof:Profile`) is itself a kind of `dct:Standard`.
@@ -410,7 +411,7 @@ A model the agent uses is described as in [Models](#models). Where the ARP holds
 
 ### Agent Resource Package Terms
 
-The terms form the version-less `DefinedTermSet` `https://w3id.org/eosc-aissistant/arp-profile/terms/`. Each term's IRI is that namespace followed by its name, such as `https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard`, and the prefix `arp:` stands for the namespace. A package SHOULD describe each term it uses as a `DefinedTerm` with `name`, so that consumers and previews can show it; the MASP rules expect the values of `additionalType` to be described.
+The terms form the version-less `DefinedTermSet` `https://w3id.org/eosc-aissistant/arp-profile/terms/`. Each term's IRI is that namespace followed by its name, such as `https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard`, and the prefix `arp:` stands for the namespace. The Profile Crate describes every term, so a package need not describe the terms it uses. A package MAY still describe them as `DefinedTerm`s, so that its own preview shows their names, as the full example does; the minimal example does not.
 
 | Term | Used on | Meaning |
 |---|---|---|
@@ -500,7 +501,7 @@ rocrate-validator validate --extra-profiles-path shacl -p arp-0.1 package/
 
 ## Examples
 
-The [minimal example](agent-resource-package/example-minimal/ro-crate-metadata.json) (<a href="example-minimal/ro-crate-preview.html">preview</a>) is the ARP minimal requirements example from the AIssistant perspective, completed to conform to this profile. It holds only what is needed to load and run the agent, with an external and a local tool, an external A2A subagent and a local LangGraph subagent, and leaves out the empty folders of the draft. From its draft metadata:
+The [minimal example](agent-resource-package/example-minimal/ro-crate-metadata.json) (<a href="example-minimal/ro-crate-preview.html">preview</a>) is the ARP minimal requirements example from the AIssistant perspective, completed to conform to this profile, and kept as small as the profile allows: it relies on the Profile Crate to describe the terms and standards it uses. It holds only what is needed to load and run the agent, with an external and a local tool, an external A2A subagent and a local LangGraph subagent, and leaves out the empty folders of the draft. From its draft metadata:
 
 | Draft | In the RO-Crate |
 |---|---|

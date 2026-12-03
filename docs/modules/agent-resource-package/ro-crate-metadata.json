@@ -138,6 +138,12 @@
         },
         {
           "@id": "https://bioschemas.org/profiles/ComputationalWorkflow"
+        },
+        {
+          "@id": "https://docs.docker.com/reference/dockerfile/"
+        },
+        {
+          "@id": "https://compose-spec.io/"
         }
       ],
       "author": {
@@ -492,6 +498,9 @@
         "@id": "http://www.w3.org/ns/dx/prof/role/schema"
       },
       "hasPart": [
+        {
+          "@id": "#value_iri"
+        },
         {
           "@id": "#value_metadata_id"
         },
@@ -2066,6 +2075,26 @@
       }
     },
     {
+      "@id": "https://docs.docker.com/reference/dockerfile/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Dockerfile reference",
+      "description": "Used for: Build files of containers for local tools, subagents and harnesses. Has no versioned identifier.",
+      "url": "https://docs.docker.com/reference/dockerfile/"
+    },
+    {
+      "@id": "https://compose-spec.io/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Compose Specification",
+      "description": "Used for: docker-compose.yaml files that run local containers. Its JSON Schema has no absolute $id, so there is no versioned identifier.",
+      "url": "https://compose-spec.io/"
+    },
+    {
       "@id": "#standards",
       "@type": "ItemList",
       "name": "Standards this profile recognises",
@@ -2103,6 +2132,12 @@
         },
         {
           "@id": "https://bioschemas.org/profiles/ComputationalWorkflow"
+        },
+        {
+          "@id": "https://docs.docker.com/reference/dockerfile/"
+        },
+        {
+          "@id": "https://compose-spec.io/"
         }
       ]
     },
@@ -2121,6 +2156,13 @@
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1"
       },
       "sh:minCount": 1
+    },
+    {
+      "@id": "#value_iri",
+      "@type": "PropertyValue",
+      "name": "An IRI",
+      "value": "/^https?:\\/\\//",
+      "description": "A reference by IRI to a term, standard or licence that the package need not describe, as the Profile Crate describes the terms and standards this profile uses."
     },
     {
       "@id": "#class_MetadataDescriptor",
@@ -2283,10 +2325,10 @@
       },
       "rangeIncludes": [
         {
-          "@id": "http://schema.org/URL"
+          "@id": "#class_CreativeWork"
         },
         {
-          "@id": "#class_CreativeWork"
+          "@id": "#value_iri"
         }
       ],
       "sh:minCount": 1
@@ -2469,10 +2511,10 @@
       },
       "rangeIncludes": [
         {
-          "@id": "http://schema.org/URL"
+          "@id": "#class_CreativeWork"
         },
         {
-          "@id": "#class_CreativeWork"
+          "@id": "#value_iri"
         }
       ]
     },
@@ -2608,9 +2650,14 @@
       "prov:specializationOf": {
         "@id": "https://w3id.org/dpv/ai#hasCapability"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_dpv_hasHumanInvolvement_Agent",
@@ -2624,9 +2671,14 @@
       "prov:specializationOf": {
         "@id": "https://w3id.org/dpv#hasHumanInvolvement"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_fair4ml_intendedUse_Agent",
@@ -2673,9 +2725,14 @@
       "prov:specializationOf": {
         "@id": "http://purl.org/dc/terms/conformsTo"
       },
-      "rangeIncludes": {
-        "@id": "#class_Profile"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_Profile"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_programmingLanguage_AgentDefinition",
@@ -2705,9 +2762,14 @@
       "prov:specializationOf": {
         "@id": "http://schema.org/additionalType"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#class_Folder",
@@ -2732,9 +2794,14 @@
       "prov:specializationOf": {
         "@id": "http://schema.org/additionalType"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_hasPart_Folder",
@@ -2796,9 +2863,14 @@
       "prov:specializationOf": {
         "@id": "http://schema.org/additionalType"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_conformsTo_File",
@@ -2812,9 +2884,14 @@
       "prov:specializationOf": {
         "@id": "http://purl.org/dc/terms/conformsTo"
       },
-      "rangeIncludes": {
-        "@id": "#class_Profile"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_Profile"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_encodingFormat_File",
@@ -3194,9 +3271,14 @@
       "prov:specializationOf": {
         "@id": "http://schema.org/additionalType"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_containerImage_SoftwareApplication",
@@ -3242,9 +3324,14 @@
       "prov:specializationOf": {
         "@id": "http://schema.org/additionalType"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_registry_ContainerImage",
@@ -3315,16 +3402,21 @@
       "@type": "rdf:Property",
       "rdfs:label": "agentType",
       "name": "Agent type",
-      "rdfs:comment": "SHOULD: the kind of agent, as arp: terms such as arp:A2A and arp:AgentSpecWorkflow, described as DefinedTerms.",
+      "rdfs:comment": "SHOULD: the kind of agent, as arp: terms such as arp:A2A and arp:AgentSpecWorkflow.",
       "domainIncludes": {
         "@id": "#class_Agent"
       },
       "prov:specializationOf": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/agentType"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_toolType_File",
@@ -3338,9 +3430,14 @@
       "prov:specializationOf": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/toolType"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_toolType_Folder",
@@ -3354,9 +3451,14 @@
       "prov:specializationOf": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/toolType"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#prop_toolType_SoftwareApplication",
@@ -3370,9 +3472,14 @@
       "prov:specializationOf": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/toolType"
       },
-      "rangeIncludes": {
-        "@id": "#class_DefinedTerm"
-      }
+      "rangeIncludes": [
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#value_iri"
+        }
+      ]
     },
     {
       "@id": "#class_Organization",

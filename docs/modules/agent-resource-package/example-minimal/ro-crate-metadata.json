@@ -23,7 +23,7 @@
       "@id": "./",
       "@type": "Dataset",
       "name": "Minimal ARP example",
-      "description": "The ARP minimal requirements example from the AIssistant perspective, completed to conform to the ARP profile. Only the agent definition, tools and subagents are needed to load and run the agent. Empty folders are left out, as folder names carry no meaning.",
+      "description": "The ARP minimal requirements example from the AIssistant perspective, completed to conform to the ARP profile.",
       "version": "0.1.0",
       "datePublished": "2026-12-03",
       "license": {
@@ -59,14 +59,7 @@
         "CreativeWork",
         "Profile"
       ],
-      "name": "EOSC AIssistant Agent Resource Package profile",
-      "version": "0.1"
-    },
-    {
-      "@id": "https://spdx.org/licenses/MIT",
-      "@type": "CreativeWork",
-      "name": "MIT License",
-      "identifier": "MIT"
+      "name": "EOSC AIssistant Agent Resource Package profile"
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/agents/example-minimal/0.1.0",
@@ -110,7 +103,6 @@
       "@id": "2_agent_definition/",
       "@type": "Dataset",
       "name": "Agent definition",
-      "description": "What is needed to load and run the agent.",
       "hasPart": [
         {
           "@id": "2_agent_definition/workflow_graphagentspec.yaml"
@@ -140,9 +132,7 @@
         "ComputationalWorkflow"
       ],
       "name": "Workflow (Agent Spec)",
-      "description": "The agent's workflow in the Open Agent Specification.",
       "encodingFormat": "application/yaml",
-      "contentSize": "219",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition"
       },
@@ -153,18 +143,13 @@
         {
           "@id": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE"
         }
-      ],
-      "programmingLanguage": {
-        "@id": "https://oracle.github.io/agent-spec/26.1.0/"
-      }
+      ]
     },
     {
       "@id": "2_agent_definition/agentcard_a2a.json",
       "@type": "File",
       "name": "A2A agent card",
-      "description": "How other agents call this agent.",
       "encodingFormat": "application/json",
-      "contentSize": "439",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard"
       },
@@ -179,9 +164,7 @@
       "@id": "2_agent_definition/output.yaml",
       "@type": "File",
       "name": "Agent output",
-      "description": "What the agent produces, and how to use it, for the handoff to another agent.",
       "encodingFormat": "application/yaml",
-      "contentSize": "248",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/OutputDescription"
       },
@@ -193,7 +176,6 @@
       "@id": "2_agent_definition/prompts/",
       "@type": "Dataset",
       "name": "Prompts",
-      "description": "Prompts used by the workflow.",
       "hasPart": [
         {
           "@id": "2_agent_definition/prompts/main.prompt.md"
@@ -204,9 +186,7 @@
       "@id": "2_agent_definition/prompts/main.prompt.md",
       "@type": "File",
       "name": "Main prompt",
-      "description": "The workflow's main prompt.",
       "encodingFormat": "text/markdown",
-      "contentSize": "97",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
       }
@@ -215,7 +195,6 @@
       "@id": "2_agent_definition/skills/",
       "@type": "Dataset",
       "name": "Skills",
-      "description": "Skills the agent's model can use.",
       "hasPart": [
         {
           "@id": "2_agent_definition/skills/summarise/"
@@ -226,7 +205,6 @@
       "@id": "2_agent_definition/skills/summarise/",
       "@type": "Dataset",
       "name": "Summarise skill",
-      "description": "A skill in the Agent Skills format.",
       "hasPart": [
         {
           "@id": "2_agent_definition/skills/summarise/SKILL.md"
@@ -241,15 +219,12 @@
       "@id": "2_agent_definition/skills/summarise/SKILL.md",
       "@type": "File",
       "name": "Summarise skill instructions",
-      "description": "The skill's SKILL.md.",
-      "encodingFormat": "text/markdown",
-      "contentSize": "177"
+      "encodingFormat": "text/markdown"
     },
     {
       "@id": "3_tools/",
       "@type": "Dataset",
       "name": "Tools",
-      "description": "Tools the agent calls.",
       "hasPart": [
         {
           "@id": "3_tools/core_mcp.json"
@@ -266,9 +241,7 @@
       "@id": "3_tools/core_mcp.json",
       "@type": "File",
       "name": "CORE MCP endpoint",
-      "description": "MCP server description of the CORE search service.",
       "encodingFormat": "application/json",
-      "contentSize": "418",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface"
       },
@@ -283,24 +256,12 @@
       "conformsTo": {
         "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
       },
-      "version": "0.1.0",
-      "about": {
-        "@id": "https://github.com/oacore/core-mcp"
-      }
-    },
-    {
-      "@id": "https://github.com/oacore/core-mcp",
-      "@type": "SoftwareApplication",
-      "name": "CORE MCP server",
-      "version": "0.1.0",
-      "url": "https://github.com/oacore/core-mcp",
-      "codeRepository": "https://github.com/oacore/core-mcp"
+      "version": "0.1.0"
     },
     {
       "@id": "3_tools/my_custom_mcp/",
       "@type": "Dataset",
       "name": "My custom MCP",
-      "description": "A local MCP server, built and run as a container.",
       "hasPart": [
         {
           "@id": "3_tools/my_custom_mcp/main.py"
@@ -328,20 +289,13 @@
         "SoftwareSourceCode"
       ],
       "name": "My custom MCP server",
-      "description": "The server's code.",
-      "encodingFormat": "text/x-python",
-      "contentSize": "178",
-      "programmingLanguage": {
-        "@id": "https://www.python.org/"
-      }
+      "encodingFormat": "text/x-python"
     },
     {
       "@id": "3_tools/my_custom_mcp/Dockerfile",
       "@type": "File",
       "name": "My custom MCP Dockerfile",
-      "description": "Builds the server's container image.",
       "encodingFormat": "text/plain",
-      "contentSize": "143",
       "conformsTo": {
         "@id": "https://docs.docker.com/reference/dockerfile/"
       }
@@ -350,9 +304,7 @@
       "@id": "3_tools/my_custom_mcp/docker-compose.yaml",
       "@type": "File",
       "name": "My custom MCP Compose file",
-      "description": "Runs the server's container.",
       "encodingFormat": "application/yaml",
-      "contentSize": "104",
       "conformsTo": {
         "@id": "https://compose-spec.io/"
       }
@@ -361,7 +313,6 @@
       "@id": "4_subagents/",
       "@type": "Dataset",
       "name": "Subagents",
-      "description": "Agents this agent hands work to.",
       "hasPart": [
         {
           "@id": "4_subagents/conduct_experiment.json"
@@ -382,7 +333,6 @@
       ],
       "name": "Conduct experiment",
       "version": "0.1.0",
-      "description": "An external subagent, reached through A2A. Placeholder endpoint.",
       "url": "https://agents.example.org/conduct-experiment",
       "agentType": [
         {
@@ -394,15 +344,14 @@
       ],
       "subjectOf": {
         "@id": "4_subagents/conduct_experiment.json"
-      }
+      },
+      "description": "An external subagent, reached through A2A."
     },
     {
       "@id": "4_subagents/conduct_experiment.json",
       "@type": "File",
       "name": "Conduct experiment: A2A agent card",
-      "description": "How to call the external subagent.",
       "encodingFormat": "application/json",
-      "contentSize": "447",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard"
       },
@@ -421,7 +370,6 @@
       ],
       "name": "Do something iteratively",
       "version": "0.1.0",
-      "description": "A local subagent implemented with LangGraph, built and run as a container.",
       "url": "https://langchain-ai.github.io/langgraph/",
       "agentType": [
         {
@@ -438,13 +386,13 @@
         {
           "@id": "4_subagents/do_something_iteratively/"
         }
-      ]
+      ],
+      "description": "A local subagent implemented with LangGraph, run as a container."
     },
     {
       "@id": "4_subagents/do_something_iteratively/",
       "@type": "Dataset",
       "name": "Do something iteratively",
-      "description": "The local subagent's definition: its LangGraph code, whose main file is the workflow, and its container files.",
       "hasPart": [
         {
           "@id": "4_subagents/do_something_iteratively/langgraph.py"
@@ -468,20 +416,13 @@
         "ComputationalWorkflow"
       ],
       "name": "LangGraph graph",
-      "description": "The subagent's graph.",
-      "encodingFormat": "text/x-python",
-      "contentSize": "150",
-      "programmingLanguage": {
-        "@id": "https://www.python.org/"
-      }
+      "encodingFormat": "text/x-python"
     },
     {
       "@id": "4_subagents/do_something_iteratively/Dockerfile",
       "@type": "File",
       "name": "Subagent Dockerfile",
-      "description": "Builds the subagent's container image.",
       "encodingFormat": "text/plain",
-      "contentSize": "158",
       "conformsTo": {
         "@id": "https://docs.docker.com/reference/dockerfile/"
       }
@@ -490,9 +431,7 @@
       "@id": "4_subagents/do_something_iteratively/docker-compose.yaml",
       "@type": "File",
       "name": "Subagent Compose file",
-      "description": "Runs the subagent's container.",
       "encodingFormat": "application/yaml",
-      "contentSize": "115",
       "conformsTo": {
         "@id": "https://compose-spec.io/"
       }
@@ -501,7 +440,6 @@
       "@id": "6_evaluation_benchmark/",
       "@type": "Dataset",
       "name": "Evaluation benchmark",
-      "description": "How to evaluate the agent.",
       "hasPart": [
         {
           "@id": "6_evaluation_benchmark/benchmark_eval_runner.py"
@@ -518,21 +456,15 @@
         "SoftwareSourceCode"
       ],
       "name": "Benchmark evaluation runner",
-      "description": "Runs the agent on a benchmark and scores it.",
       "encodingFormat": "text/x-python",
-      "contentSize": "184",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript"
-      },
-      "programmingLanguage": {
-        "@id": "https://www.python.org/"
       }
     },
     {
       "@id": "7_provenance_and_reproducibility/",
       "@type": "Dataset",
       "name": "Provenance and reproducibility",
-      "description": "The schema of the agent's state and outputs.",
       "hasPart": [
         {
           "@id": "7_provenance_and_reproducibility/state_schema.json"
@@ -546,400 +478,13 @@
       "@id": "7_provenance_and_reproducibility/state_schema.json",
       "@type": "File",
       "name": "State schema",
-      "description": "JSON Schema for the agent's reusable state and outputs.",
       "encodingFormat": "application/schema+json",
-      "contentSize": "266",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema"
       },
       "conformsTo": {
         "@id": "https://json-schema.org/draft/2020-12/schema"
       }
-    },
-    {
-      "@id": "https://www.python.org/",
-      "@type": "ComputerLanguage",
-      "name": "Python",
-      "url": "https://www.python.org/",
-      "version": "3"
-    },
-    {
-      "@id": "https://oracle.github.io/agent-spec/26.1.0/",
-      "@type": [
-        "CreativeWork",
-        "ComputerLanguage",
-        "Profile"
-      ],
-      "name": "Open Agent Specification 26.1.0",
-      "version": "26.1.0",
-      "dct:isVersionOf": {
-        "@id": "https://oracle.github.io/agent-spec/"
-      },
-      "url": "https://oracle.github.io/agent-spec/26.1.0/"
-    },
-    {
-      "@id": "https://oracle.github.io/agent-spec/",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "Open Agent Specification",
-      "url": "https://oracle.github.io/agent-spec/"
-    },
-    {
-      "@id": "https://a2a-protocol.org/v0.2.6/specification/",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "Agent2Agent (A2A) Protocol 0.2.6",
-      "version": "0.2.6",
-      "dct:isVersionOf": {
-        "@id": "https://a2a-protocol.org/"
-      }
-    },
-    {
-      "@id": "https://a2a-protocol.org/",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "Agent2Agent (A2A) Protocol",
-      "url": "https://a2a-protocol.org/"
-    },
-    {
-      "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "MCP server.json schema 2025-12-11",
-      "version": "2025-12-11",
-      "dct:isVersionOf": {
-        "@id": "https://github.com/modelcontextprotocol/registry"
-      }
-    },
-    {
-      "@id": "https://github.com/modelcontextprotocol/registry",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "MCP server.json schema",
-      "url": "https://github.com/modelcontextprotocol/registry"
-    },
-    {
-      "@id": "https://json-schema.org/draft/2020-12/schema",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "JSON Schema 2020-12",
-      "version": "2020-12",
-      "dct:isVersionOf": {
-        "@id": "https://json-schema.org/specification"
-      }
-    },
-    {
-      "@id": "https://json-schema.org/specification",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "JSON Schema",
-      "url": "https://json-schema.org/specification"
-    },
-    {
-      "@id": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "Bioschemas ComputationalWorkflow profile 1.0-RELEASE",
-      "version": "1.0-RELEASE",
-      "dct:isVersionOf": {
-        "@id": "https://bioschemas.org/profiles/ComputationalWorkflow"
-      }
-    },
-    {
-      "@id": "https://bioschemas.org/profiles/ComputationalWorkflow",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "Bioschemas ComputationalWorkflow profile",
-      "url": "https://bioschemas.org/profiles/ComputationalWorkflow"
-    },
-    {
-      "@id": "https://agentskills.io/specification",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "Agent Skills specification",
-      "url": "https://agentskills.io/specification",
-      "description": "Has no versioned identifier, so files conform to this version-less one."
-    },
-    {
-      "@id": "https://docs.docker.com/reference/dockerfile/",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "Dockerfile reference",
-      "url": "https://docs.docker.com/reference/dockerfile/",
-      "description": "Has no versioned identifier, so files conform to this version-less one."
-    },
-    {
-      "@id": "https://compose-spec.io/",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "Compose Specification",
-      "url": "https://compose-spec.io/",
-      "description": "Has no versioned identifier, so files conform to this version-less one."
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills",
-      "@type": "DefinedTerm",
-      "name": "Workflows and skills",
-      "description": "How the agent's stages are coordinated, and its reusable capabilities, such as prompts and templates.",
-      "termCode": "WorkflowsAndSkills",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces",
-      "@type": "DefinedTerm",
-      "name": "Tools and interfaces",
-      "description": "Systems and functions available to the agent, such as APIs and MCP servers.",
-      "termCode": "ToolsAndInterfaces",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Subagents",
-      "@type": "DefinedTerm",
-      "name": "Subagents",
-      "description": "Other agents the agent calls or hands work to, each described as an agent.",
-      "termCode": "Subagents",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks",
-      "@type": "DefinedTerm",
-      "name": "Evaluation benchmarks",
-      "description": "Benchmarks and evaluation resources: evaluation data, reference answers, metrics and scoring code.",
-      "termCode": "EvaluationBenchmarks",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance",
-      "@type": "DefinedTerm",
-      "name": "Provenance and reproducibility",
-      "description": "Schemas for the agent's state and outputs, and policies for audit and reproducibility.",
-      "termCode": "Provenance",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition",
-      "@type": "DefinedTerm",
-      "name": "Agent definition",
-      "description": "The declarative definition of the agent's workflow, models and tools.",
-      "termCode": "AgentDefinition",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard",
-      "@type": "DefinedTerm",
-      "name": "Agent card",
-      "description": "How other agents discover and call this agent.",
-      "termCode": "AgentCard",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/OutputDescription",
-      "@type": "DefinedTerm",
-      "name": "Output description",
-      "description": "What the agent produces and how to use it, for example for handoff to another agent.",
-      "termCode": "OutputDescription",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt",
-      "@type": "DefinedTerm",
-      "name": "Prompt",
-      "description": "Instructions given to a model at one step of the workflow.",
-      "termCode": "Prompt",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface",
-      "@type": "DefinedTerm",
-      "name": "Tool interface",
-      "description": "A description of a tool or service the agent can call.",
-      "termCode": "ToolInterface",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript",
-      "@type": "DefinedTerm",
-      "name": "Evaluation script",
-      "description": "Code that runs the agent on a benchmark and scores it.",
-      "termCode": "EvaluationScript",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema",
-      "@type": "DefinedTerm",
-      "name": "State schema",
-      "description": "A schema for the agent's reusable state and outputs.",
-      "termCode": "StateSchema",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/A2A",
-      "@type": "DefinedTerm",
-      "name": "A2A",
-      "description": "A value of agentType or toolType: called through the Agent2Agent protocol.",
-      "termCode": "A2A",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP",
-      "@type": "DefinedTerm",
-      "name": "MCP",
-      "description": "A value of toolType: called through the Model Context Protocol.",
-      "termCode": "MCP",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow",
-      "@type": "DefinedTerm",
-      "name": "Agent Spec workflow",
-      "description": "A value of agentType: defined as a workflow in the Open Agent Specification.",
-      "termCode": "AgentSpecWorkflow",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/LangGraph",
-      "@type": "DefinedTerm",
-      "name": "LangGraph",
-      "description": "A value of agentType: implemented with LangGraph.",
-      "termCode": "LangGraph",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Local",
-      "@type": "DefinedTerm",
-      "name": "Local",
-      "description": "A value of agentType or toolType: runs where the agent is deployed, typically from a container built from the package.",
-      "termCode": "Local",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External",
-      "@type": "DefinedTerm",
-      "name": "External",
-      "description": "A value of agentType or toolType: runs elsewhere, as a service reached through its endpoint.",
-      "termCode": "External",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
-      "@type": "DefinedTermSet",
-      "name": "Agent Resource Package terms",
-      "hasDefinedTerm": [
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Subagents"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/OutputDescription"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/A2A"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/LangGraph"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Local"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External"
-        }
-      ]
     }
   ]
 }
