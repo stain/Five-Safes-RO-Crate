@@ -133,7 +133,12 @@ counts, ranges and descriptions to match, then:
      --token five-safes --version 1.0-DRAFT --context ro-crate-1.3-context.jsonld
    python3 masp_to_shacl.py docs/modules/statistical-output-checking/ro-crate-metadata.json docs/shacl \
      --token five-safes-statistical-output-checking --version 1.0-DRAFT --context ro-crate-1.3-context.jsonld
+   python3 masp_to_shacl.py docs/modules/agent-resource-package/ro-crate-metadata.json docs/modules/agent-resource-package/shacl \
+     --token arp --version 0.1 --context ro-crate-1.3-context.jsonld
    ```
+
+   The Agent Resource Package profile keeps its shapes in its own folder, as it
+   is a draft for EOSC AIssistant that will move to its own repository.
 
    Run the commands from the repository root, so the generated files name the
    Profile Crates by relative paths. Check what the script prints as not

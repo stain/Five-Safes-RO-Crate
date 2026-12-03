@@ -79,7 +79,7 @@
       "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research/0.1.0-baseline",
       "@type": [
         "SoftwareApplication",
-        "ai:AISystem"
+        "ai:AIAgent"
       ],
       "name": "Exploratory Research Agent",
       "version": "0.1.0-baseline",
@@ -113,13 +113,30 @@
       },
       "dct:isVersionOf": {
         "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research"
+      },
+      "ai:hasModel": {
+        "@id": "https://platform.openai.com/docs/models/gpt-4o"
+      },
+      "ai:hasCapability": [
+        {
+          "@id": "https://w3id.org/dpv/ai#InformationRetrieval"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#TextClassification"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#AutomaticSummarisation"
+        }
+      ],
+      "dpv:hasHumanInvolvement": {
+        "@id": "https://w3id.org/dpv#HumanInvolvementForVerification"
       }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research",
       "@type": [
         "CreativeWork",
-        "ai:AISystem"
+        "ai:AIAgent"
       ],
       "name": "Exploratory Research Agent (all versions)",
       "url": "https://w3id.org/eosc-aissistant/agents/exploratory-research"
@@ -523,7 +540,10 @@
     },
     {
       "@id": "http://mlcommons.org/croissant/1.0",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "Croissant metadata format",
       "version": "1.0",
       "url": "https://docs.mlcommons.org/croissant/docs/croissant-spec.html",
@@ -690,7 +710,10 @@
     },
     {
       "@id": "https://json-schema.org/draft/2020-12/schema",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "JSON Schema draft 2020-12 meta-schema",
       "version": "2020-12",
       "encodingFormat": "application/schema+json",
@@ -718,7 +741,8 @@
       "@id": "https://oracle.github.io/agent-spec/26.1.0/",
       "@type": [
         "CreativeWork",
-        "ComputerLanguage"
+        "ComputerLanguage",
+        "Profile"
       ],
       "name": "Open Agent Specification (Agent Spec)",
       "alternateName": "Agent Spec",
@@ -739,7 +763,10 @@
     },
     {
       "@id": "https://a2a-protocol.org/v0.2.6/specification/",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "Agent2Agent (A2A) Protocol Specification",
       "version": "0.2.6",
       "url": "https://a2a-protocol.org/v0.2.6/specification/",
@@ -749,7 +776,10 @@
     },
     {
       "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "MCP server.json schema",
       "description": "JSON Schema for the static description of an MCP server, as used by the MCP Registry.",
       "version": "2025-12-11",
@@ -763,7 +793,10 @@
     },
     {
       "@id": "https://modelcontextprotocol.io/specification/2025-11-25",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "Model Context Protocol specification",
       "version": "2025-11-25",
       "url": "https://modelcontextprotocol.io/specification/2025-11-25",
@@ -773,7 +806,10 @@
     },
     {
       "@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "AI4OS application metadata schema",
       "version": "2.3.0",
       "encodingFormat": "application/schema+json",
@@ -784,7 +820,10 @@
     },
     {
       "@id": "https://jsonlines.org/",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
       "name": "JSON Lines",
       "url": "https://jsonlines.org/",
       "description": "Has no versions, so files conform to this version-less identifier directly."
@@ -1097,56 +1136,139 @@
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
       "name": "EOSC AIssistant Agent Resource Package profile (all versions)"
     },
     {
       "@id": "https://oracle.github.io/agent-spec/",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
       "name": "Open Agent Specification (Agent Spec)",
       "url": "https://oracle.github.io/agent-spec/"
     },
     {
       "@id": "https://a2a-protocol.org/",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
       "name": "Agent2Agent (A2A) Protocol",
       "url": "https://a2a-protocol.org/"
     },
     {
       "@id": "https://modelcontextprotocol.io/specification",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
       "name": "Model Context Protocol",
       "url": "https://modelcontextprotocol.io/specification"
     },
     {
       "@id": "https://github.com/modelcontextprotocol/registry",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
       "name": "MCP server.json format (MCP Registry)",
       "url": "https://github.com/modelcontextprotocol/registry"
     },
     {
       "@id": "http://mlcommons.org/croissant/",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
       "name": "Croissant",
       "url": "http://mlcommons.org/croissant/"
     },
     {
       "@id": "https://json-schema.org/specification",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
       "name": "JSON Schema",
       "url": "https://json-schema.org/specification"
     },
     {
       "@id": "https://github.com/ai4os/ai4-metadata",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
       "name": "AI4OS application metadata",
       "url": "https://github.com/ai4os/ai4-metadata"
     },
     {
       "@id": "https://bioschemas.org/profiles/ComputationalWorkflow",
-      "@type": "CreativeWork",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
       "name": "Bioschemas ComputationalWorkflow profile",
       "url": "https://bioschemas.org/profiles/ComputationalWorkflow"
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#InformationRetrieval",
+      "@type": "DefinedTerm",
+      "name": "Information retrieval",
+      "description": "Capability for retrieving relevant documents or parts of documents from a dataset, typically based on keyword or natural language queries",
+      "termCode": "ai:InformationRetrieval",
+      "url": "https://w3id.org/dpv/ai#InformationRetrieval"
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#TextClassification",
+      "@type": "DefinedTerm",
+      "name": "Text classification",
+      "description": "Capability of assigning predefined labels to text data in order to automatically categorise it into groups",
+      "termCode": "ai:TextClassification",
+      "url": "https://w3id.org/dpv/ai#TextClassification"
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#AutomaticSummarisation",
+      "@type": "DefinedTerm",
+      "name": "Automatic summarisation",
+      "description": "Capability for shortening a portion of content such as text while retaining important semantic information",
+      "termCode": "ai:AutomaticSummarisation",
+      "url": "https://w3id.org/dpv/ai#AutomaticSummarisation"
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#ValidationData",
+      "@type": "DefinedTerm",
+      "name": "Validation data",
+      "description": "Data involved in the validation of an AI system or model",
+      "termCode": "ai:ValidationData",
+      "url": "https://w3id.org/dpv/ai#ValidationData"
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#TestingData",
+      "@type": "DefinedTerm",
+      "name": "Testing data",
+      "description": "Data involved in the testing of an AI system or model",
+      "termCode": "ai:TestingData",
+      "url": "https://w3id.org/dpv/ai#TestingData"
+    },
+    {
+      "@id": "https://w3id.org/dpv#HumanInvolvementForVerification",
+      "@type": "DefinedTerm",
+      "name": "Human involvement for verification",
+      "description": "Human involvement for the purposes of verification of specified context to ensure its operations, inputs, or outputs are correct or are acceptable.",
+      "termCode": "dpv:HumanInvolvementForVerification",
+      "url": "https://w3id.org/dpv#HumanInvolvementForVerification"
+    },
+    {
+      "@id": "https://w3id.org/dpv#Policy",
+      "@type": "DefinedTerm",
+      "name": "Policy",
+      "description": "A guidance document outlining any of: procedures, plans, principles, decisions, intent, or protocols.",
+      "termCode": "dpv:Policy",
+      "url": "https://w3id.org/dpv#Policy"
     }
   ]
 }

@@ -1,0 +1,2835 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    {
+      "arp": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
+      "ai": "https://w3id.org/dpv/ai#",
+      "dpv": "https://w3id.org/dpv#",
+      "fair4ml": "https://w3id.org/fair4ml#",
+      "sh": "http://www.w3.org/ns/shacl#"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1",
+      "@type": [
+        "Dataset",
+        "Profile"
+      ],
+      "name": "EOSC AIssistant Agent Resource Package profile",
+      "description": "An RO-Crate profile for Agent Resource Packages (ARPs): structured descriptions and collections of the reusable resources of a research agent, such as its methodology, workflow definition, Agent Card, tool descriptions, development and benchmark data, model configuration and state schema. Working draft, hosted with the Five Safes RO-Crate specification until it moves to its own repository; it is not a Five Safes module.",
+      "identifier": "https://w3id.org/eosc-aissistant/arp-profile/0.1",
+      "version": "0.1",
+      "creativeWorkStatus": "Working Draft",
+      "datePublished": "2026-12-03",
+      "license": {
+        "@id": "http://spdx.org/licenses/MIT"
+      },
+      "isProfileOf": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "dct:isVersionOf": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile"
+      },
+      "conformsTo": {
+        "@id": "https://language-research-technology.github.io/ro-crate-masp/profiles/ro-crate-masp/profile-crate/#profile"
+      },
+      "discussionUrl": "https://github.com/eScienceLab/Five-Safes-RO-Crate/issues",
+      "hasPart": [
+        {
+          "@id": "index.html"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/context"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+        },
+        {
+          "@id": "example/"
+        },
+        {
+          "@id": "shacl/"
+        }
+      ],
+      "hasResource": [
+        {
+          "@id": "#hasSpecification"
+        },
+        {
+          "@id": "#hasVocabulary"
+        },
+        {
+          "@id": "#hasContext"
+        },
+        {
+          "@id": "#usesDPVAI"
+        },
+        {
+          "@id": "#usesDPV"
+        },
+        {
+          "@id": "#usesFAIR4ML"
+        },
+        {
+          "@id": "#hasExample"
+        },
+        {
+          "@id": "#hasConformanceIndicators"
+        },
+        {
+          "@id": "#hasSpecializedSchema"
+        },
+        {
+          "@id": "#hasValidation"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "https://oracle.github.io/agent-spec/"
+        },
+        {
+          "@id": "https://a2a-protocol.org/"
+        },
+        {
+          "@id": "https://modelcontextprotocol.io/specification"
+        },
+        {
+          "@id": "https://github.com/modelcontextprotocol/registry"
+        },
+        {
+          "@id": "https://spec.openapis.org/oas/"
+        },
+        {
+          "@id": "http://mlcommons.org/croissant/"
+        },
+        {
+          "@id": "https://jsonlines.org/"
+        },
+        {
+          "@id": "https://json-schema.org/specification"
+        },
+        {
+          "@id": "https://github.com/ai4os/ai4-metadata"
+        },
+        {
+          "@id": "https://agentskills.io/specification"
+        },
+        {
+          "@id": "https://bioschemas.org/profiles/ComputationalWorkflow"
+        }
+      ],
+      "author": {
+        "@id": "https://orcid.org/0000-0001-9842-9718"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0001-9842-9718",
+      "@type": "Person",
+      "name": "Stian Soiland-Reyes",
+      "affiliation": {
+        "@id": "https://ror.org/027m9bs27"
+      }
+    },
+    {
+      "@id": "https://ror.org/027m9bs27",
+      "@type": "Organization",
+      "name": "The University of Manchester",
+      "url": "https://www.manchester.ac.uk/"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "EOSC AIssistant Agent Resource Package profile (all versions)",
+      "dct:hasVersion": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1"
+      }
+    },
+    {
+      "@id": "index.html",
+      "@type": "File",
+      "name": "EOSC AIssistant Agent Resource Package profile 0.1, specification",
+      "encodingFormat": "text/html",
+      "about": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1"
+      },
+      "description": "Human-readable specification of the profile, generated from agent-resource-package.md."
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/context",
+      "@type": "CreativeWork",
+      "name": "Agent Resource Package JSON-LD context",
+      "description": "Binds the arp, ai, dpv and fair4ml prefixes. Used after the RO-Crate 1.3 context.",
+      "encodingFormat": "application/ld+json",
+      "conformsTo": {
+        "@id": "http://www.w3.org/ns/json-ld#Context"
+      },
+      "url": "context.jsonld"
+    },
+    {
+      "@id": "http://www.w3.org/ns/json-ld#Context",
+      "@type": "DefinedTerm",
+      "name": "JSON-LD Context",
+      "url": "https://www.w3.org/TR/json-ld/"
+    },
+    {
+      "@id": "example/",
+      "@type": "Dataset",
+      "name": "Example: Exploratory Research Agent",
+      "description": "The EOSC AIssistant Exploratory Research Agent's ARP, with placeholder files where the draft has none.",
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/ro/crate"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/ro/crate",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate (any version)"
+    },
+    {
+      "@id": "https://w3id.org/ro/crate/1.3",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate Metadata Specification",
+      "version": "1.3"
+    },
+    {
+      "@id": "https://language-research-technology.github.io/ro-crate-masp/profiles/ro-crate-masp/profile-crate/#profile",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate MASP Profile"
+    },
+    {
+      "@id": "http://spdx.org/licenses/MIT",
+      "@type": "CreativeWork",
+      "name": "MIT License",
+      "identifier": "MIT",
+      "url": "https://spdx.org/licenses/MIT.html"
+    },
+    {
+      "@id": "#conformanceIndicators",
+      "@type": "ItemList",
+      "name": "Supported conformsTo identifiers",
+      "itemListElement": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1"
+      }
+    },
+    {
+      "@id": "#hasValidation",
+      "@type": "ResourceDescriptor",
+      "name": "has validation: SHACL shapes for rocrate-validator",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/validation"
+      },
+      "hasArtifact": {
+        "@id": "shacl/"
+      }
+    },
+    {
+      "@id": "shacl/",
+      "@type": "Dataset",
+      "name": "rocrate-validator profile folder",
+      "description": "SHACL shapes generated from the MASP rules with masp_to_shacl.py. Use with: rocrate-validator validate --extra-profiles-path shacl -p arp-0.1 <crate>",
+      "hasPart": [
+        {
+          "@id": "shacl/arp/0.1/profile.ttl"
+        },
+        {
+          "@id": "shacl/arp/0.1/must/0_masp_rules.ttl"
+        }
+      ]
+    },
+    {
+      "@id": "shacl/arp/0.1/profile.ttl",
+      "@type": "File",
+      "name": "rocrate-validator profile description",
+      "encodingFormat": "text/turtle"
+    },
+    {
+      "@id": "shacl/arp/0.1/must/0_masp_rules.ttl",
+      "@type": "File",
+      "name": "SHACL shapes for the MASP rules",
+      "encodingFormat": [
+        "text/turtle",
+        {
+          "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/874"
+        }
+      ],
+      "conformsTo": {
+        "@id": "https://www.w3.org/TR/shacl/"
+      },
+      "isBasedOn": {
+        "@id": "#hasSpecializedSchema"
+      }
+    },
+    {
+      "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/874",
+      "@type": [
+        "WebPage",
+        "Standard"
+      ],
+      "name": "Turtle (Terse RDF Triple Language)"
+    },
+    {
+      "@id": "https://www.w3.org/TR/shacl/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Shapes Constraint Language (SHACL)"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/validation",
+      "@type": [
+        "DefinedTerm",
+        "ResourceRole"
+      ],
+      "name": "Validation",
+      "description": "Supplies instructions about how to verify conformance of data to the profile"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/specification",
+      "@type": [
+        "DefinedTerm",
+        "ResourceRole"
+      ],
+      "name": "Specification",
+      "description": "Defining the profile in human-readable form"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary",
+      "@type": [
+        "DefinedTerm",
+        "ResourceRole"
+      ],
+      "name": "Vocabulary",
+      "description": "Defines terms used in the profile specification"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/example",
+      "@type": [
+        "DefinedTerm",
+        "ResourceRole"
+      ],
+      "name": "Example",
+      "description": "Sample instance data conforming to the profile"
+    },
+    {
+      "@id": "http://www.w3.org/ns/dx/prof/role/schema",
+      "@type": [
+        "DefinedTerm",
+        "ResourceRole"
+      ],
+      "name": "Schema",
+      "description": "Machine-readable structural descriptions of data defined by the profile"
+    },
+    {
+      "@id": "#hasSpecification",
+      "@type": "ResourceDescriptor",
+      "name": "has specification",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/specification"
+      },
+      "hasArtifact": {
+        "@id": "index.html"
+      }
+    },
+    {
+      "@id": "#hasVocabulary",
+      "@type": "ResourceDescriptor",
+      "name": "has vocabulary: ARP terms",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      }
+    },
+    {
+      "@id": "#hasContext",
+      "@type": "ResourceDescriptor",
+      "name": "has JSON-LD context",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/context"
+      }
+    },
+    {
+      "@id": "#usesDPVAI",
+      "@type": "ResourceDescriptor",
+      "name": "uses vocabulary: DPV AI extension",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "#usesDPV",
+      "@type": "ResourceDescriptor",
+      "name": "uses vocabulary: Data Privacy Vocabulary",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/dpv#"
+      }
+    },
+    {
+      "@id": "#usesFAIR4ML",
+      "@type": "ResourceDescriptor",
+      "name": "uses vocabulary: FAIR4ML",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/fair4ml#"
+      }
+    },
+    {
+      "@id": "#hasExample",
+      "@type": "ResourceDescriptor",
+      "name": "has example: Exploratory Research Agent",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/example"
+      },
+      "hasArtifact": {
+        "@id": "example/"
+      }
+    },
+    {
+      "@id": "#hasConformanceIndicators",
+      "@type": "ResourceDescriptor",
+      "name": "has conformance indicators",
+      "hasRole": {
+        "@id": "https://w3id.org/ro/conformance-indicators"
+      },
+      "hasArtifact": {
+        "@id": "#conformanceIndicators"
+      }
+    },
+    {
+      "@id": "#hasSpecializedSchema",
+      "@type": "ResourceDescriptor",
+      "name": "has specialized schema: MASP rules",
+      "description": "Machine-actionable rules for a valid ARP. Only unconditional MUST requirements are counts; SHOULD and MAY requirements are suggested properties, with the requirement stated in rdfs:comment.",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/schema"
+      },
+      "hasPart": [
+        {
+          "@id": "#value_metadata_id"
+        },
+        {
+          "@id": "#value_arp_profile"
+        },
+        {
+          "@id": "#class_MetadataDescriptor"
+        },
+        {
+          "@id": "#prop_id_MetadataDescriptor"
+        },
+        {
+          "@id": "#prop_about_MetadataDescriptor"
+        },
+        {
+          "@id": "#class_Package"
+        },
+        {
+          "@id": "#prop_conformsTo_Package"
+        },
+        {
+          "@id": "#prop_name_Package"
+        },
+        {
+          "@id": "#prop_description_Package"
+        },
+        {
+          "@id": "#prop_version_Package"
+        },
+        {
+          "@id": "#prop_datePublished_Package"
+        },
+        {
+          "@id": "#prop_license_Package"
+        },
+        {
+          "@id": "#prop_mainEntity_Package"
+        },
+        {
+          "@id": "#prop_hasPart_Package"
+        },
+        {
+          "@id": "#prop_identifier_Package"
+        },
+        {
+          "@id": "#prop_publisher_Package"
+        },
+        {
+          "@id": "#class_Agent"
+        },
+        {
+          "@id": "#prop_name_Agent"
+        },
+        {
+          "@id": "#prop_version_Agent"
+        },
+        {
+          "@id": "#prop_description_Agent"
+        },
+        {
+          "@id": "#prop_url_Agent"
+        },
+        {
+          "@id": "#prop_license_Agent"
+        },
+        {
+          "@id": "#prop_publisher_Agent"
+        },
+        {
+          "@id": "#prop_maintainer_Agent"
+        },
+        {
+          "@id": "#prop_dct_isVersionOf_Agent"
+        },
+        {
+          "@id": "#prop_hasPart_Agent"
+        },
+        {
+          "@id": "#prop_subjectOf_Agent"
+        },
+        {
+          "@id": "#prop_ai_hasModel_Agent"
+        },
+        {
+          "@id": "#prop_ai_hasCapability_Agent"
+        },
+        {
+          "@id": "#prop_dpv_hasHumanInvolvement_Agent"
+        },
+        {
+          "@id": "#prop_fair4ml_intendedUse_Agent"
+        },
+        {
+          "@id": "#class_AgentDefinition"
+        },
+        {
+          "@id": "#prop_conformsTo_AgentDefinition"
+        },
+        {
+          "@id": "#prop_programmingLanguage_AgentDefinition"
+        },
+        {
+          "@id": "#prop_additionalType_AgentDefinition"
+        },
+        {
+          "@id": "#class_Folder"
+        },
+        {
+          "@id": "#prop_additionalType_Folder"
+        },
+        {
+          "@id": "#prop_hasPart_Folder"
+        },
+        {
+          "@id": "#prop_name_Folder"
+        },
+        {
+          "@id": "#class_File"
+        },
+        {
+          "@id": "#prop_additionalType_File"
+        },
+        {
+          "@id": "#prop_conformsTo_File"
+        },
+        {
+          "@id": "#prop_encodingFormat_File"
+        },
+        {
+          "@id": "#prop_version_File"
+        },
+        {
+          "@id": "#prop_about_File"
+        },
+        {
+          "@id": "#class_CreativeWork"
+        },
+        {
+          "@id": "#prop_name_CreativeWork"
+        },
+        {
+          "@id": "#class_Profile"
+        },
+        {
+          "@id": "#prop_name_Profile"
+        },
+        {
+          "@id": "#prop_version_Profile"
+        },
+        {
+          "@id": "#prop_dct_isVersionOf_Profile"
+        },
+        {
+          "@id": "#class_Standard"
+        },
+        {
+          "@id": "#prop_name_Standard"
+        },
+        {
+          "@id": "#class_ComputerLanguage"
+        },
+        {
+          "@id": "#prop_name_ComputerLanguage"
+        },
+        {
+          "@id": "#prop_url_ComputerLanguage"
+        },
+        {
+          "@id": "#prop_version_ComputerLanguage"
+        },
+        {
+          "@id": "#class_DefinedTerm"
+        },
+        {
+          "@id": "#prop_name_DefinedTerm"
+        },
+        {
+          "@id": "#class_SoftwareApplication"
+        },
+        {
+          "@id": "#prop_name_SoftwareApplication"
+        },
+        {
+          "@id": "#prop_url_SoftwareApplication"
+        },
+        {
+          "@id": "#prop_version_SoftwareApplication"
+        },
+        {
+          "@id": "#class_Organization"
+        },
+        {
+          "@id": "#prop_name_Organization"
+        },
+        {
+          "@id": "#prop_url_Organization"
+        },
+        {
+          "@id": "#class_Person"
+        },
+        {
+          "@id": "#prop_name_Person"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Protocol",
+      "@type": "DefinedTerm",
+      "name": "Protocol",
+      "description": "A methodological protocol or reporting guideline the agent follows.",
+      "termCode": "Protocol",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Criteria",
+      "@type": "DefinedTerm",
+      "name": "Criteria",
+      "description": "Rules the agent applies to accept or reject candidates.",
+      "termCode": "Criteria",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Template",
+      "@type": "DefinedTerm",
+      "name": "Template",
+      "description": "A template filled in for each use of the agent.",
+      "termCode": "Template",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition",
+      "@type": "DefinedTerm",
+      "name": "Agent definition",
+      "description": "The declarative definition of the agent's workflow, models and tools.",
+      "termCode": "AgentDefinition",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard",
+      "@type": "DefinedTerm",
+      "name": "Agent card",
+      "description": "How other agents discover and call this agent.",
+      "termCode": "AgentCard",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt",
+      "@type": "DefinedTerm",
+      "name": "Prompt",
+      "description": "Instructions given to a model at one step of the workflow.",
+      "termCode": "Prompt",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface",
+      "@type": "DefinedTerm",
+      "name": "Tool interface",
+      "description": "A description of a tool or service the agent can call.",
+      "termCode": "ToolInterface",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DevelopmentData",
+      "@type": "DefinedTerm",
+      "name": "Development data",
+      "description": "Examples used while developing the agent, such as few-shot examples.",
+      "termCode": "DevelopmentData",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Benchmark",
+      "@type": "DefinedTerm",
+      "name": "Benchmark",
+      "description": "A task with evaluation data, reference answers and a scoring method.",
+      "termCode": "Benchmark",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/BenchmarkData",
+      "@type": "DefinedTerm",
+      "name": "Benchmark data",
+      "description": "Held-out evaluation records with reference answers.",
+      "termCode": "BenchmarkData",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript",
+      "@type": "DefinedTerm",
+      "name": "Evaluation script",
+      "description": "Code that runs the agent on a benchmark and scores it.",
+      "termCode": "EvaluationScript",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelConfiguration",
+      "@type": "DefinedTerm",
+      "name": "Model configuration",
+      "description": "Settings for calling a model, such as its endpoint and parameters.",
+      "termCode": "ModelConfiguration",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DeploymentDescriptor",
+      "@type": "DefinedTerm",
+      "name": "Deployment descriptor",
+      "description": "Metadata needed to deploy the agent on a platform.",
+      "termCode": "DeploymentDescriptor",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema",
+      "@type": "DefinedTerm",
+      "name": "State schema",
+      "description": "A schema for the agent's reusable state and outputs.",
+      "termCode": "StateSchema",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AuditPolicy",
+      "@type": "DefinedTerm",
+      "name": "Audit policy",
+      "description": "Which events of a run are logged for audit.",
+      "termCode": "AuditPolicy",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Methodology",
+      "@type": "DefinedTerm",
+      "name": "Methodology",
+      "description": "Scientific rules, protocols and quality constraints the agent follows.",
+      "termCode": "Methodology",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills",
+      "@type": "DefinedTerm",
+      "name": "Workflows and skills",
+      "description": "How the agent's stages are coordinated, and its reusable capabilities, such as prompts and templates.",
+      "termCode": "WorkflowsAndSkills",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces",
+      "@type": "DefinedTerm",
+      "name": "Tools and interfaces",
+      "description": "Systems and functions available to the agent, such as APIs and MCP servers.",
+      "termCode": "ToolsAndInterfaces",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/TrainingAndDev",
+      "@type": "DefinedTerm",
+      "name": "Training and development data",
+      "description": "Data used to train, fine-tune or develop the agent, such as few-shot examples.",
+      "termCode": "TrainingAndDev",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks",
+      "@type": "DefinedTerm",
+      "name": "Evaluation benchmarks",
+      "description": "Benchmarks and evaluation resources: evaluation data, reference answers, metrics and scoring code.",
+      "termCode": "EvaluationBenchmarks",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware",
+      "@type": "DefinedTerm",
+      "name": "Models and software",
+      "description": "Models the agent calls and their configuration, and the agent's software and deployment configuration.",
+      "termCode": "ModelsAndSoftware",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance",
+      "@type": "DefinedTerm",
+      "name": "Provenance and reproducibility",
+      "description": "Schemas for the agent's state and outputs, and policies for audit and reproducibility.",
+      "termCode": "Provenance",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
+      "@type": "DefinedTermSet",
+      "name": "Agent Resource Package terms",
+      "description": "Version-less terms for the components of an Agent Resource Package (on the Dataset of a folder, or on a resource outside any folder) and the kinds of resource in them, used in additionalType.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "hasDefinedTerm": [
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Protocol"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Criteria"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Template"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DevelopmentData"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Benchmark"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/BenchmarkData"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelConfiguration"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DeploymentDescriptor"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AuditPolicy"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Methodology"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/TrainingAndDev"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#AIAgent",
+      "@type": "DefinedTerm",
+      "termCode": "ai:AIAgent",
+      "name": "AI agent",
+      "description": "In the @type of the agent, with SoftwareApplication: a software agent that uses AI technologies.",
+      "url": "https://w3id.org/dpv/ai#AIAgent",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#hasModel",
+      "@type": "DefinedTerm",
+      "termCode": "ai:hasModel",
+      "name": "has model",
+      "description": "On the agent: each model it calls, described as a model entity.",
+      "url": "https://w3id.org/dpv/ai#hasModel",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#hasCapability",
+      "@type": "DefinedTerm",
+      "termCode": "ai:hasCapability",
+      "name": "has capability",
+      "description": "Optional, on the agent or a model: what it can do, such as ai:InformationRetrieval or ai:TextClassification.",
+      "url": "https://w3id.org/dpv/ai#hasCapability",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#hasTechnique",
+      "@type": "DefinedTerm",
+      "termCode": "ai:hasTechnique",
+      "name": "has technique",
+      "description": "Optional, on a model: the techniques it uses, such as ai:SupervisedLearning.",
+      "url": "https://w3id.org/dpv/ai#hasTechnique",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#Model",
+      "@type": "DefinedTerm",
+      "termCode": "ai:Model",
+      "name": "Model",
+      "description": "The general DPV AI class for models. A model entity SHOULD use a narrower term below.",
+      "url": "https://w3id.org/dpv/ai#Model",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#TrainedModel",
+      "@type": "DefinedTerm",
+      "termCode": "ai:TrainedModel",
+      "name": "Trained model",
+      "description": "In the @type of a model whose parameters were learned from data.",
+      "url": "https://w3id.org/dpv/ai#TrainedModel",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#FineTunedModel",
+      "@type": "DefinedTerm",
+      "termCode": "ai:FineTunedModel",
+      "name": "Fine-tuned model",
+      "description": "In the @type of a model fine-tuned from a pre-trained model, such as an adapter shipped with the agent.",
+      "url": "https://w3id.org/dpv/ai#FineTunedModel",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#LLM",
+      "@type": "DefinedTerm",
+      "termCode": "ai:LLM",
+      "name": "Large language model",
+      "description": "In the @type of a large language model the agent calls.",
+      "url": "https://w3id.org/dpv/ai#LLM",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#GPAIModel",
+      "@type": "DefinedTerm",
+      "termCode": "ai:GPAIModel",
+      "name": "General-purpose AI model",
+      "description": "Optional, in the @type of a model offered for general use, as the EU AI Act defines it.",
+      "url": "https://w3id.org/dpv/ai#GPAIModel",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#TrainingData",
+      "@type": "DefinedTerm",
+      "termCode": "ai:TrainingData",
+      "name": "Training data",
+      "description": "In additionalType of data used to train or fine-tune a model or tune the agent.",
+      "url": "https://w3id.org/dpv/ai#TrainingData",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#ValidationData",
+      "@type": "DefinedTerm",
+      "termCode": "ai:ValidationData",
+      "name": "Validation data",
+      "description": "In additionalType of data used while developing the agent, such as a development split or few-shot examples.",
+      "url": "https://w3id.org/dpv/ai#ValidationData",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#TestingData",
+      "@type": "DefinedTerm",
+      "termCode": "ai:TestingData",
+      "name": "Testing data",
+      "description": "In additionalType of held-out data used to evaluate the agent, such as benchmark data.",
+      "url": "https://w3id.org/dpv/ai#TestingData",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#ModelTraining",
+      "@type": "DefinedTerm",
+      "termCode": "ai:ModelTraining",
+      "name": "Model training",
+      "description": "Optional, in additionalType of a CreateAction that trained a model shipped with the agent.",
+      "url": "https://w3id.org/dpv/ai#ModelTraining",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#ModelFineTuning",
+      "@type": "DefinedTerm",
+      "termCode": "ai:ModelFineTuning",
+      "name": "Model fine-tuning",
+      "description": "Optional, in additionalType of a CreateAction that fine-tuned a model shipped with the agent.",
+      "url": "https://w3id.org/dpv/ai#ModelFineTuning",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#InformationRetrieval",
+      "@type": "DefinedTerm",
+      "termCode": "ai:InformationRetrieval",
+      "name": "Information retrieval",
+      "description": "An example capability: finding relevant documents, such as literature search.",
+      "url": "https://w3id.org/dpv/ai#InformationRetrieval",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#TextClassification",
+      "@type": "DefinedTerm",
+      "termCode": "ai:TextClassification",
+      "name": "Text classification",
+      "description": "An example capability: assigning labels to text, such as screening abstracts.",
+      "url": "https://w3id.org/dpv/ai#TextClassification",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#AutomaticSummarisation",
+      "@type": "DefinedTerm",
+      "termCode": "ai:AutomaticSummarisation",
+      "name": "Automatic summarisation",
+      "description": "An example capability: shortening content while keeping its meaning, such as synthesising findings.",
+      "url": "https://w3id.org/dpv/ai#AutomaticSummarisation",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#QuestionAnswering",
+      "@type": "DefinedTerm",
+      "termCode": "ai:QuestionAnswering",
+      "name": "Question answering",
+      "description": "An example capability: answering questions in natural language.",
+      "url": "https://w3id.org/dpv/ai#QuestionAnswering",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/ai#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv#hasHumanInvolvement",
+      "@type": "DefinedTerm",
+      "termCode": "dpv:hasHumanInvolvement",
+      "name": "has human involvement",
+      "description": "Optional, on the agent: how people take part in its work, such as confirming uncertain decisions.",
+      "url": "https://w3id.org/dpv#hasHumanInvolvement",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv#HumanInvolvementForVerification",
+      "@type": "DefinedTerm",
+      "termCode": "dpv:HumanInvolvementForVerification",
+      "name": "Human involvement for verification",
+      "description": "A value of dpv:hasHumanInvolvement: people check that the agent's outputs are correct or acceptable.",
+      "url": "https://w3id.org/dpv#HumanInvolvementForVerification",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv#HumanInvolvementForDecision",
+      "@type": "DefinedTerm",
+      "termCode": "dpv:HumanInvolvementForDecision",
+      "name": "Human involvement for decision",
+      "description": "A value of dpv:hasHumanInvolvement: people take the decisions the agent prepares.",
+      "url": "https://w3id.org/dpv#HumanInvolvementForDecision",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv#HumanInvolvementForOversight",
+      "@type": "DefinedTerm",
+      "termCode": "dpv:HumanInvolvementForOversight",
+      "name": "Human involvement for oversight",
+      "description": "A value of dpv:hasHumanInvolvement: people oversee the agent's operation, inputs or outputs.",
+      "url": "https://w3id.org/dpv#HumanInvolvementForOversight",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv#Policy",
+      "@type": "DefinedTerm",
+      "termCode": "dpv:Policy",
+      "name": "Policy",
+      "description": "Optional, in additionalType of a policy the agent applies, such as an audit logging policy.",
+      "url": "https://w3id.org/dpv#Policy",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv#hasRisk",
+      "@type": "DefinedTerm",
+      "termCode": "dpv:hasRisk",
+      "name": "has risk",
+      "description": "Optional, on the agent or a model: a published risk that applies to it, such as ai:ModelBias.",
+      "url": "https://w3id.org/dpv#hasRisk",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/fair4ml#intendedUse",
+      "@type": "DefinedTerm",
+      "termCode": "fair4ml:intendedUse",
+      "name": "intended use",
+      "description": "Optional, on the agent: what it is for and where its scope ends, such as tasks handed off to other agents.",
+      "url": "https://w3id.org/fair4ml#intendedUse",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/fair4ml#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/fair4ml#fineTunedFrom",
+      "@type": "DefinedTerm",
+      "termCode": "fair4ml:fineTunedFrom",
+      "name": "fine-tuned from",
+      "description": "Optional, on a fine-tuned model: the exact base model version.",
+      "url": "https://w3id.org/fair4ml#fineTunedFrom",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/fair4ml#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/fair4ml#trainedOn",
+      "@type": "DefinedTerm",
+      "termCode": "fair4ml:trainedOn",
+      "name": "trained on",
+      "description": "Optional, on a model trained for the agent: its training data.",
+      "url": "https://w3id.org/fair4ml#trainedOn",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/fair4ml#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/fair4ml#validatedOn",
+      "@type": "DefinedTerm",
+      "termCode": "fair4ml:validatedOn",
+      "name": "validated on",
+      "description": "Optional, on a model trained for the agent: its validation data.",
+      "url": "https://w3id.org/fair4ml#validatedOn",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/fair4ml#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/fair4ml#testedOn",
+      "@type": "DefinedTerm",
+      "termCode": "fair4ml:testedOn",
+      "name": "tested on",
+      "description": "Optional, on a model trained for the agent: its test data.",
+      "url": "https://w3id.org/fair4ml#testedOn",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/fair4ml#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/ai#",
+      "@type": "DefinedTermSet",
+      "name": "DPV AI extension",
+      "version": "2.3",
+      "url": "https://w3id.org/dpv/ai",
+      "description": "Terms used for the agent, its models, their capabilities and the roles of data. Its properties ai:hasTrainingData, ai:hasValidationData and ai:hasTestingData are not used: in DPV 2.3 their ranges are shifted by one (has training data ranges over testing data), so this profile uses the FAIR4ML properties instead.",
+      "hasDefinedTerm": [
+        {
+          "@id": "https://w3id.org/dpv/ai#AIAgent"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#hasModel"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#hasCapability"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#hasTechnique"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#Model"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#TrainedModel"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#FineTunedModel"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#LLM"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#GPAIModel"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#TrainingData"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#ValidationData"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#TestingData"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#ModelTraining"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#ModelFineTuning"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#InformationRetrieval"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#TextClassification"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#AutomaticSummarisation"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#QuestionAnswering"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/dpv#",
+      "@type": "DefinedTermSet",
+      "name": "Data Privacy Vocabulary (DPV)",
+      "version": "2.3",
+      "url": "https://w3id.org/dpv",
+      "hasDefinedTerm": [
+        {
+          "@id": "https://w3id.org/dpv#hasHumanInvolvement"
+        },
+        {
+          "@id": "https://w3id.org/dpv#HumanInvolvementForVerification"
+        },
+        {
+          "@id": "https://w3id.org/dpv#HumanInvolvementForDecision"
+        },
+        {
+          "@id": "https://w3id.org/dpv#HumanInvolvementForOversight"
+        },
+        {
+          "@id": "https://w3id.org/dpv#Policy"
+        },
+        {
+          "@id": "https://w3id.org/dpv#hasRisk"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/fair4ml#",
+      "@type": "DefinedTermSet",
+      "name": "FAIR4ML",
+      "version": "0.1.0",
+      "url": "https://w3id.org/fair4ml",
+      "description": "Properties for describing machine learning models; fair4ml:MLModel itself is not required.",
+      "hasDefinedTerm": [
+        {
+          "@id": "https://w3id.org/fair4ml#intendedUse"
+        },
+        {
+          "@id": "https://w3id.org/fair4ml#fineTunedFrom"
+        },
+        {
+          "@id": "https://w3id.org/fair4ml#trainedOn"
+        },
+        {
+          "@id": "https://w3id.org/fair4ml#validatedOn"
+        },
+        {
+          "@id": "https://w3id.org/fair4ml#testedOn"
+        }
+      ]
+    },
+    {
+      "@id": "https://oracle.github.io/agent-spec/",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "Open Agent Specification (Agent Spec)",
+      "description": "Used for: The agent definition and its component files.",
+      "url": "https://oracle.github.io/agent-spec/",
+      "dct:hasVersion": [
+        {
+          "@id": "https://oracle.github.io/agent-spec/26.1.0/"
+        }
+      ]
+    },
+    {
+      "@id": "https://oracle.github.io/agent-spec/26.1.0/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Open Agent Specification (Agent Spec) 26.1.0",
+      "version": "26.1.0",
+      "dct:isVersionOf": {
+        "@id": "https://oracle.github.io/agent-spec/"
+      }
+    },
+    {
+      "@id": "https://a2a-protocol.org/",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "Agent2Agent (A2A) Protocol",
+      "description": "Used for: The Agent Card.",
+      "url": "https://a2a-protocol.org/",
+      "dct:hasVersion": [
+        {
+          "@id": "https://a2a-protocol.org/v0.2.6/specification/"
+        },
+        {
+          "@id": "https://a2a-protocol.org/v1.0.0/specification/"
+        }
+      ]
+    },
+    {
+      "@id": "https://a2a-protocol.org/v0.2.6/specification/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Agent2Agent (A2A) Protocol 0.2.6",
+      "version": "0.2.6",
+      "dct:isVersionOf": {
+        "@id": "https://a2a-protocol.org/"
+      }
+    },
+    {
+      "@id": "https://a2a-protocol.org/v1.0.0/specification/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Agent2Agent (A2A) Protocol 1.0.0",
+      "version": "1.0.0",
+      "dct:isVersionOf": {
+        "@id": "https://a2a-protocol.org/"
+      }
+    },
+    {
+      "@id": "https://modelcontextprotocol.io/specification",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "Model Context Protocol",
+      "description": "Used for: The MCP servers the agent calls.",
+      "url": "https://modelcontextprotocol.io/specification",
+      "dct:hasVersion": [
+        {
+          "@id": "https://modelcontextprotocol.io/specification/2025-11-25"
+        }
+      ]
+    },
+    {
+      "@id": "https://modelcontextprotocol.io/specification/2025-11-25",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Model Context Protocol 2025-11-25",
+      "version": "2025-11-25",
+      "dct:isVersionOf": {
+        "@id": "https://modelcontextprotocol.io/specification"
+      }
+    },
+    {
+      "@id": "https://github.com/modelcontextprotocol/registry",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "MCP server.json format",
+      "description": "Used for: Descriptions of the MCP servers the agent calls.",
+      "url": "https://github.com/modelcontextprotocol/registry",
+      "dct:hasVersion": [
+        {
+          "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
+        }
+      ]
+    },
+    {
+      "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "MCP server.json format 2025-12-11",
+      "version": "2025-12-11",
+      "dct:isVersionOf": {
+        "@id": "https://github.com/modelcontextprotocol/registry"
+      }
+    },
+    {
+      "@id": "https://spec.openapis.org/oas/",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "OpenAPI Specification",
+      "description": "Used for: Descriptions of HTTP APIs the agent calls.",
+      "url": "https://spec.openapis.org/oas/",
+      "dct:hasVersion": [
+        {
+          "@id": "https://spec.openapis.org/oas/v3.1.1.html"
+        }
+      ]
+    },
+    {
+      "@id": "https://spec.openapis.org/oas/v3.1.1.html",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "OpenAPI Specification 3.1.1",
+      "version": "3.1.1",
+      "dct:isVersionOf": {
+        "@id": "https://spec.openapis.org/oas/"
+      }
+    },
+    {
+      "@id": "http://mlcommons.org/croissant/",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "Croissant",
+      "description": "Used for: Descriptions of development, training and evaluation data.",
+      "url": "http://mlcommons.org/croissant/",
+      "dct:hasVersion": [
+        {
+          "@id": "http://mlcommons.org/croissant/1.0"
+        }
+      ]
+    },
+    {
+      "@id": "http://mlcommons.org/croissant/1.0",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Croissant 1.0",
+      "version": "1.0",
+      "dct:isVersionOf": {
+        "@id": "http://mlcommons.org/croissant/"
+      }
+    },
+    {
+      "@id": "https://jsonlines.org/",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "JSON Lines",
+      "description": "Used for: Example and benchmark records. Has no versions.",
+      "url": "https://jsonlines.org/"
+    },
+    {
+      "@id": "https://json-schema.org/specification",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "JSON Schema",
+      "description": "Used for: The state schema and other schemas.",
+      "url": "https://json-schema.org/specification",
+      "dct:hasVersion": [
+        {
+          "@id": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ]
+    },
+    {
+      "@id": "https://json-schema.org/draft/2020-12/schema",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "JSON Schema 2020-12",
+      "version": "2020-12",
+      "dct:isVersionOf": {
+        "@id": "https://json-schema.org/specification"
+      }
+    },
+    {
+      "@id": "https://github.com/ai4os/ai4-metadata",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "AI4OS application metadata",
+      "description": "Used for: Deployment metadata for the AI4EOSC platform.",
+      "url": "https://github.com/ai4os/ai4-metadata",
+      "dct:hasVersion": [
+        {
+          "@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json"
+        }
+      ]
+    },
+    {
+      "@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "AI4OS application metadata 2.3.0",
+      "version": "2.3.0",
+      "dct:isVersionOf": {
+        "@id": "https://github.com/ai4os/ai4-metadata"
+      }
+    },
+    {
+      "@id": "https://agentskills.io/specification",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Agent Skills",
+      "description": "Used for: Skill folders with a SKILL.md. Has no versions yet.",
+      "url": "https://agentskills.io/specification"
+    },
+    {
+      "@id": "https://bioschemas.org/profiles/ComputationalWorkflow",
+      "@type": [
+        "CreativeWork",
+        "Standard"
+      ],
+      "name": "Bioschemas ComputationalWorkflow profile",
+      "description": "Used for: The agent definition, as a computational workflow.",
+      "url": "https://bioschemas.org/profiles/ComputationalWorkflow",
+      "dct:hasVersion": [
+        {
+          "@id": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE"
+        }
+      ]
+    },
+    {
+      "@id": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Bioschemas ComputationalWorkflow profile 1.0-RELEASE",
+      "version": "1.0-RELEASE",
+      "dct:isVersionOf": {
+        "@id": "https://bioschemas.org/profiles/ComputationalWorkflow"
+      }
+    },
+    {
+      "@id": "#standards",
+      "@type": "ItemList",
+      "name": "Standards this profile recognises",
+      "description": "The version-less identifiers of the standards that files in an ARP conform to; a file names an exact version, which links here with dct:isVersionOf.",
+      "itemListElement": [
+        {
+          "@id": "https://oracle.github.io/agent-spec/"
+        },
+        {
+          "@id": "https://a2a-protocol.org/"
+        },
+        {
+          "@id": "https://modelcontextprotocol.io/specification"
+        },
+        {
+          "@id": "https://github.com/modelcontextprotocol/registry"
+        },
+        {
+          "@id": "https://spec.openapis.org/oas/"
+        },
+        {
+          "@id": "http://mlcommons.org/croissant/"
+        },
+        {
+          "@id": "https://jsonlines.org/"
+        },
+        {
+          "@id": "https://json-schema.org/specification"
+        },
+        {
+          "@id": "https://github.com/ai4os/ai4-metadata"
+        },
+        {
+          "@id": "https://agentskills.io/specification"
+        },
+        {
+          "@id": "https://bioschemas.org/profiles/ComputationalWorkflow"
+        }
+      ]
+    },
+    {
+      "@id": "#value_metadata_id",
+      "@type": "PropertyValue",
+      "name": "Metadata descriptor identifier",
+      "value": "ro-crate-metadata.json",
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#value_arp_profile",
+      "@type": "PropertyValue",
+      "name": "ARP profile 0.1",
+      "value": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/0.1"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#class_MetadataDescriptor",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CreativeWork",
+      "name": "Metadata descriptor",
+      "rdfs:comment": "The ro-crate-metadata.json entity of an ARP.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#the-package",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/CreativeWork"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_id_MetadataDescriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "@id",
+      "name": "Identifier",
+      "rdfs:comment": "Selects the metadata descriptor.",
+      "domainIncludes": {
+        "@id": "#class_MetadataDescriptor"
+      },
+      "rangeIncludes": {
+        "@id": "#value_metadata_id"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_about_MetadataDescriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "about",
+      "name": "About",
+      "rdfs:comment": "The package: the Root Data Entity.",
+      "domainIncludes": {
+        "@id": "#class_MetadataDescriptor"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/about"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Package"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#class_Package",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Dataset",
+      "name": "Package",
+      "rdfs:comment": "The Root Data Entity of an ARP: the package as a whole.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#the-package",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Dataset"
+      },
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_conformsTo_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "conformsTo",
+      "name": "Conforms to",
+      "rdfs:comment": "MUST include this profile's IRI (https://w3id.org/eosc-aissistant/arp-profile/0.1), described by a Profile entity.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://purl.org/dc/terms/conformsTo"
+      },
+      "rangeIncludes": {
+        "@id": "#value_arp_profile"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_name_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "MUST: names the package.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_description_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "name": "Description",
+      "rdfs:comment": "MUST: what the agent does.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/description"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_version_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "version",
+      "name": "Version",
+      "rdfs:comment": "MUST, exactly one: the package's version, as text.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/version"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_datePublished_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "datePublished",
+      "name": "Date published",
+      "rdfs:comment": "MUST, exactly one: when this version was published.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/datePublished"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Date"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_license_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "license",
+      "name": "Licence",
+      "rdfs:comment": "MUST: the package's licence, preferably an SPDX IRI.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/license"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "http://schema.org/URL"
+        },
+        {
+          "@id": "#class_CreativeWork"
+        }
+      ],
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_mainEntity_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "mainEntity",
+      "name": "Main entity",
+      "rdfs:comment": "MUST, exactly one: the agent.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/mainEntity"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Agent"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_hasPart_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "hasPart",
+      "name": "Has part",
+      "rdfs:comment": "MUST: the package's folders and files, each reachable from here.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/hasPart"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "#class_Folder"
+        },
+        {
+          "@id": "#class_File"
+        }
+      ],
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_identifier_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "identifier",
+      "name": "Identifier",
+      "rdfs:comment": "SHOULD: the package's persistent identifier.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/identifier"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "http://schema.org/URL"
+        },
+        {
+          "@id": "http://schema.org/Text"
+        }
+      ]
+    },
+    {
+      "@id": "#prop_publisher_Package",
+      "@type": "rdf:Property",
+      "rdfs:label": "publisher",
+      "name": "Publisher",
+      "rdfs:comment": "SHOULD: the organisation that publishes the package.",
+      "domainIncludes": {
+        "@id": "#class_Package"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/publisher"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Organization"
+      }
+    },
+    {
+      "@id": "#class_Agent",
+      "@type": "rdfs:Class",
+      "rdfs:label": "SoftwareApplication",
+      "name": "Agent",
+      "rdfs:comment": "One exact version of the agent the package describes.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#the-agent",
+      "prov:specializationOf": [
+        {
+          "@id": "http://schema.org/SoftwareApplication"
+        },
+        {
+          "@id": "https://w3id.org/dpv/ai#AIAgent"
+        }
+      ],
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_name_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "MUST.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_version_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "version",
+      "name": "Version",
+      "rdfs:comment": "MUST, exactly one, as text.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/version"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_description_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "name": "Description",
+      "rdfs:comment": "MUST: what the agent does.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/description"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_url_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "url",
+      "name": "URL",
+      "rdfs:comment": "MUST, as RO-Crate requires of software: where the agent or its documentation is found.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/url"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/URL"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_license_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "license",
+      "name": "Licence",
+      "rdfs:comment": "SHOULD.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/license"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "http://schema.org/URL"
+        },
+        {
+          "@id": "#class_CreativeWork"
+        }
+      ]
+    },
+    {
+      "@id": "#prop_publisher_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "publisher",
+      "name": "Publisher",
+      "rdfs:comment": "SHOULD: the organisation that leads the agent's development.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/publisher"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Organization"
+      }
+    },
+    {
+      "@id": "#prop_maintainer_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "maintainer",
+      "name": "Maintainer",
+      "rdfs:comment": "MAY: who maintains the agent.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/maintainer"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "#class_Organization"
+        },
+        {
+          "@id": "#class_Person"
+        }
+      ]
+    },
+    {
+      "@id": "#prop_dct_isVersionOf_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "dct:isVersionOf",
+      "name": "Is version of",
+      "rdfs:comment": "SHOULD: the agent across its versions, by a version-less IRI.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://purl.org/dc/terms/isVersionOf"
+      },
+      "rangeIncludes": {
+        "@id": "#class_CreativeWork"
+      }
+    },
+    {
+      "@id": "#prop_hasPart_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "hasPart",
+      "name": "Has part",
+      "rdfs:comment": "SHOULD: the agent definition and the configuration it runs with.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/hasPart"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "#class_AgentDefinition"
+        },
+        {
+          "@id": "#class_File"
+        }
+      ]
+    },
+    {
+      "@id": "#prop_subjectOf_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "subjectOf",
+      "name": "Subject of",
+      "rdfs:comment": "SHOULD: the Agent Card and deployment descriptors.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/subjectOf"
+      },
+      "rangeIncludes": {
+        "@id": "#class_File"
+      }
+    },
+    {
+      "@id": "#prop_ai_hasModel_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "ai:hasModel",
+      "name": "Has model",
+      "rdfs:comment": "SHOULD: each model the agent calls, described as an entity.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "https://w3id.org/dpv/ai#hasModel"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "#class_CreativeWork"
+        },
+        {
+          "@id": "#class_File"
+        },
+        {
+          "@id": "#class_Folder"
+        }
+      ]
+    },
+    {
+      "@id": "#prop_ai_hasCapability_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "ai:hasCapability",
+      "name": "Has capability",
+      "rdfs:comment": "MAY: DPV AI capabilities, such as ai:TextClassification, each described as a DefinedTerm.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "https://w3id.org/dpv/ai#hasCapability"
+      },
+      "rangeIncludes": {
+        "@id": "#class_DefinedTerm"
+      }
+    },
+    {
+      "@id": "#prop_dpv_hasHumanInvolvement_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "dpv:hasHumanInvolvement",
+      "name": "Has human involvement",
+      "rdfs:comment": "MAY: how people take part, such as dpv:HumanInvolvementForVerification, described as a DefinedTerm.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "https://w3id.org/dpv#hasHumanInvolvement"
+      },
+      "rangeIncludes": {
+        "@id": "#class_DefinedTerm"
+      }
+    },
+    {
+      "@id": "#prop_fair4ml_intendedUse_Agent",
+      "@type": "rdf:Property",
+      "rdfs:label": "fair4ml:intendedUse",
+      "name": "Intended use",
+      "rdfs:comment": "SHOULD: what the agent is for, and where its scope ends.",
+      "domainIncludes": {
+        "@id": "#class_Agent"
+      },
+      "prov:specializationOf": {
+        "@id": "https://w3id.org/fair4ml#intendedUse"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    },
+    {
+      "@id": "#class_AgentDefinition",
+      "@type": "rdfs:Class",
+      "rdfs:label": "ComputationalWorkflow",
+      "name": "Agent definition",
+      "rdfs:comment": "The file that defines the agent's workflow, models and tools. Typed File, SoftwareSourceCode and ComputationalWorkflow; at least one is required.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#the-agent-definition",
+      "prov:specializationOf": [
+        {
+          "@id": "http://schema.org/MediaObject"
+        },
+        {
+          "@id": "http://schema.org/SoftwareSourceCode"
+        },
+        {
+          "@id": "https://bioschemas.org/terms/ComputationalWorkflow"
+        }
+      ],
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_conformsTo_AgentDefinition",
+      "@type": "rdf:Property",
+      "rdfs:label": "conformsTo",
+      "name": "Conforms to",
+      "rdfs:comment": "MUST: the exact version of the format the definition is written in, such as Agent Spec 26.1.0; SHOULD also the Bioschemas ComputationalWorkflow profile.",
+      "domainIncludes": {
+        "@id": "#class_AgentDefinition"
+      },
+      "prov:specializationOf": {
+        "@id": "http://purl.org/dc/terms/conformsTo"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Profile"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_programmingLanguage_AgentDefinition",
+      "@type": "rdf:Property",
+      "rdfs:label": "programmingLanguage",
+      "name": "Programming language",
+      "rdfs:comment": "SHOULD: the same format, as a ComputerLanguage.",
+      "domainIncludes": {
+        "@id": "#class_AgentDefinition"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/programmingLanguage"
+      },
+      "rangeIncludes": {
+        "@id": "#class_ComputerLanguage"
+      }
+    },
+    {
+      "@id": "#prop_additionalType_AgentDefinition",
+      "@type": "rdf:Property",
+      "rdfs:label": "additionalType",
+      "name": "Additional type",
+      "rdfs:comment": "SHOULD include arp:AgentDefinition.",
+      "domainIncludes": {
+        "@id": "#class_AgentDefinition"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/additionalType"
+      },
+      "rangeIncludes": {
+        "@id": "#class_DefinedTerm"
+      }
+    },
+    {
+      "@id": "#class_Folder",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Dataset",
+      "name": "Folder",
+      "rdfs:comment": "A folder of the package, such as 1_methodology/.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#components",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Dataset"
+      }
+    },
+    {
+      "@id": "#prop_additionalType_Folder",
+      "@type": "rdf:Property",
+      "rdfs:label": "additionalType",
+      "name": "Additional type",
+      "rdfs:comment": "SHOULD include the component term of each component the folder holds, such as arp:Methodology.",
+      "domainIncludes": {
+        "@id": "#class_Folder"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/additionalType"
+      },
+      "rangeIncludes": {
+        "@id": "#class_DefinedTerm"
+      }
+    },
+    {
+      "@id": "#prop_hasPart_Folder",
+      "@type": "rdf:Property",
+      "rdfs:label": "hasPart",
+      "name": "Has part",
+      "rdfs:comment": "The folder's files and subfolders.",
+      "domainIncludes": {
+        "@id": "#class_Folder"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/hasPart"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "#class_Folder"
+        },
+        {
+          "@id": "#class_File"
+        }
+      ]
+    },
+    {
+      "@id": "#prop_name_Folder",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "SHOULD.",
+      "domainIncludes": {
+        "@id": "#class_Folder"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    },
+    {
+      "@id": "#class_File",
+      "@type": "rdfs:Class",
+      "rdfs:label": "File",
+      "name": "File",
+      "rdfs:comment": "A file of the package, or a resource held elsewhere that the package describes as a File.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#resources",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/MediaObject"
+      }
+    },
+    {
+      "@id": "#prop_additionalType_File",
+      "@type": "rdf:Property",
+      "rdfs:label": "additionalType",
+      "name": "Additional type",
+      "rdfs:comment": "SHOULD include a resource term, such as arp:AgentCard, unless conformsTo already says what the file is.",
+      "domainIncludes": {
+        "@id": "#class_File"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/additionalType"
+      },
+      "rangeIncludes": {
+        "@id": "#class_DefinedTerm"
+      }
+    },
+    {
+      "@id": "#prop_conformsTo_File",
+      "@type": "rdf:Property",
+      "rdfs:label": "conformsTo",
+      "name": "Conforms to",
+      "rdfs:comment": "SHOULD, where the file follows a published format: the exact version, which identifies the standard with dct:isVersionOf.",
+      "domainIncludes": {
+        "@id": "#class_File"
+      },
+      "prov:specializationOf": {
+        "@id": "http://purl.org/dc/terms/conformsTo"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Profile"
+      }
+    },
+    {
+      "@id": "#prop_encodingFormat_File",
+      "@type": "rdf:Property",
+      "rdfs:label": "encodingFormat",
+      "name": "Encoding format",
+      "rdfs:comment": "SHOULD: the media type.",
+      "domainIncludes": {
+        "@id": "#class_File"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/encodingFormat"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "http://schema.org/Text"
+        },
+        {
+          "@id": "http://schema.org/URL"
+        }
+      ]
+    },
+    {
+      "@id": "#prop_version_File",
+      "@type": "rdf:Property",
+      "rdfs:label": "version",
+      "name": "Version",
+      "rdfs:comment": "SHOULD, for a versioned resource such as criteria or a connector.",
+      "domainIncludes": {
+        "@id": "#class_File"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/version"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    },
+    {
+      "@id": "#prop_about_File",
+      "@type": "rdf:Property",
+      "rdfs:label": "about",
+      "name": "About",
+      "rdfs:comment": "What the file describes, such as the agent for an Agent Card, or a server for a tool description.",
+      "domainIncludes": {
+        "@id": "#class_File"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/about"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "#class_SoftwareApplication"
+        },
+        {
+          "@id": "#class_CreativeWork"
+        },
+        {
+          "@id": "#class_File"
+        },
+        {
+          "@id": "#class_Folder"
+        }
+      ]
+    },
+    {
+      "@id": "#class_CreativeWork",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CreativeWork",
+      "name": "Creative work",
+      "rdfs:comment": "A licence or a guideline.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#the-package",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/CreativeWork"
+      }
+    },
+    {
+      "@id": "#prop_name_CreativeWork",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "SHOULD.",
+      "domainIncludes": {
+        "@id": "#class_CreativeWork"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    },
+    {
+      "@id": "#class_Profile",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Profile",
+      "name": "Format or profile",
+      "rdfs:comment": "The exact version of a format, schema or profile that a file conforms to, typed Profile as RO-Crate 1.3 types conformsTo targets.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#formats-and-standards",
+      "prov:specializationOf": {
+        "@id": "http://www.w3.org/ns/dx/prof/Profile"
+      }
+    },
+    {
+      "@id": "#prop_name_Profile",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "MUST, as RO-Crate requires of a Profile entity.",
+      "domainIncludes": {
+        "@id": "#class_Profile"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_version_Profile",
+      "@type": "rdf:Property",
+      "rdfs:label": "version",
+      "name": "Version",
+      "rdfs:comment": "SHOULD, on an exact version of a standard.",
+      "domainIncludes": {
+        "@id": "#class_Profile"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/version"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    },
+    {
+      "@id": "#prop_dct_isVersionOf_Profile",
+      "@type": "rdf:Property",
+      "rdfs:label": "dct:isVersionOf",
+      "name": "Is version of",
+      "rdfs:comment": "SHOULD, on an exact version of a standard: the standard's version-less entity, typed Standard.",
+      "domainIncludes": {
+        "@id": "#class_Profile"
+      },
+      "prov:specializationOf": {
+        "@id": "http://purl.org/dc/terms/isVersionOf"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Standard"
+      }
+    },
+    {
+      "@id": "#class_Standard",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Standard",
+      "name": "Standard",
+      "rdfs:comment": "A standard as a whole, across its versions, with a version-less identifier.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#selecting-by-standard",
+      "prov:specializationOf": {
+        "@id": "http://purl.org/dc/terms/Standard"
+      }
+    },
+    {
+      "@id": "#prop_name_Standard",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "SHOULD.",
+      "domainIncludes": {
+        "@id": "#class_Standard"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    },
+    {
+      "@id": "#class_ComputerLanguage",
+      "@type": "rdfs:Class",
+      "rdfs:label": "ComputerLanguage",
+      "name": "Computer language",
+      "rdfs:comment": "A language a file is written in, such as Agent Spec.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#the-agent-definition",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/ComputerLanguage"
+      }
+    },
+    {
+      "@id": "#prop_name_ComputerLanguage",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "MUST, as RO-Crate requires.",
+      "domainIncludes": {
+        "@id": "#class_ComputerLanguage"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_url_ComputerLanguage",
+      "@type": "rdf:Property",
+      "rdfs:label": "url",
+      "name": "Url",
+      "rdfs:comment": "MUST, as RO-Crate requires.",
+      "domainIncludes": {
+        "@id": "#class_ComputerLanguage"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/url"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/URL"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_version_ComputerLanguage",
+      "@type": "rdf:Property",
+      "rdfs:label": "version",
+      "name": "Version",
+      "rdfs:comment": "MUST, as RO-Crate requires.",
+      "domainIncludes": {
+        "@id": "#class_ComputerLanguage"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/version"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#class_DefinedTerm",
+      "@type": "rdfs:Class",
+      "rdfs:label": "DefinedTerm",
+      "name": "Term",
+      "rdfs:comment": "A term used in additionalType or as a value of a DPV property, described in the crate so that consumers and previews can show its name.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms-and-context",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/DefinedTerm"
+      }
+    },
+    {
+      "@id": "#prop_name_DefinedTerm",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "SHOULD.",
+      "domainIncludes": {
+        "@id": "#class_DefinedTerm"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      }
+    },
+    {
+      "@id": "#class_SoftwareApplication",
+      "@type": "rdfs:Class",
+      "rdfs:label": "SoftwareApplication",
+      "name": "Software application",
+      "rdfs:comment": "Software the agent uses, such as an MCP server.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#tools-and-interfaces",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/SoftwareApplication"
+      }
+    },
+    {
+      "@id": "#prop_name_SoftwareApplication",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "MUST, as RO-Crate requires of software.",
+      "domainIncludes": {
+        "@id": "#class_SoftwareApplication"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_url_SoftwareApplication",
+      "@type": "rdf:Property",
+      "rdfs:label": "url",
+      "name": "Url",
+      "rdfs:comment": "MUST, as RO-Crate requires of software.",
+      "domainIncludes": {
+        "@id": "#class_SoftwareApplication"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/url"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/URL"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_version_SoftwareApplication",
+      "@type": "rdf:Property",
+      "rdfs:label": "version",
+      "name": "Version",
+      "rdfs:comment": "MUST, as RO-Crate requires of software.",
+      "domainIncludes": {
+        "@id": "#class_SoftwareApplication"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/version"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#class_Organization",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Organization",
+      "name": "Organisation",
+      "rdfs:comment": "An organisation that publishes or maintains the agent.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#the-agent",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Organization"
+      }
+    },
+    {
+      "@id": "#prop_name_Organization",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "MUST.",
+      "domainIncludes": {
+        "@id": "#class_Organization"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_url_Organization",
+      "@type": "rdf:Property",
+      "rdfs:label": "url",
+      "name": "URL",
+      "rdfs:comment": "SHOULD.",
+      "domainIncludes": {
+        "@id": "#class_Organization"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/url"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/URL"
+      }
+    },
+    {
+      "@id": "#class_Person",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Person",
+      "name": "Person",
+      "rdfs:comment": "A person who maintains the agent.",
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#the-agent",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Person"
+      }
+    },
+    {
+      "@id": "#prop_name_Person",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "name": "Name",
+      "rdfs:comment": "MUST.",
+      "domainIncludes": {
+        "@id": "#class_Person"
+      },
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    }
+  ]
+}

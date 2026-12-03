@@ -1,0 +1,9 @@
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/eosc-aissistant/arp-profile/0.1> a prof:Profile ;
+    rdfs:label """EOSC AIssistant Agent Resource Package profile""" ;
+    rdfs:comment """An RO-Crate profile for Agent Resource Packages (ARPs): structured descriptions and collections of the reusable resources of a research agent, such as its methodology, workflow definition, Agent Card, tool descriptions, development and benchmark data, model configuration and state schema. Working draft, hosted with the Five Safes RO-Crate specification until it moves to its own repository; it is not a Five Safes module.""" ;
+    prof:isProfileOf <https://w3id.org/ro/crate/1.3> ;
+    prof:isTransitiveProfileOf <https://w3id.org/ro/crate/1.3> , <https://w3id.org/ro/crate/1.2> ;
+    prof:hasToken """arp""" .

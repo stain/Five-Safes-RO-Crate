@@ -25,6 +25,8 @@ nav:
       - Output Checking:
           - Statistical Outputs: modules/statistical-output-checking.md
           - Trained Models: modules/trained-model-output-checking.md
+  - Related Profiles:
+      - Agent Resource Package (draft): modules/agent-resource-package.md
 # FAIR Signposting links in the pages' <head> (overrides/main.html): the Profile Crate
 # (describedby), the permalink (cite-as), the licence of the page and the authors
 extra:
@@ -40,6 +42,13 @@ extra:
       - {rel: author, href: 'https://orcid.org/0000-0002-1248-3594'}
       - {rel: author, href: 'https://orcid.org/0000-0002-9308-9889'}
       - {rel: author, href: 'https://orcid.org/0000-0002-0035-6475'}
+      - {rel: author, href: 'https://orcid.org/0000-0001-9842-9718'}
+    modules/agent-resource-package.md:
+      - {rel: describedby, href: ro-crate-metadata.json, type: application/ld+json, profile: 'https://w3id.org/ro/crate'}
+      - {rel: cite-as, href: 'https://w3id.org/eosc-aissistant/arp-profile/0.1'}
+      - {rel: license, href: 'http://spdx.org/licenses/MIT'}
+      - {rel: type, href: 'https://schema.org/CreativeWork'}
+      - {rel: type, href: 'https://schema.org/AboutPage'}
       - {rel: author, href: 'https://orcid.org/0000-0001-9842-9718'}
     modules/statistical-output-checking.md:
       - {rel: describedby, href: ro-crate-metadata.json, type: application/ld+json, profile: 'https://w3id.org/ro/crate'}

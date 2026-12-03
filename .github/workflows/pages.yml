@@ -46,6 +46,12 @@ jobs:
             "$RUNNER_TEMP/masp-soc/ro-crate-metadata.json" masp/statistical-output-checking-text.md "$RUNNER_TEMP/masp-soc/profile-documentation.md"
           sed 's|rel="describedby" href="ro-crate-metadata.json"|rel="describedby" href="../ro-crate-metadata.json"|' \
             "$RUNNER_TEMP/masp-soc/index.html" > site/modules/statistical-output-checking/rules/index.html
+          mkdir -p "$RUNNER_TEMP/masp-arp" site/modules/agent-resource-package/rules
+          cp site/modules/agent-resource-package/ro-crate-metadata.json "$RUNNER_TEMP/masp-arp/"
+          npx --yes --package @crate-works/ro-crate-masp-tools@0.1.0 generate-masp-docs \
+            "$RUNNER_TEMP/masp-arp/ro-crate-metadata.json" masp/agent-resource-package-text.md "$RUNNER_TEMP/masp-arp/profile-documentation.md"
+          sed 's|rel="describedby" href="ro-crate-metadata.json"|rel="describedby" href="../ro-crate-metadata.json"|' \
+            "$RUNNER_TEMP/masp-arp/index.html" > site/modules/agent-resource-package/rules/index.html
       - name: Copy the Markdown payload files of module examples
         run: |
           # mkdocs.yml excludes them so they are not rendered as pages

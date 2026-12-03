@@ -1,0 +1,8 @@
+{
+  "@context": {
+    "arp": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
+    "ai": "https://w3id.org/dpv/ai#",
+    "dpv": "https://w3id.org/dpv#",
+    "fair4ml": "https://w3id.org/fair4ml#"
+  }
+}
