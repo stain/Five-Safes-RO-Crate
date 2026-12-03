@@ -1,7 +1,24 @@
-# Placeholder for the AI Agent Execution module example; not a real resource.
+# Criteria for recommending a dataset, based on the FAIR Guiding Principles
+# (https://doi.org/10.1038/sdata.2016.18). A dataset must meet every 'required' criterion.
 version: 0.1.0
 criteria:
   - id: persistent-identifier
-    description: The dataset has a persistent identifier, such as a DOI.
-  - id: open-licence
-    description: The dataset has a licence that allows reuse.
+    principle: F1
+    required: true
+    check: The dataset has a globally unique persistent identifier, such as a DOI.
+  - id: rich-metadata
+    principle: F2
+    required: true
+    check: The landing page or metadata gives a title, creators, a description and a publication year.
+  - id: retrievable
+    principle: A1
+    required: true
+    check: The data or its metadata can be retrieved by its identifier over HTTPS.
+  - id: standard-format
+    principle: I1
+    required: false
+    check: The data uses an open, documented format, such as CSV, JSON or NetCDF.
+  - id: licence
+    principle: R1.1
+    required: true
+    check: The dataset has a clear licence or terms of use.

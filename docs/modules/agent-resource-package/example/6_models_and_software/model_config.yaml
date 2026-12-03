@@ -1,4 +1,8 @@
-# Placeholder for the AI Agent Execution module example; not a real resource.
+# Agent Spec LLM configuration, pinned to a dated model snapshot.
 component_type: OpenAiCompatibleConfig
+id: default-llm
+name: default_llm
 url: https://api.openai.com/v1
-model_id: gpt-4o
+model_id: gpt-4o-2024-08-06
+default_generation_parameters:
+  temperature: 0

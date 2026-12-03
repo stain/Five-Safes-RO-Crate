@@ -73,10 +73,7 @@
         "Profile"
       ],
       "name": "EOSC AIssistant Agent Resource Package profile",
-      "version": "0.1",
-      "dct:isVersionOf": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile"
-      }
+      "version": "0.1"
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research/0.1.0-baseline",
@@ -118,7 +115,7 @@
         "@id": "https://w3id.org/eosc-aissistant/agents/exploratory-research"
       },
       "ai:hasModel": {
-        "@id": "https://platform.openai.com/docs/models/gpt-4o"
+        "@id": "https://platform.openai.com/docs/models/gpt-4o#gpt-4o-2024-08-06"
       },
       "ai:hasCapability": [
         {
@@ -192,6 +189,12 @@
         },
         {
           "@id": "1_methodology/domain_criteria.yaml"
+        },
+        {
+          "@id": "1_methodology/search_reporting.yaml"
+        },
+        {
+          "@id": "1_methodology/human_review_policy.yaml"
         }
       ]
     },
@@ -219,7 +222,7 @@
       "@id": "2_workflows_and_skills/prompts/",
       "@type": "Dataset",
       "name": "Prompts",
-      "description": "Longer prompts used by the workflow's steps, kept out of the workflow definition.",
+      "description": "The prompts of the workflow's steps, kept out of the workflow definition.",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills"
       },
@@ -320,8 +323,8 @@
       "encodesCreativeWork": {
         "@id": "https://doi.org/10.1136/bmj.n71"
       },
-      "description": "The PRISMA 2020 reporting checklist as JSON, guiding how the agent reports its review.",
-      "contentSize": "288"
+      "description": "The PRISMA 2020 checklist items the agent supports, with what it contributes to each.",
+      "contentSize": "1311"
     },
     {
       "@id": "https://doi.org/10.1136/bmj.n71",
@@ -342,8 +345,11 @@
       },
       "version": "0.1.0",
       "encodingFormat": "application/yaml",
-      "description": "Criteria the agent applies to decide whether a candidate dataset is FAIR enough to recommend.",
-      "contentSize": "289"
+      "description": "Criteria the agent applies to decide whether a candidate dataset can be recommended, each mapped to a FAIR Guiding Principle.",
+      "contentSize": "903",
+      "isBasedOn": {
+        "@id": "https://doi.org/10.1038/sdata.2016.18"
+      }
     },
     {
       "@id": "1_methodology/domain_criteria.yaml",
@@ -354,8 +360,52 @@
       },
       "version": "0.1.0",
       "encodingFormat": "application/yaml",
-      "description": "Template for the inclusion and exclusion criteria of a review, filled in for each research topic.",
-      "contentSize": "167"
+      "description": "Template for the eligibility criteria of one survey, with the reasons recorded for exclusions.",
+      "contentSize": "815"
+    },
+    {
+      "@id": "1_methodology/search_reporting.yaml",
+      "@type": "File",
+      "name": "Search reporting protocol",
+      "description": "What the agent records for each search, so that its searches can be reported as PRISMA-S asks.",
+      "encodingFormat": "application/yaml",
+      "version": "0.1.0",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Protocol"
+      },
+      "isBasedOn": {
+        "@id": "https://doi.org/10.1186/s13643-020-01542-z"
+      },
+      "contentSize": "678"
+    },
+    {
+      "@id": "1_methodology/human_review_policy.yaml",
+      "@type": "File",
+      "name": "Human review policy",
+      "description": "When the agent asks a person to confirm a screening decision, and what it records.",
+      "encodingFormat": "application/yaml",
+      "version": "0.1.0",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Protocol"
+      },
+      "contentSize": "509"
+    },
+    {
+      "@id": "https://doi.org/10.1186/s13643-020-01542-z",
+      "@type": [
+        "CreativeWork",
+        "HowTo"
+      ],
+      "name": "PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews",
+      "identifier": "https://doi.org/10.1186/s13643-020-01542-z",
+      "datePublished": "2021-01-26"
+    },
+    {
+      "@id": "https://doi.org/10.1038/sdata.2016.18",
+      "@type": "ScholarlyArticle",
+      "name": "The FAIR Guiding Principles for scientific data management and stewardship",
+      "identifier": "https://doi.org/10.1038/sdata.2016.18",
+      "datePublished": "2016-03-15"
     },
     {
       "@id": "2_workflows_and_skills/workflow_graph.agentspec.yaml",
@@ -395,7 +445,7 @@
           "@id": "2_workflows_and_skills/prompts/synthesis.prompt.md"
         }
       ],
-      "contentSize": "13396",
+      "contentSize": "13407",
       "runtimePlatform": {
         "@id": "https://gitlab.com/TIBHannover/aissistant/platform/-/tags/v2.5.4"
       }
@@ -408,8 +458,8 @@
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
       },
       "encodingFormat": "text/markdown",
-      "contentSize": "124",
-      "description": "Query formulation prompt."
+      "contentSize": "562",
+      "description": "Turns the research topic into boolean search queries and dataset keywords."
     },
     {
       "@id": "2_workflows_and_skills/prompts/literature_screen.prompt.md",
@@ -419,8 +469,8 @@
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
       },
       "encodingFormat": "text/markdown",
-      "contentSize": "124",
-      "description": "Literature screening prompt."
+      "contentSize": "640",
+      "description": "Screens records against the eligibility criteria, and asks for human review when unsure."
     },
     {
       "@id": "2_workflows_and_skills/prompts/dataset_discovery.prompt.md",
@@ -430,8 +480,8 @@
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
       },
       "encodingFormat": "text/markdown",
-      "contentSize": "124",
-      "description": "Dataset discovery prompt."
+      "contentSize": "455",
+      "description": "Finds datasets cited by included papers or found in EOSC, and filters them by the FAIR criteria."
     },
     {
       "@id": "2_workflows_and_skills/prompts/synthesis.prompt.md",
@@ -441,8 +491,8 @@
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
       },
       "encodingFormat": "text/markdown",
-      "contentSize": "116",
-      "description": "Evidence synthesis prompt."
+      "contentSize": "590",
+      "description": "Synthesises the evidence by theme, with citations, and reports the PRISMA flow."
     },
     {
       "@id": "2_workflows_and_skills/agent_card.a2a.json",
@@ -569,8 +619,8 @@
       "conformsTo": {
         "@id": "https://jsonlines.org/"
       },
-      "description": "Labelled inclusion and exclusion examples given to the screening prompt as few-shot examples.",
-      "contentSize": "256"
+      "description": "Six synthetic records with include or exclude decisions and reasons, given to the screening prompt as few-shot examples. They are not drawn from any real search, so they do not overlap the benchmark.",
+      "contentSize": "1570"
     },
     {
       "@id": "4_training_and_dev/croissant_dev_metadata.json",
@@ -584,26 +634,13 @@
         "@id": "4_training_and_dev/screening_few_shots.jsonl"
       },
       "description": "Croissant metadata describing the few-shot examples.",
-      "contentSize": "527"
-    },
-    {
-      "@id": "http://mlcommons.org/croissant/1.0",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "Croissant metadata format",
-      "version": "1.0",
-      "url": "https://docs.mlcommons.org/croissant/docs/croissant-spec.html",
-      "dct:isVersionOf": {
-        "@id": "http://mlcommons.org/croissant/"
-      }
+      "contentSize": "4570"
     },
     {
       "@id": "5_evaluation_benchmarks/",
       "@type": "Dataset",
       "name": "Screening benchmark",
-      "description": "Gold-standard queries with expected answers, their Croissant description, and the script that scores the agent against them.",
+      "description": "Screening benchmark from three reviews of the SYNERGY dataset: the queries, their Croissant description, the scoring, and the script that scores the agent against the reviews' own decisions.",
       "additionalType": [
         {
           "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks"
@@ -624,6 +661,12 @@
         },
         {
           "@id": "5_evaluation_benchmarks/benchmark_eval_runner.py"
+        },
+        {
+          "@id": "5_evaluation_benchmarks/scoring.yaml"
+        },
+        {
+          "@id": "https://doi.org/10.34894/HE6NAQ"
         }
       ]
     },
@@ -646,8 +689,14 @@
       "conformsTo": {
         "@id": "https://jsonlines.org/"
       },
-      "description": "Research topics with the papers an expert would include, held out from development.",
-      "contentSize": "84"
+      "description": "One query for each of three SYNERGY reviews, with the review's topic, the location of its labels file, which holds the reference decisions, and a sample of the records it included.",
+      "contentSize": "1284",
+      "prov:wasDerivedFrom": {
+        "@id": "https://doi.org/10.34894/HE6NAQ"
+      },
+      "license": {
+        "@id": "https://spdx.org/licenses/CC0-1.0"
+      }
     },
     {
       "@id": "5_evaluation_benchmarks/croissant_eval_metadata.json",
@@ -661,7 +710,47 @@
         "@id": "5_evaluation_benchmarks/gold_standard_queries.jsonl"
       },
       "description": "Croissant metadata describing the gold-standard queries.",
-      "contentSize": "536"
+      "contentSize": "5639"
+    },
+    {
+      "@id": "5_evaluation_benchmarks/scoring.yaml",
+      "@type": "File",
+      "name": "Scoring of the screening benchmark",
+      "description": "The benchmark's task, and its metrics: recall, precision and work saved over sampling at 95% recall.",
+      "encodingFormat": "application/yaml",
+      "version": "0.1.0",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Criteria"
+      },
+      "contentSize": "790"
+    },
+    {
+      "@id": "https://doi.org/10.34894/HE6NAQ",
+      "@type": "Dataset",
+      "name": "SYNERGY - Open machine learning dataset on study selection in systematic reviews",
+      "version": "1.0",
+      "datePublished": "2023-04-24",
+      "identifier": "https://doi.org/10.34894/HE6NAQ",
+      "license": {
+        "@id": "https://spdx.org/licenses/CC0-1.0"
+      },
+      "publisher": {
+        "@id": "https://dataverse.nl/"
+      },
+      "url": "https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/HE6NAQ",
+      "description": "Screening decisions of 26 systematic reviews. The benchmark uses the labels of three of them, by reference."
+    },
+    {
+      "@id": "https://dataverse.nl/",
+      "@type": "Organization",
+      "name": "DataverseNL",
+      "url": "https://dataverse.nl/"
+    },
+    {
+      "@id": "https://spdx.org/licenses/CC0-1.0",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Zero v1.0 Universal",
+      "identifier": "CC0-1.0"
     },
     {
       "@id": "5_evaluation_benchmarks/benchmark_eval_runner.py",
@@ -674,8 +763,8 @@
       "programmingLanguage": {
         "@id": "https://www.python.org/"
       },
-      "description": "Runs the agent on the gold-standard queries and scores its screening decisions.",
-      "contentSize": "276",
+      "description": "Downloads each review's labels from SYNERGY and computes recall, precision and WSS@95 of the agent's predictions.",
+      "contentSize": "1796",
       "additionalType": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript"
       }
@@ -696,13 +785,13 @@
       },
       "encodingFormat": "application/yaml",
       "about": {
-        "@id": "https://platform.openai.com/docs/models/gpt-4o"
+        "@id": "https://platform.openai.com/docs/models/gpt-4o#gpt-4o-2024-08-06"
       },
       "conformsTo": {
         "@id": "https://oracle.github.io/agent-spec/26.1.0/"
       },
-      "description": "Agent Spec LLM configuration: the endpoint and model the agent calls.",
-      "contentSize": "165"
+      "description": "Agent Spec LLM configuration: the OpenAI endpoint, the model snapshot gpt-4o-2024-08-06 and its generation settings.",
+      "contentSize": "246"
     },
     {
       "@id": "https://gitlab.com/TIBHannover/aissistant/platform/-/tags/v2.5.4",
@@ -739,18 +828,34 @@
       "description": "Placeholder: this container image does not exist. A real package SHOULD also give the image's sha256 digest."
     },
     {
+      "@id": "https://platform.openai.com/docs/models/gpt-4o#gpt-4o-2024-08-06",
+      "@type": [
+        "CreativeWork",
+        "ai:LLM"
+      ],
+      "name": "GPT-4o, snapshot 2024-08-06",
+      "description": "A dated snapshot of GPT-4o, called through the OpenAI API.",
+      "publisher": {
+        "@id": "https://openai.com/"
+      },
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware"
+      },
+      "version": "gpt-4o-2024-08-06",
+      "dct:isVersionOf": {
+        "@id": "https://platform.openai.com/docs/models/gpt-4o"
+      }
+    },
+    {
       "@id": "https://platform.openai.com/docs/models/gpt-4o",
       "@type": [
         "CreativeWork",
         "ai:LLM"
       ],
       "name": "GPT-4o",
-      "description": "Called through an OpenAI-compatible API as the model alias gpt-4o, which is not pinned to a dated snapshot.",
+      "url": "https://platform.openai.com/docs/models/gpt-4o",
       "publisher": {
         "@id": "https://openai.com/"
-      },
-      "additionalType": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware"
       }
     },
     {
@@ -791,19 +896,6 @@
       "contentSize": "2229"
     },
     {
-      "@id": "https://json-schema.org/draft/2020-12/schema",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "JSON Schema draft 2020-12 meta-schema",
-      "version": "2020-12",
-      "encodingFormat": "application/schema+json",
-      "dct:isVersionOf": {
-        "@id": "https://json-schema.org/specification"
-      }
-    },
-    {
       "@id": "7_provenance_and_reproducibility/logging_policy.yaml",
       "@type": "File",
       "name": "PRISMA flow audit logging policy",
@@ -816,8 +908,8 @@
         }
       ],
       "encodingFormat": "application/yaml",
-      "description": "Which events of the PRISMA flow the agent logs for audit.",
-      "contentSize": "144"
+      "description": "What the agent logs during a run for the PRISMA flow and for audit, and what it does not keep.",
+      "contentSize": "706"
     },
     {
       "@id": "https://oracle.github.io/agent-spec/26.1.0/",
@@ -832,9 +924,6 @@
       "url": "https://oracle.github.io/agent-spec/26.1.0/",
       "publisher": {
         "@id": "https://www.oracle.com/"
-      },
-      "dct:isVersionOf": {
-        "@id": "https://oracle.github.io/agent-spec/"
       }
     },
     {
@@ -842,588 +931,6 @@
       "@type": "Organization",
       "name": "Oracle",
       "url": "https://www.oracle.com/"
-    },
-    {
-      "@id": "https://a2a-protocol.org/v0.2.6/specification/",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "Agent2Agent (A2A) Protocol Specification",
-      "version": "0.2.6",
-      "url": "https://a2a-protocol.org/v0.2.6/specification/",
-      "dct:isVersionOf": {
-        "@id": "https://a2a-protocol.org/"
-      }
-    },
-    {
-      "@id": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "MCP server.json schema",
-      "description": "JSON Schema for the static description of an MCP server, as used by the MCP Registry.",
-      "version": "2025-12-11",
-      "encodingFormat": "application/schema+json",
-      "isPartOf": {
-        "@id": "https://modelcontextprotocol.io/specification/2025-11-25"
-      },
-      "dct:isVersionOf": {
-        "@id": "https://github.com/modelcontextprotocol/registry"
-      }
-    },
-    {
-      "@id": "https://modelcontextprotocol.io/specification/2025-11-25",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "Model Context Protocol specification",
-      "version": "2025-11-25",
-      "url": "https://modelcontextprotocol.io/specification/2025-11-25",
-      "dct:isVersionOf": {
-        "@id": "https://modelcontextprotocol.io/specification"
-      }
-    },
-    {
-      "@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "AI4OS application metadata schema",
-      "version": "2.3.0",
-      "encodingFormat": "application/schema+json",
-      "url": "https://github.com/ai4os/ai4-metadata",
-      "dct:isVersionOf": {
-        "@id": "https://github.com/ai4os/ai4-metadata"
-      }
-    },
-    {
-      "@id": "https://jsonlines.org/",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "JSON Lines",
-      "url": "https://jsonlines.org/",
-      "description": "Has no versions, so files conform to this version-less identifier directly."
-    },
-    {
-      "@id": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE",
-      "@type": [
-        "CreativeWork",
-        "Profile"
-      ],
-      "name": "Bioschemas ComputationalWorkflow profile",
-      "version": "1.0-RELEASE",
-      "dct:isVersionOf": {
-        "@id": "https://bioschemas.org/profiles/ComputationalWorkflow"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Protocol",
-      "@type": "DefinedTerm",
-      "name": "Protocol",
-      "description": "A methodological protocol or reporting guideline the agent follows.",
-      "termCode": "Protocol",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Criteria",
-      "@type": "DefinedTerm",
-      "name": "Criteria",
-      "description": "Rules the agent applies to accept or reject candidates.",
-      "termCode": "Criteria",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Template",
-      "@type": "DefinedTerm",
-      "name": "Template",
-      "description": "A template filled in for each use of the agent.",
-      "termCode": "Template",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition",
-      "@type": "DefinedTerm",
-      "name": "Agent definition",
-      "description": "The declarative definition of the agent's workflow, models and tools.",
-      "termCode": "AgentDefinition",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard",
-      "@type": "DefinedTerm",
-      "name": "Agent card",
-      "description": "How other agents discover and call this agent.",
-      "termCode": "AgentCard",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt",
-      "@type": "DefinedTerm",
-      "name": "Prompt",
-      "description": "Instructions given to a model at one step of the workflow.",
-      "termCode": "Prompt",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface",
-      "@type": "DefinedTerm",
-      "name": "Tool interface",
-      "description": "A description of a tool or service the agent can call.",
-      "termCode": "ToolInterface",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DevelopmentData",
-      "@type": "DefinedTerm",
-      "name": "Development data",
-      "description": "Examples used while developing the agent, such as few-shot examples.",
-      "termCode": "DevelopmentData",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Benchmark",
-      "@type": "DefinedTerm",
-      "name": "Benchmark",
-      "description": "A task with evaluation data, reference answers and a scoring method.",
-      "termCode": "Benchmark",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/BenchmarkData",
-      "@type": "DefinedTerm",
-      "name": "Benchmark data",
-      "description": "Held-out evaluation records with reference answers.",
-      "termCode": "BenchmarkData",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript",
-      "@type": "DefinedTerm",
-      "name": "Evaluation script",
-      "description": "Code that runs the agent on a benchmark and scores it.",
-      "termCode": "EvaluationScript",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelConfiguration",
-      "@type": "DefinedTerm",
-      "name": "Model configuration",
-      "description": "Settings for calling a model, such as its endpoint and parameters.",
-      "termCode": "ModelConfiguration",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DeploymentDescriptor",
-      "@type": "DefinedTerm",
-      "name": "Deployment descriptor",
-      "description": "Metadata needed to deploy the agent on a platform.",
-      "termCode": "DeploymentDescriptor",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema",
-      "@type": "DefinedTerm",
-      "name": "State schema",
-      "description": "A schema for the agent's reusable state and outputs.",
-      "termCode": "StateSchema",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AuditPolicy",
-      "@type": "DefinedTerm",
-      "name": "Audit policy",
-      "description": "Which events of a run are logged for audit.",
-      "termCode": "AuditPolicy",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Methodology",
-      "@type": "DefinedTerm",
-      "name": "Methodology",
-      "description": "Scientific rules, protocols and quality constraints the agent follows.",
-      "termCode": "Methodology",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills",
-      "@type": "DefinedTerm",
-      "name": "Workflows and skills",
-      "description": "How the agent's stages are coordinated, and its reusable capabilities, such as prompts and templates.",
-      "termCode": "WorkflowsAndSkills",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces",
-      "@type": "DefinedTerm",
-      "name": "Tools and interfaces",
-      "description": "Systems and functions available to the agent, such as APIs and MCP servers.",
-      "termCode": "ToolsAndInterfaces",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/TrainingAndDev",
-      "@type": "DefinedTerm",
-      "name": "Training and development data",
-      "description": "Data used to train, fine-tune or develop the agent, such as few-shot examples.",
-      "termCode": "TrainingAndDev",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks",
-      "@type": "DefinedTerm",
-      "name": "Evaluation benchmarks",
-      "description": "Benchmarks and evaluation resources: evaluation data, reference answers, metrics and scoring code.",
-      "termCode": "EvaluationBenchmarks",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware",
-      "@type": "DefinedTerm",
-      "name": "Models and software",
-      "description": "Models the agent calls and their configuration, and the agent's software and deployment configuration.",
-      "termCode": "ModelsAndSoftware",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance",
-      "@type": "DefinedTerm",
-      "name": "Provenance and reproducibility",
-      "description": "Schemas for the agent's state and outputs, and policies for audit and reproducibility.",
-      "termCode": "Provenance",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Harness",
-      "@type": "DefinedTerm",
-      "name": "Harness",
-      "description": "Software that runs the agent: it loads the agent definition, calls the models and tools, and manages the agent's steps.",
-      "termCode": "Harness",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/ro/terms/workflow-run#DockerImage",
-      "@type": "DefinedTerm",
-      "name": "Docker image",
-      "description": "A Docker container image",
-      "termCode": "wfrun:DockerImage",
-      "url": "https://w3id.org/ro/terms/workflow-run#DockerImage"
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/A2A",
-      "@type": "DefinedTerm",
-      "name": "A2A",
-      "description": "A value of agentType or toolType: called through the Agent2Agent protocol.",
-      "termCode": "A2A",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow",
-      "@type": "DefinedTerm",
-      "name": "Agent Spec workflow",
-      "description": "A value of agentType: defined as a workflow in the Open Agent Specification.",
-      "termCode": "AgentSpecWorkflow",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP",
-      "@type": "DefinedTerm",
-      "name": "MCP",
-      "description": "A value of toolType: called through the Model Context Protocol.",
-      "termCode": "MCP",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External",
-      "@type": "DefinedTerm",
-      "name": "External",
-      "description": "A value of agentType or toolType: runs elsewhere, as a service reached through its endpoint.",
-      "termCode": "External",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
-      }
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
-      "@type": "DefinedTermSet",
-      "name": "Agent Resource Package terms",
-      "description": "Version-less terms for the components of an Agent Resource Package and the kinds of resource in them.",
-      "hasDefinedTerm": [
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Protocol"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Criteria"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Template"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentDefinition"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentCard"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DevelopmentData"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Benchmark"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/BenchmarkData"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationScript"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelConfiguration"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DeploymentDescriptor"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/StateSchema"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AuditPolicy"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Methodology"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/WorkflowsAndSkills"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolsAndInterfaces"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/TrainingAndDev"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/EvaluationBenchmarks"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ModelsAndSoftware"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Provenance"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Harness"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/A2A"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP"
-        },
-        {
-          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External"
-        }
-      ]
-    },
-    {
-      "@id": "https://w3id.org/eosc-aissistant/arp-profile",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "EOSC AIssistant Agent Resource Package profile (all versions)"
-    },
-    {
-      "@id": "https://oracle.github.io/agent-spec/",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "Open Agent Specification (Agent Spec)",
-      "url": "https://oracle.github.io/agent-spec/"
-    },
-    {
-      "@id": "https://a2a-protocol.org/",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "Agent2Agent (A2A) Protocol",
-      "url": "https://a2a-protocol.org/"
-    },
-    {
-      "@id": "https://modelcontextprotocol.io/specification",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "Model Context Protocol",
-      "url": "https://modelcontextprotocol.io/specification"
-    },
-    {
-      "@id": "https://github.com/modelcontextprotocol/registry",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "MCP server.json format (MCP Registry)",
-      "url": "https://github.com/modelcontextprotocol/registry"
-    },
-    {
-      "@id": "http://mlcommons.org/croissant/",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "Croissant",
-      "url": "http://mlcommons.org/croissant/"
-    },
-    {
-      "@id": "https://json-schema.org/specification",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "JSON Schema",
-      "url": "https://json-schema.org/specification"
-    },
-    {
-      "@id": "https://github.com/ai4os/ai4-metadata",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "AI4OS application metadata",
-      "url": "https://github.com/ai4os/ai4-metadata"
-    },
-    {
-      "@id": "https://bioschemas.org/profiles/ComputationalWorkflow",
-      "@type": [
-        "CreativeWork",
-        "Standard"
-      ],
-      "name": "Bioschemas ComputationalWorkflow profile",
-      "url": "https://bioschemas.org/profiles/ComputationalWorkflow"
-    },
-    {
-      "@id": "https://w3id.org/dpv/ai#InformationRetrieval",
-      "@type": "DefinedTerm",
-      "name": "Information retrieval",
-      "description": "Capability for retrieving relevant documents or parts of documents from a dataset, typically based on keyword or natural language queries",
-      "termCode": "ai:InformationRetrieval",
-      "url": "https://w3id.org/dpv/ai#InformationRetrieval"
-    },
-    {
-      "@id": "https://w3id.org/dpv/ai#TextClassification",
-      "@type": "DefinedTerm",
-      "name": "Text classification",
-      "description": "Capability of assigning predefined labels to text data in order to automatically categorise it into groups",
-      "termCode": "ai:TextClassification",
-      "url": "https://w3id.org/dpv/ai#TextClassification"
-    },
-    {
-      "@id": "https://w3id.org/dpv/ai#AutomaticSummarisation",
-      "@type": "DefinedTerm",
-      "name": "Automatic summarisation",
-      "description": "Capability for shortening a portion of content such as text while retaining important semantic information",
-      "termCode": "ai:AutomaticSummarisation",
-      "url": "https://w3id.org/dpv/ai#AutomaticSummarisation"
-    },
-    {
-      "@id": "https://w3id.org/dpv/ai#ValidationData",
-      "@type": "DefinedTerm",
-      "name": "Validation data",
-      "description": "Data involved in the validation of an AI system or model",
-      "termCode": "ai:ValidationData",
-      "url": "https://w3id.org/dpv/ai#ValidationData"
-    },
-    {
-      "@id": "https://w3id.org/dpv/ai#TestingData",
-      "@type": "DefinedTerm",
-      "name": "Testing data",
-      "description": "Data involved in the testing of an AI system or model",
-      "termCode": "ai:TestingData",
-      "url": "https://w3id.org/dpv/ai#TestingData"
-    },
-    {
-      "@id": "https://w3id.org/dpv#HumanInvolvementForVerification",
-      "@type": "DefinedTerm",
-      "name": "Human involvement for verification",
-      "description": "Human involvement for the purposes of verification of specified context to ensure its operations, inputs, or outputs are correct or are acceptable.",
-      "termCode": "dpv:HumanInvolvementForVerification",
-      "url": "https://w3id.org/dpv#HumanInvolvementForVerification"
-    },
-    {
-      "@id": "https://w3id.org/dpv#Policy",
-      "@type": "DefinedTerm",
-      "name": "Policy",
-      "description": "A guidance document outlining any of: procedures, plans, principles, decisions, intent, or protocols.",
-      "termCode": "dpv:Policy",
-      "url": "https://w3id.org/dpv#Policy"
     }
   ]
 }

@@ -1,6 +1,20 @@
-# Placeholder for the AI Agent Execution module example; not a real resource.
+# Template for the eligibility criteria of one survey. The agent fills in the
+# values from the user's request before screening; {{...}} marks a value to fill in.
 version: 0.1.0
-inclusion:
-  - <inclusion criterion>
-exclusion:
-  - <exclusion criterion>
+research_topic: "{{research_topic}}"
+date_range:
+  from: "{{from_year}}"
+  to: "{{to_year}}"
+languages: [en]
+include:
+  publication_types: [journal-article, proceedings-article, preprint]
+  study_designs: "{{study_designs}}"     # for example: empirical studies, systematic reviews
+  must_address: "{{key_concepts}}"       # concepts a record must address to be included
+exclude:
+  publication_types: [editorial, erratum, retraction]
+  reasons:                               # reasons recorded for each excluded record
+    - wrong-topic
+    - wrong-study-design
+    - wrong-publication-type
+    - outside-date-range
+    - not-in-english

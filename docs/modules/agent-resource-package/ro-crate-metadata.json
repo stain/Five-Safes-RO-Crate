@@ -8,7 +8,8 @@
       "fair4ml": "https://w3id.org/fair4ml#",
       "sh": "http://www.w3.org/ns/shacl#",
       "agentType": "arp:agentType",
-      "toolType": "arp:toolType"
+      "toolType": "arp:toolType",
+      "skos": "http://www.w3.org/2004/02/skos/core#"
     }
   ],
   "@graph": [
@@ -802,7 +803,10 @@
       "inDefinedTermSet": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
       },
-      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/dpv/tech#Documentation"
+      }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Prompt",
@@ -813,7 +817,24 @@
       "inDefinedTermSet": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
       },
-      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/dpv/tech#Instructions"
+      }
+    },
+    {
+      "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Skill",
+      "@type": "DefinedTerm",
+      "name": "Skill",
+      "description": "Instructions and resources that a model loads to perform a task, such as a folder with a SKILL.md in the Agent Skills format.",
+      "termCode": "Skill",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
+      },
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/dpv/tech#Instructions"
+      }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/ToolInterface",
@@ -824,7 +845,10 @@
       "inDefinedTermSet": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
       },
-      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/dpv/tech#Specification"
+      }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/DevelopmentData",
@@ -901,7 +925,10 @@
       "inDefinedTermSet": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
       },
-      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/dpv/tech#Specification"
+      }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AuditPolicy",
@@ -1000,7 +1027,10 @@
       "inDefinedTermSet": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
       },
-      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/dpv/tech#OperatingEnvironment"
+      }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/HarnessBinding",
@@ -1033,7 +1063,10 @@
       "inDefinedTermSet": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
       },
-      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/dpv/tech#Specification"
+      }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/agentType",
@@ -1072,7 +1105,10 @@
       "inDefinedTermSet": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
       },
-      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:closeMatch": {
+        "@id": "http://www.wikidata.org/entity/Q133867455"
+      }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/MCP",
@@ -1083,7 +1119,10 @@
       "inDefinedTermSet": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
       },
-      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:closeMatch": {
+        "@id": "http://www.wikidata.org/entity/Q133436854"
+      }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/AgentSpecWorkflow",
@@ -1138,7 +1177,10 @@
       "inDefinedTermSet": {
         "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/"
       },
-      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms"
+      "url": "https://w3id.org/eosc-aissistant/arp-profile/0.1#terms",
+      "skos:broadMatch": {
+        "@id": "https://w3id.org/dpv/tech#ProvidedAsService"
+      }
     },
     {
       "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/",
@@ -1251,6 +1293,9 @@
         },
         {
           "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/External"
+        },
+        {
+          "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Skill"
         }
       ]
     },
@@ -1688,6 +1733,100 @@
           "@id": "https://w3id.org/fair4ml#testedOn"
         }
       ]
+    },
+    {
+      "@id": "https://w3id.org/dpv/tech#Instructions",
+      "@type": "DefinedTerm",
+      "termCode": "tech:Instructions",
+      "name": "Instructions",
+      "description": "Instructions related to technology",
+      "url": "https://w3id.org/dpv/tech#Instructions",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/tech#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/tech#Documentation",
+      "@type": "DefinedTerm",
+      "termCode": "tech:Documentation",
+      "name": "Documentation",
+      "description": "Information describing use, functionality, design, or other technical aspects of the Technology",
+      "url": "https://w3id.org/dpv/tech#Documentation",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/tech#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/tech#Specification",
+      "@type": "DefinedTerm",
+      "termCode": "tech:Specification",
+      "name": "Specification",
+      "description": "Documentation that specifies requirements that must be satisfied by the technology",
+      "url": "https://w3id.org/dpv/tech#Specification",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/tech#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/tech#OperatingEnvironment",
+      "@type": "DefinedTerm",
+      "termCode": "tech:OperatingEnvironment",
+      "name": "Operating Environment",
+      "description": "The environment within which the technology operates",
+      "url": "https://w3id.org/dpv/tech#OperatingEnvironment",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/tech#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/tech#ProvidedAsService",
+      "@type": "DefinedTerm",
+      "termCode": "tech:ProvidedAsService",
+      "name": "Provided as Service",
+      "description": "Technology provided or used as service(s)",
+      "url": "https://w3id.org/dpv/tech#ProvidedAsService",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/dpv/tech#"
+      }
+    },
+    {
+      "@id": "https://w3id.org/dpv/tech#",
+      "@type": "DefinedTermSet",
+      "name": "DPV Technology extension",
+      "version": "2.3",
+      "url": "https://w3id.org/dpv/tech",
+      "description": "Targets of skos:broadMatch from ARP terms: DPV has no terms for prompts, skills, Agent Cards or harnesses, so ARP terms point to the nearest broader ones.",
+      "hasDefinedTerm": [
+        {
+          "@id": "https://w3id.org/dpv/tech#Instructions"
+        },
+        {
+          "@id": "https://w3id.org/dpv/tech#Documentation"
+        },
+        {
+          "@id": "https://w3id.org/dpv/tech#Specification"
+        },
+        {
+          "@id": "https://w3id.org/dpv/tech#OperatingEnvironment"
+        },
+        {
+          "@id": "https://w3id.org/dpv/tech#ProvidedAsService"
+        }
+      ]
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q133436854",
+      "@type": "DefinedTerm",
+      "name": "Model Context Protocol (Wikidata)",
+      "description": "protocol for applications to provide context to LLMs",
+      "url": "https://www.wikidata.org/wiki/Q133436854"
+    },
+    {
+      "@id": "http://www.wikidata.org/entity/Q133867455",
+      "@type": "DefinedTerm",
+      "name": "A2A (Wikidata)",
+      "description": "open protocol for communication between AI agents",
+      "url": "https://www.wikidata.org/wiki/Q133867455"
     },
     {
       "@id": "https://w3id.org/ro/terms/workflow-run#ContainerImage",

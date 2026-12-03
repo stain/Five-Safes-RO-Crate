@@ -308,7 +308,7 @@ The numbered folders can stay as a convention for people, and a requirement such
 
 | Component term | Requirement | Manifest key | Folder in the full example | Folder in the minimal example | Resource terms |
 |---|---|---|---|---|---|
-| `arp:WorkflowsAndSkills` | MUST, as it holds the agent definition | `workflows_and_skills` | `2_workflows_and_skills/` | `2_agent_definition/` | `arp:AgentDefinition`, `arp:AgentCard`, `arp:Prompt`, `arp:OutputDescription` |
+| `arp:WorkflowsAndSkills` | MUST, as it holds the agent definition | `workflows_and_skills` | `2_workflows_and_skills/` | `2_agent_definition/` | `arp:AgentDefinition`, `arp:AgentCard`, `arp:Prompt`, `arp:Skill`, `arp:OutputDescription` |
 | `arp:Provenance` | MUST, as it holds the state schema | `provenance` | `7_provenance_and_reproducibility/` | `7_provenance_and_reproducibility/` | `arp:StateSchema`, `arp:AuditPolicy` |
 | `arp:ToolsAndInterfaces` | SHOULD, where the agent uses tools | `tools_and_interfaces` | `3_data_and_infrastructure/` | `3_tools/` | `arp:ToolInterface` |
 | `arp:Subagents` | SHOULD, where the agent uses subagents | none | none | `4_subagents/` | `arp:AgentCard`, `arp:AgentDefinition` |
@@ -388,7 +388,7 @@ An agent's resources are mostly JSON and YAML files, and the media type alone do
 | AI4OS metadata | Deployment metadata for the AI4EOSC platform | `{"@id": "https://github.com/ai4os/ai4-metadata"}` | `{"@id": "https://docs.ai4os.eu/projects/ai4-metadata/latest/_static/schemata/ai4-apps-v2.3.0.json"}` | The file is `about` the agent and records its `metadata_version`. |
 | Dockerfile | The build file of a container for a local tool, subagent or harness | `{"@id": "https://docs.docker.com/reference/dockerfile/"}` | None: the reference has no versions | `encodingFormat` is `text/plain`. |
 | Compose Specification | A `docker-compose.yaml` that runs local containers | `{"@id": "https://compose-spec.io/"}` | None: its JSON Schema has no absolute `$id` | `encodingFormat` is `application/yaml`. |
-| Agent Skills | A skill folder with a `SKILL.md` | `{"@id": "https://agentskills.io/specification"}` | None yet: the specification has no versions | The skill folder is a `Dataset` with its own `version`. |
+| Agent Skills | A skill folder with a `SKILL.md`, with `additionalType` `arp:Skill` | `{"@id": "https://agentskills.io/specification"}` | None yet: the specification has no versions | The skill folder is a `Dataset` with its own `version`. |
 | Protocols and checklists, such as PRISMA 2020 | A methodological guideline the agent follows | Not applicable | None: a guideline is not a file format | The packaged file `encodesCreativeWork` the guideline, identified by its DOI, such as `https://doi.org/10.1136/bmj.n71`, and typed `["CreativeWork", "HowTo"]` with its `version`: the file and the guideline are separate entities, so the same guideline can be packaged in several formats. |
 
 ### Selecting by Standard
@@ -427,6 +427,7 @@ The terms form the version-less `DefinedTermSet` `https://w3id.org/eosc-aissista
 | `arp:Template` | A resource | A template filled in for each use of the agent. |
 | `arp:AgentDefinition` | A resource | The declarative definition of the agent's workflow, models and tools. |
 | `arp:AgentCard` | A resource | How other agents discover and call this agent. |
+| `arp:Skill` | A resource | Instructions and resources that a model loads to perform a task, such as a folder with a SKILL.md in the Agent Skills format. |
 | `arp:Prompt` | A resource | Instructions given to a model at one step of the workflow. |
 | `arp:ToolInterface` | A resource | A description of a tool or service the agent can call. |
 | `arp:DevelopmentData` | A resource | Examples used while developing the agent, such as few-shot examples. |
@@ -455,6 +456,22 @@ The term set also defines two properties and the values they take (see: [Agent a
 | `arp:HarnessWithSkills` | A value of `agentType` | A general harness that gives a language model skills and tools, without a fixed workflow. |
 | `arp:Local` | A value of `agentType` or `toolType` | Runs where the agent is deployed, typically from a container built from the package. |
 | `arp:External` | A value of `agentType` or `toolType` | Runs elsewhere, as a service reached through its endpoint. |
+
+#### Mappings to Other Vocabularies
+
+No published vocabulary has terms for prompts, skills, Agent Cards or harnesses: DPV and its AI and Technology extensions have none, schema.org has none, and Wikidata has items for the protocols but not as part of a system of types. The profile therefore defines its own terms, and the Profile Crate relates them to the nearest terms elsewhere with SKOS mapping properties, so that a consumer that knows those vocabularies can still place them:
+
+| ARP term | Mapping | Target |
+|---|---|---|
+| `arp:Prompt`, `arp:Skill` | `skos:broadMatch` | `tech:Instructions` (DPV Technology: "Instructions related to technology") |
+| `arp:AgentCard` | `skos:broadMatch` | `tech:Documentation` |
+| `arp:ToolInterface`, `arp:OutputDescription`, `arp:StateSchema` | `skos:broadMatch` | `tech:Specification` ("Documentation that specifies requirements that must be satisfied by the technology") |
+| `arp:Harness` | `skos:broadMatch` | `tech:OperatingEnvironment` |
+| `arp:External` | `skos:broadMatch` | `tech:ProvidedAsService` |
+| `arp:MCP` | `skos:closeMatch` | Wikidata [Q133436854](https://www.wikidata.org/wiki/Q133436854), Model Context Protocol |
+| `arp:A2A` | `skos:closeMatch` | Wikidata [Q133867455](https://www.wikidata.org/wiki/Q133867455), A2A |
+
+The prefix `tech:` stands for `https://w3id.org/dpv/tech#`. A third-party [MCP Ontology](https://hyperdata.it/xmlns/mcp/) exists, but it is a draft by one author, not known to be in use, so the profile does not map to it.
 
 ### Vocabularies
 
@@ -511,10 +528,20 @@ The [minimal example](agent-resource-package/example-minimal/ro-crate-metadata.j
 | Empty `datePublished` and `license` | Values, as RO-Crate requires |
 | `4_subagents/` | A folder with `arp:Subagents`; each subagent an agent of its own |
 | `output.yaml` | A file with `arp:OutputDescription` |
-| `skills/` | A skill folder that `conformsTo` the Agent Skills specification |
+| `skills/` | A skill folder with `arp:Skill` that `conformsTo` the Agent Skills specification |
 | `Dockerfile`, `docker-compose.yaml` | Files that `conformsTo` the Dockerfile reference and the Compose Specification |
 
-The [full example](agent-resource-package/example/ro-crate-metadata.json) (<a href="example/ro-crate-preview.html">preview</a>) packages the EOSC AIssistant Exploratory Research Agent from the draft ARP specification, with placeholder files where the draft has none. Its draft manifest maps to the RO-Crate as follows:
+The [full example](agent-resource-package/example/ro-crate-metadata.json) (<a href="example/ro-crate-preview.html">preview</a>) packages the EOSC AIssistant Exploratory Research Agent from the draft ARP specification, with content written to show what each component holds in practice:
+
+- **methodology**: the PRISMA 2020 items the agent supports, a search reporting protocol based on PRISMA-S, dataset criteria mapped to the FAIR Guiding Principles, an eligibility criteria template, and a policy for when the agent asks a person to review a decision;
+- **workflow**: the Agent Spec workflow, its four prompts and an A2A Agent Card;
+- **tools**: MCP server descriptions for CORE, OpenAlex and EOSC search;
+- **development data**: six synthetic screening examples, with a Croissant description;
+- **benchmark**: screening queries for three systematic reviews of the [SYNERGY dataset](https://doi.org/10.34894/HE6NAQ) (CC0), referenced rather than copied, with a Croissant description, a scoring definition, and a runner that computes recall, precision and work saved over sampling against the reviews' own decisions;
+- **models and software**: the model configuration, pinned to the snapshot `gpt-4o-2024-08-06`, AI4OS deployment metadata, and TIB's AIssistant platform as the harness, with a placeholder container image;
+- **provenance**: the state schema and a logging policy.
+
+Like the minimal example, it relies on the Profile Crate to describe the terms and standards it uses. The tool endpoints and the container image are placeholders. Its draft manifest maps to the RO-Crate as follows:
 
 | Manifest field | In the RO-Crate |
 |---|---|

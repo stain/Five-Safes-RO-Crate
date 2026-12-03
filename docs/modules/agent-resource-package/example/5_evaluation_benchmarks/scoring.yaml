@@ -1,0 +1,17 @@
+# How the screening benchmark is scored.
+version: 0.1.0
+task: >-
+  For each query, screen every record in the SYNERGY review's labels file, by title and abstract,
+  against the review's topic, and decide include or exclude. The review's own decisions
+  (label_included) are the reference answers.
+metrics:
+  recall:
+    definition: included records the agent included / all included records
+    target: ">= 0.95"
+  precision:
+    definition: included records the agent included / all records the agent included
+  wss_at_95:
+    definition: >-
+      work saved over sampling at 95% recall: the share of records a person need not screen,
+      minus 0.05, when records are read in the agent's order until 95% of included records are found
+report: one row per query, and the mean over queries

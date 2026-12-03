@@ -1,8 +1,37 @@
 {
-  "_comment": "Placeholder for the AI Agent Execution module example; not a real resource.",
-  "title": "PRISMA 2020 checklist",
+  "title": "PRISMA 2020 checklist: items the agent supports",
   "source": "https://doi.org/10.1136/bmj.n71",
+  "note": "Item numbers and topics of the PRISMA 2020 checklist, with how the Exploratory Research Agent contributes to each. The full item wording is in the PRISMA 2020 statement.",
   "items": [
-    {"section": "Title", "item": 1, "text": "Identify the report as a systematic review."}
+    {
+      "item": 5,
+      "topic": "Eligibility criteria",
+      "agent": "Applies the criteria in domain_criteria.yaml when screening."
+    },
+    {
+      "item": 6,
+      "topic": "Information sources",
+      "agent": "Searches CORE and OpenAlex, and EOSC for datasets; records each source and the date searched."
+    },
+    {
+      "item": 7,
+      "topic": "Search strategy",
+      "agent": "Records every query as run, following search_reporting.yaml."
+    },
+    {
+      "item": 8,
+      "topic": "Selection process",
+      "agent": "Screens titles and abstracts with a language model; asks a person to review uncertain records."
+    },
+    {
+      "item": 16,
+      "topic": "Study selection",
+      "agent": "Reports PRISMA flow counts: identified, after deduplication, screened, included."
+    },
+    {
+      "item": 27,
+      "topic": "Availability of data, code and other materials",
+      "agent": "Exports its state, with the included records and the reasons for exclusions."
+    }
   ]
 }

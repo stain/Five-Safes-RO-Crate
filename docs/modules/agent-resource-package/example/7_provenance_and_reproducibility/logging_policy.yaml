@@ -1,6 +1,15 @@
-# Placeholder for the AI Agent Execution module example; not a real resource.
+# What the agent logs during a run, for the PRISMA flow and for audit.
 version: 0.1.0
 log:
-  - prisma_counts
-exclude:
-  - runtime_traces
+  searches:          # one entry per search, with the fields in search_reporting.yaml
+    keep: true
+  prisma_counts:     # records identified, after deduplication, screened and included
+    keep: true
+  exclusions:        # each excluded record's identifier and reason
+    keep: true
+  human_reviews:     # each review's record, proposed decision, reviewer decision and reason
+    keep: true
+  model_calls:       # prompts and responses
+    keep: false      # not kept: they can contain the full text of copyrighted papers
+retention_days: 365
+export: The run's log is exported with its state, not in this package.

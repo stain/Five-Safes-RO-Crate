@@ -1,0 +1,13 @@
+# What the agent records for each search, based on PRISMA-S
+# (https://doi.org/10.1186/s13643-020-01542-z).
+version: 0.1.0
+record_for_each_search:
+  - source            # name of the database or service, such as CORE or OpenAlex
+  - interface         # how it was searched, such as the MCP server and its version
+  - query             # the full query string, exactly as run
+  - filters           # limits applied, such as publication years or languages
+  - date_searched     # ISO 8601 date and time
+  - records_returned  # number of records the search returned
+deduplication:
+  method: Match on DOI, then on normalised title and publication year
+  report: records_after_dedup

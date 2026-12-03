@@ -62,6 +62,11 @@
       "name": "EOSC AIssistant Agent Resource Package profile"
     },
     {
+      "@id": "https://spdx.org/licenses/MIT",
+      "@type": "CreativeWork",
+      "name": "MIT License"
+    },
+    {
       "@id": "https://w3id.org/eosc-aissistant/agents/example-minimal/0.1.0",
       "@type": [
         "SoftwareApplication",
@@ -213,7 +218,10 @@
       "conformsTo": {
         "@id": "https://agentskills.io/specification"
       },
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "additionalType": {
+        "@id": "https://w3id.org/eosc-aissistant/arp-profile/terms/Skill"
+      }
     },
     {
       "@id": "2_agent_definition/skills/summarise/SKILL.md",

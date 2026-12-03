@@ -1,0 +1,10 @@
+# When the agent asks a person to confirm a screening decision.
+version: 0.1.0
+ask_for_review_when:
+  ambiguous_eligibility_score: [0.4, 0.6]   # the model's score falls in this range
+  missing_abstract: true                     # the record has no abstract to judge
+reviewer: The researcher who started the survey
+the_agent_records:
+  - the record and the agent's proposed decision
+  - the reviewer's decision and reason
+max_reviews_per_run: 50                     # beyond this, the agent stops and reports

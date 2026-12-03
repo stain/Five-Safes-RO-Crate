@@ -1,10 +1,183 @@
 {
-  "@context": {"@vocab": "https://schema.org/", "cr": "http://mlcommons.org/croissant/"},
-  "@type": "Dataset",
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "samplingRate": "cr:samplingRate",
+    "equivalentProperty": "cr:equivalentProperty"
+  },
+  "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "name": "gold_standard_queries.jsonl (test split)",
-  "description": "Placeholder for the AI Agent Execution module example; not a real resource.",
+  "name": "gold_standard_queries",
+  "description": "Screening queries for three systematic reviews in the SYNERGY dataset, each pointing to the review's labels file, which holds the reference decisions.",
+  "citeAs": "De Bruin, J., Ma, Y., Ferdinands, G., Teijema, J., & Van de Schoot, R. (2023). SYNERGY - Open machine learning dataset on study selection in systematic reviews. DataverseNL. https://doi.org/10.34894/HE6NAQ",
+  "license": "https://spdx.org/licenses/CC0-1.0",
+  "url": "https://stain.github.io/Five-Safes-RO-Crate/modules/agent-resource-package/example/5_evaluation_benchmarks/gold_standard_queries.jsonl",
+  "version": "0.1.0",
+  "datePublished": "2026-12-03",
   "distribution": [
-    {"@type": "cr:FileObject", "@id": "gold_standard_queries.jsonl", "name": "gold_standard_queries.jsonl", "contentUrl": "gold_standard_queries.jsonl", "encodingFormat": "application/jsonl"}
-  ]
+    {
+      "@type": "cr:FileObject",
+      "@id": "gold_standard_queries.jsonl",
+      "name": "gold_standard_queries.jsonl",
+      "contentUrl": "gold_standard_queries.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "1030bdc8d6b895642097bdf1fa66f37460f155c9b4f683ae67ea2332555a6c8f"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "queries",
+      "name": "queries",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "queries/query_id",
+          "name": "query_id",
+          "description": "Identifier of the query.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_standard_queries.jsonl"
+            },
+            "extract": {
+              "column": "query_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "queries/synergy_review",
+          "name": "synergy_review",
+          "description": "Name of the review in SYNERGY 1.0.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_standard_queries.jsonl"
+            },
+            "extract": {
+              "column": "synergy_review"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "queries/research_topic",
+          "name": "research_topic",
+          "description": "Topic of the review, given to the agent as the research topic.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "gold_standard_queries.jsonl"
+            },
+            "extract": {
+              "column": "research_topic"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "queries/source_review",
+          "name": "source_review",
+          "description": "DOI of the published review.",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "gold_standard_queries.jsonl"
+            },
+            "extract": {
+              "column": "source_review"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "queries/labels",
+          "name": "labels",
+          "description": "The review's labels file in SYNERGY, with openalex_id, doi, pmid and label_included.",
+          "dataType": "sc:URL",
+          "source": {
+            "fileObject": {
+              "@id": "gold_standard_queries.jsonl"
+            },
+            "extract": {
+              "column": "labels"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "queries/records",
+          "name": "records",
+          "description": "Number of records in the labels file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "gold_standard_queries.jsonl"
+            },
+            "extract": {
+              "column": "records"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "queries/included",
+          "name": "included",
+          "description": "Number of records the review included.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "gold_standard_queries.jsonl"
+            },
+            "extract": {
+              "column": "included"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "isBasedOn": "https://doi.org/10.34894/HE6NAQ"
 }

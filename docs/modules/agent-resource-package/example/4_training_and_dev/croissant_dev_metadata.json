@@ -1,10 +1,152 @@
 {
-  "@context": {"@vocab": "https://schema.org/", "cr": "http://mlcommons.org/croissant/"},
-  "@type": "Dataset",
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "samplingRate": "cr:samplingRate",
+    "equivalentProperty": "cr:equivalentProperty"
+  },
+  "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "name": "screening_few_shots.jsonl (dev split)",
-  "description": "Placeholder for the AI Agent Execution module example; not a real resource.",
+  "name": "screening_few_shots",
+  "description": "Synthetic records written as few-shot examples for the screening prompt: titles and abstracts with an include or exclude decision and, for exclusions, a reason. They are not drawn from any real search.",
+  "citeAs": "Exploratory Research Agent: screening few-shot examples, version 0.1.0. EOSC AIssistant, 2026.",
+  "license": "https://spdx.org/licenses/MIT",
+  "url": "https://stain.github.io/Five-Safes-RO-Crate/modules/agent-resource-package/example/4_training_and_dev/screening_few_shots.jsonl",
+  "version": "0.1.0",
+  "datePublished": "2026-12-03",
   "distribution": [
-    {"@type": "cr:FileObject", "@id": "screening_few_shots.jsonl", "name": "screening_few_shots.jsonl", "contentUrl": "screening_few_shots.jsonl", "encodingFormat": "application/jsonl"}
+    {
+      "@type": "cr:FileObject",
+      "@id": "screening_few_shots.jsonl",
+      "name": "screening_few_shots.jsonl",
+      "contentUrl": "screening_few_shots.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "ec5f0c50cdbdaf0282f6161573efc2366fa5133d020370db3c66fdac1d7dbafd"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "examples",
+      "name": "examples",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "examples/record_id",
+          "name": "record_id",
+          "description": "Identifier of the example.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "screening_few_shots.jsonl"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "examples/title",
+          "name": "title",
+          "description": "Title of the synthetic record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "screening_few_shots.jsonl"
+            },
+            "extract": {
+              "column": "title"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "examples/abstract",
+          "name": "abstract",
+          "description": "Abstract of the synthetic record; empty where it has none.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "screening_few_shots.jsonl"
+            },
+            "extract": {
+              "column": "abstract"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "examples/decision",
+          "name": "decision",
+          "description": "include or exclude.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "screening_few_shots.jsonl"
+            },
+            "extract": {
+              "column": "decision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "examples/reason",
+          "name": "reason",
+          "description": "For an exclusion, one of the reasons in domain_criteria.yaml.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "screening_few_shots.jsonl"
+            },
+            "extract": {
+              "column": "reason"
+            }
+          }
+        }
+      ]
+    }
   ]
 }
